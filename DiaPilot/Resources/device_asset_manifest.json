@@ -1,0 +1,3392 @@
+{
+  "schema_version": "1.0",
+  "generated_at": "2026-08-30",
+  "phase1_record_count": 119,
+  "device_record_count": 52,
+  "oral_record_count": 67,
+  "catalog_records": [
+    {
+      "catalog_id": "MED-0001",
+      "medication": "Lyumjev",
+      "active_ingredient": "Lyumjev",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "U-100 KwikPen; U-200 KwikPen; U-100 vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "lyumjev_u100_kwikpen.png",
+        "lyumjev_u100_vial.png",
+        "lyumjev_u200_kwikpen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "active_ingredient": "Humalog",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial; cartridge",
+      "asset_filename": [
+        "humalog_u100_cartridge.png",
+        "humalog_u100_junior_kwikpen.png",
+        "humalog_u100_kwikpen.png",
+        "humalog_u100_vial.png",
+        "humalog_u200_kwikpen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0003",
+      "medication": "Admelog",
+      "active_ingredient": "Admelog",
+      "manufacturer": "Sanofi / SoloStar",
+      "strength_concentration": "SoloStar; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "admelog_solostar.png",
+        "admelog_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0004",
+      "medication": "Insulin lispro (unbranded)",
+      "active_ingredient": "Insulin lispro (unbranded)",
+      "manufacturer": "Lilly-authorized/unbranded presentations",
+      "strength_concentration": "U-100 pen; U-200 pen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "humalog_u100_kwikpen.png",
+        "humalog_u100_vial.png",
+        "humalog_u200_kwikpen.png"
+      ],
+      "status": "REUSED",
+      "presentation_statuses": [
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0005",
+      "medication": "NovoLog",
+      "active_ingredient": "NovoLog",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial; PenFill cartridge",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial; cartridge",
+      "asset_filename": [
+        "novorapid_flexpen.png",
+        "novolog_penfill_cartridge.png",
+        "novolog_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED",
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0006",
+      "medication": "Fiasp",
+      "active_ingredient": "Fiasp",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "strength_concentration": "FlexTouch; vial; PenFill cartridge",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial; cartridge",
+      "asset_filename": [
+        "fiasp_flextouch.png",
+        "fiasp_penfill_cartridge.png",
+        "fiasp_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0007",
+      "medication": "Garzulys",
+      "active_ingredient": "Garzulys",
+      "manufacturer": "Meitheal / proprietary dial-a-dose pen",
+      "strength_concentration": "U-100 prefilled pen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "garzulys_pen.png",
+        "garzulys_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED",
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0008",
+      "medication": "Insulin aspart (unbranded)",
+      "active_ingredient": "Insulin aspart (unbranded)",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "strength_concentration": "FlexPen; vial; cartridge",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial; cartridge",
+      "asset_filename": [
+        "novolog_penfill_cartridge.png",
+        "novorapid_flexpen.png",
+        "novolog_vial.png"
+      ],
+      "status": "REUSED",
+      "presentation_statuses": [
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0009",
+      "medication": "Apidra",
+      "active_ingredient": "Apidra",
+      "manufacturer": "Sanofi / SoloStar",
+      "strength_concentration": "SoloStar; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "apidra_solostar.png",
+        "apidra_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0010",
+      "medication": "Afrezza",
+      "active_ingredient": "Afrezza",
+      "manufacturer": "MannKind",
+      "strength_concentration": "Inhaler; 4-, 8-, and 12-unit cartridges",
+      "market": null,
+      "presentation_device": "Breath-powered inhaler; single-use cartridges",
+      "asset_filename": [
+        "afrezza_12_unit_cartridge.png",
+        "afrezza_4_unit_cartridge.png",
+        "afrezza_8_unit_cartridge.png",
+        "afrezza_inhaler.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0011",
+      "medication": "Humulin R U-100",
+      "active_ingredient": "Humulin R U-100",
+      "manufacturer": "Lilly",
+      "strength_concentration": "Vial",
+      "market": null,
+      "presentation_device": "Multiple-dose vial",
+      "asset_filename": [
+        "humulin_r_u100_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0012",
+      "medication": "Novolin R",
+      "active_ingredient": "Novolin R",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "novolin_r_flexpen.png",
+        "novolin_r_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0013",
+      "medication": "Humulin R U-500",
+      "active_ingredient": "Humulin R U-500",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen; vial",
+      "market": null,
+      "presentation_device": "Concentrated prefilled pen; vial",
+      "asset_filename": [
+        "humulin_r_u500_kwikpen.png",
+        "humulin_r_u500_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0014",
+      "medication": "Myxredlin",
+      "active_ingredient": "Myxredlin",
+      "manufacturer": "Baxter / Galaxy container",
+      "strength_concentration": "100 mL ready-to-use infusion bag",
+      "market": null,
+      "presentation_device": "Flexible IV infusion bag",
+      "asset_filename": [
+        "myxredlin_infusion_bag.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0015",
+      "medication": "Humulin N",
+      "active_ingredient": "Humulin N",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "humulin_n_kwikpen.png",
+        "humulin_n_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0016",
+      "medication": "Novolin N",
+      "active_ingredient": "Novolin N",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "novolin_n_flexpen.png",
+        "novolin_n_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0017",
+      "medication": "Lantus",
+      "active_ingredient": "Lantus",
+      "manufacturer": "Sanofi / SoloStar",
+      "strength_concentration": "SoloStar; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "lantus_solostar.png",
+        "lantus_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0018",
+      "medication": "Basaglar",
+      "active_ingredient": "Basaglar",
+      "manufacturer": "Lilly / KwikPen and Tempo",
+      "strength_concentration": "KwikPen; Tempo Pen",
+      "market": null,
+      "presentation_device": "Prefilled pen; connected pen",
+      "asset_filename": [
+        "basaglar_kwikpen.png",
+        "basaglar_tempo_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0019",
+      "medication": "Semglee",
+      "active_ingredient": "Semglee",
+      "manufacturer": "Biocon/Viatris",
+      "strength_concentration": "Prefilled pen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "semglee_prefilled_pen.png",
+        "semglee_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0020",
+      "medication": "Rezvoglar",
+      "active_ingredient": "Rezvoglar",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen",
+      "market": null,
+      "presentation_device": "Prefilled pen",
+      "asset_filename": [
+        "basaglar_kwikpen.png"
+      ],
+      "status": "REUSED",
+      "presentation_statuses": [
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0021",
+      "medication": "Toujeo",
+      "active_ingredient": "Toujeo",
+      "manufacturer": "Sanofi / SoloStar",
+      "strength_concentration": "U-300 SoloStar",
+      "market": null,
+      "presentation_device": "Concentrated prefilled pen",
+      "asset_filename": [
+        "toujeo_solostar.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0022",
+      "medication": "Toujeo Max",
+      "active_ingredient": "Toujeo Max",
+      "manufacturer": "Sanofi / Max SoloStar",
+      "strength_concentration": "U-300 Max SoloStar",
+      "market": null,
+      "presentation_device": "High-capacity concentrated pen",
+      "asset_filename": [
+        "toujeo_max_solostar.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0023",
+      "medication": "Tresiba",
+      "active_ingredient": "Tresiba",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "strength_concentration": "U-100 FlexTouch; U-200 FlexTouch; U-100 vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "tresiba_u100_flextouch.png",
+        "tresiba_u100_vial.png",
+        "tresiba_u200_flextouch.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0024",
+      "medication": "Insulin degludec (unbranded)",
+      "active_ingredient": "Insulin degludec (unbranded)",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "strength_concentration": "U-100 pen; U-200 pen; U-100 vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "tresiba_u100_flextouch.png",
+        "tresiba_u200_flextouch.png",
+        "tresiba_u100_vial.png"
+      ],
+      "status": "REUSED",
+      "presentation_statuses": [
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0025",
+      "medication": "Awiqli",
+      "active_ingredient": "Awiqli",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "strength_concentration": "U-700 1.5 mL FlexTouch",
+      "market": null,
+      "presentation_device": "Once-weekly prefilled pen",
+      "asset_filename": [
+        "awiqli_u700_flextouch.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0026",
+      "medication": "Humalog Mix 75/25",
+      "active_ingredient": "Humalog Mix 75/25",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen; vial",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; vial",
+      "asset_filename": [
+        "humalog_mix_75_25_kwikpen.png",
+        "humalog_mix_75_25_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0027",
+      "medication": "Humalog Mix 50/50",
+      "active_ingredient": "Humalog Mix 50/50",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen; vial",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; vial",
+      "asset_filename": [
+        "humalog_mix_50_50_kwikpen.png",
+        "humalog_mix_50_50_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0028",
+      "medication": "NovoLog Mix 70/30",
+      "active_ingredient": "NovoLog Mix 70/30",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; vial",
+      "asset_filename": [
+        "novolog_mix_70_30_flexpen.png",
+        "novolog_mix_70_30_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0029",
+      "medication": "Humulin 70/30",
+      "active_ingredient": "Humulin 70/30",
+      "manufacturer": "Lilly / KwikPen",
+      "strength_concentration": "KwikPen; vial",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; vial",
+      "asset_filename": [
+        "humulin_70_30_kwikpen.png",
+        "humulin_70_30_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0030",
+      "medication": "Novolin 70/30",
+      "active_ingredient": "Novolin 70/30",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; vial",
+      "asset_filename": [
+        "novolin_70_30_flexpen.png",
+        "novolin_70_30_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0031",
+      "medication": "Soliqua 100/33",
+      "active_ingredient": "Soliqua 100/33",
+      "manufacturer": "Sanofi / SoloStar",
+      "strength_concentration": "SoloStar",
+      "market": null,
+      "presentation_device": "Combination prefilled pen",
+      "asset_filename": [
+        "soliqua_100_33_solostar.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0032",
+      "medication": "Xultophy 100/3.6",
+      "active_ingredient": "Xultophy 100/3.6",
+      "manufacturer": "Novo Nordisk / FlexTouch-family",
+      "strength_concentration": "Prefilled pen",
+      "market": null,
+      "presentation_device": "Combination prefilled pen",
+      "asset_filename": [
+        "xultophy_100_3_6_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0033",
+      "medication": "Levemir",
+      "active_ingredient": "Levemir",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "strength_concentration": "FlexPen; vial",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial",
+      "asset_filename": [
+        "levemir_flexpen.png",
+        "levemir_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0034",
+      "medication": "Ozempic injection",
+      "active_ingredient": "Ozempic injection",
+      "manufacturer": "Novo Nordisk / multi-dose pen",
+      "strength_concentration": "0.25/0.5 mg; 1 mg; 2 mg pens",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled injector",
+      "asset_filename": [
+        "ozempic_0_25_0_5mg_pen.png",
+        "ozempic_1mg_pen.png",
+        "ozempic_2mg_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "active_ingredient": "Mounjaro",
+      "manufacturer": "Lilly",
+      "strength_concentration": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "market": null,
+      "presentation_device": "Single-dose autoinjector; multi-dose KwikPen; vial",
+      "asset_filename": [
+        "mounjaro_autoinjector_10mg.png",
+        "mounjaro_autoinjector_12_5mg.png",
+        "mounjaro_autoinjector_15mg.png",
+        "mounjaro_autoinjector_2_5mg.png",
+        "mounjaro_autoinjector_5mg.png",
+        "mounjaro_7_5mg_autoinjector.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED",
+        "HELD",
+        "REUSED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0036",
+      "medication": "Trulicity",
+      "active_ingredient": "Trulicity",
+      "manufacturer": "Lilly",
+      "strength_concentration": "0.75, 1.5, 3, and 4.5 mg autoinjectors",
+      "market": null,
+      "presentation_device": "Single-dose autoinjector",
+      "asset_filename": [
+        "trulicity_0_75mg_autoinjector.png",
+        "trulicity_1_5mg_autoinjector.png",
+        "trulicity_3mg_autoinjector.png",
+        "trulicity_4_5mg_autoinjector.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0037",
+      "medication": "Bydureon BCise",
+      "active_ingredient": "Bydureon BCise",
+      "manufacturer": "AstraZeneca / BCise",
+      "strength_concentration": "2 mg/0.85 mL",
+      "market": null,
+      "presentation_device": "Single-dose autoinjector",
+      "asset_filename": [
+        "bydureon_bcise_autoinjector.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0038",
+      "medication": "Victoza",
+      "active_ingredient": "Victoza",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "6 mg/mL multi-dose pen",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled pen",
+      "asset_filename": [
+        "victoza_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0039",
+      "medication": "Liraglutide (generic)",
+      "active_ingredient": "Liraglutide (generic)",
+      "manufacturer": "Manufacturer-specific generic pens",
+      "strength_concentration": "Hikma/Hybio pen; Biocon pen",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled pen",
+      "asset_filename": [
+        "liraglutide_hikma_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED",
+        "HELD"
+      ]
+    },
+    {
+      "catalog_id": "MED-0040",
+      "medication": "Byetta",
+      "active_ingredient": "Byetta",
+      "manufacturer": "AstraZeneca",
+      "strength_concentration": "5 mcg; 10 mcg pens",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled pen",
+      "asset_filename": [
+        "byetta_10mcg_pen.png",
+        "byetta_5mcg_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0041",
+      "medication": "Exenatide (unbranded)",
+      "active_ingredient": "Exenatide (unbranded)",
+      "manufacturer": "Amneal",
+      "strength_concentration": "Amneal 5 mcg; Amneal 10 mcg",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled pen",
+      "asset_filename": [
+        "exenatide_amneal_10mcg_pen.png",
+        "exenatide_amneal_5mcg_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0042",
+      "medication": "SymlinPen",
+      "active_ingredient": "SymlinPen",
+      "manufacturer": "AstraZeneca/legacy Amylin platform",
+      "strength_concentration": "60; 120",
+      "market": null,
+      "presentation_device": "Multi-dose prefilled pen",
+      "asset_filename": [],
+      "status": "HELD",
+      "presentation_statuses": [
+        "HELD"
+      ]
+    },
+    {
+      "catalog_id": "MED-0043",
+      "medication": "Adlyxin",
+      "active_ingredient": "Adlyxin",
+      "manufacturer": "Sanofi",
+      "strength_concentration": "10 mcg; 20 mcg",
+      "market": null,
+      "presentation_device": "Fixed-dose prefilled pen",
+      "asset_filename": [
+        "adlyxin_10mcg_pen.png",
+        "adlyxin_20mcg_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0044",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0045",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0046",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0047",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0048",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0049",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0050",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0051",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0052",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0053",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0054",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0055",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0056",
+      "medication": "Metformin IR; Metformin ER; Metformin oral solution; Glimepiride; Glipizide IR; Glucotrol XL / glipizide ER; Glyburide; Glyburide micronized; Repaglinide; Nateglinide; Actos / pioglitazone; Acarbose; Miglitol",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets, ER tablets, solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0057",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0058",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0059",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0060",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0061",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0062",
+      "medication": "Januvia; Zituvio; Brynovin; Tradjenta; Nesina; Saxagliptin",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and market dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral solution",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0063",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0064",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0065",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0066",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0067",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0068",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0069",
+      "medication": "Farxiga; Jardiance; Invokana; Steglatro; Brenzavvy; Rybelsus; Ozempic tablets",
+      "active_ingredient": null,
+      "manufacturer": "Product and strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0070",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0071",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0072",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0073",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0074",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0075",
+      "medication": "Cycloset; Welchol; Actoplus Met; Duetact; Glipizide/metformin; Glyburide/metformin",
+      "active_ingredient": null,
+      "manufacturer": "Manufacturer/strength dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and oral suspension",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0076",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0077",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0078",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0079",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0080",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0081",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0082",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0083",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0084",
+      "medication": "Janumet; Janumet XR; Zituvimet; Zituvimet XR; Jentadueto; Jentadueto XR; Kazano; Oseni; Saxagliptin/metformin ER",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0085",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0086",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0087",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0088",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0089",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0090",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0091",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0092",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0093",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0094",
+      "medication": "Invokamet; Invokamet XR; Xigduo XR; Synjardy; Synjardy XR; Segluromet; Glyxambi; Steglujan; Dapagliflozin/saxagliptin; Trijardy XR",
+      "active_ingredient": null,
+      "manufacturer": "Product, strength, and supplier dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets and ER tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0095",
+      "medication": "NovoRapid",
+      "active_ingredient": "NovoRapid",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "FlexPen; vial; PenFill cartridge; PumpCart",
+      "market": null,
+      "presentation_device": "Prefilled pen; vial; cartridge; pump cartridge",
+      "asset_filename": [
+        "novorapid_flexpen.png",
+        "novorapid_penfill_cartridge.png",
+        "novorapid_pumpcart.png",
+        "novorapid_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0096",
+      "medication": "NovoMix 30",
+      "active_ingredient": "NovoMix 30",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "FlexPen; PenFill cartridge",
+      "market": null,
+      "presentation_device": "Premix prefilled pen; cartridge",
+      "asset_filename": [
+        "novomix_30_flexpen.png",
+        "novomix_30_penfill_cartridge.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0097",
+      "medication": "Ryzodeg 70/30",
+      "active_ingredient": "Ryzodeg 70/30",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "FlexTouch; PenFill cartridge",
+      "market": null,
+      "presentation_device": "Combination prefilled pen; cartridge",
+      "asset_filename": [
+        "ryzodeg_70_30_flextouch.png",
+        "ryzodeg_70_30_penfill_cartridge.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0098",
+      "medication": "Actrapid",
+      "active_ingredient": "Actrapid",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "Vial; PenFill cartridge; InnoLet",
+      "market": null,
+      "presentation_device": "Vial; cartridge; dial injector",
+      "asset_filename": [
+        "actrapid_innolet.png",
+        "actrapid_penfill_cartridge.png",
+        "actrapid_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0099",
+      "medication": "Insulatard",
+      "active_ingredient": "Insulatard",
+      "manufacturer": "Novo Nordisk",
+      "strength_concentration": "Vial; PenFill cartridge; InnoLet",
+      "market": null,
+      "presentation_device": "Vial; cartridge; dial injector",
+      "asset_filename": [
+        "insulatard_innolet.png",
+        "insulatard_penfill_cartridge.png",
+        "insulatard_vial.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0100",
+      "medication": "Abasaglar",
+      "active_ingredient": "Abasaglar",
+      "manufacturer": "Lilly/Boehringer Ingelheim",
+      "strength_concentration": "KwikPen; cartridge",
+      "market": null,
+      "presentation_device": "Prefilled pen; cartridge",
+      "asset_filename": [
+        "abasaglar_cartridge.png",
+        "abasaglar_kwikpen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0101",
+      "medication": "Lyxumia",
+      "active_ingredient": "Lyxumia",
+      "manufacturer": "Sanofi",
+      "strength_concentration": "10 mcg; 20 mcg pens",
+      "market": null,
+      "presentation_device": "Fixed-dose prefilled pen",
+      "asset_filename": [
+        "lyxumia_10mcg_pen.png",
+        "lyxumia_20mcg_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0102",
+      "medication": "Suliqua",
+      "active_ingredient": "Suliqua",
+      "manufacturer": "Sanofi / SoloStar-derived",
+      "strength_concentration": "10\u201340 pen; 30\u201360 pen",
+      "market": null,
+      "presentation_device": "Combination prefilled pen",
+      "asset_filename": [
+        "suliqua_10_40_pen.png",
+        "suliqua_30_60_pen.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0103",
+      "medication": "Kyinsu",
+      "active_ingredient": "Kyinsu",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "strength_concentration": "U-700 insulin icodec + semaglutide FlexTouch",
+      "market": null,
+      "presentation_device": "Once-weekly combination prefilled pen",
+      "asset_filename": [
+        "kyinsu_flextouch.png"
+      ],
+      "status": "GENERATED",
+      "presentation_statuses": [
+        "GENERATED"
+      ]
+    },
+    {
+      "catalog_id": "MED-0104",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0105",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0106",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0107",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0108",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0109",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0110",
+      "medication": "Diamicron MR / gliclazide; Glibenclamide; Galvus; Eucreas / Galvus Met; Tenelia; Zemiglo; Suganon",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / modified-release tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0111",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0112",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0113",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0114",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0115",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0116",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0117",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0118",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    },
+    {
+      "catalog_id": "MED-0119",
+      "medication": "Zafatek; Marizev; Basen / voglibose; Glufast; Twymeeg; Suglat; Lusefi; Apleway / Deberza; Remogliflozin products",
+      "active_ingredient": null,
+      "manufacturer": "Country, strength, and manufacturer dependent",
+      "strength_concentration": null,
+      "market": null,
+      "presentation_device": "Tablets / orally disintegrating tablets",
+      "asset_filename": null,
+      "status": "DEFERRED_ORAL",
+      "reason": "Oral appearance is not stable at the catalog's manufacturer/strength/product-code granularity."
+    }
+  ],
+  "presentation_assets": [
+    {
+      "catalog_id": "MED-0100",
+      "medication": "Abasaglar",
+      "presentation": "KwikPen; cartridge",
+      "manufacturer": "Lilly/Boehringer Ingelheim",
+      "asset_filename": "abasaglar_cartridge.png",
+      "requested_filename": "abasaglar_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Light gray/white + yellow",
+      "distinctive_characteristics": "International glargine presentation; broad yellow field and neutral pen body; cartridge is visually separate",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0100",
+      "medication": "Abasaglar",
+      "presentation": "KwikPen; cartridge",
+      "manufacturer": "Lilly/Boehringer Ingelheim",
+      "asset_filename": "abasaglar_kwikpen.png",
+      "requested_filename": "abasaglar_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Light gray/white + yellow",
+      "distinctive_characteristics": "International glargine presentation; broad yellow field and neutral pen body; cartridge is visually separate",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0098",
+      "medication": "Actrapid",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "actrapid_innolet.png",
+      "requested_filename": "actrapid_innolet.png",
+      "status": "GENERATED",
+      "device_archetype": "innolet",
+      "verified_color_family": "Yellow + white + neutral gray",
+      "distinctive_characteristics": "Human-insulin yellow coding; InnoLet is a wide flat dial device and must not be forced into FlexPen geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0098",
+      "medication": "Actrapid",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "actrapid_penfill_cartridge.png",
+      "requested_filename": "actrapid_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Yellow + white + neutral gray",
+      "distinctive_characteristics": "Human-insulin yellow coding; InnoLet is a wide flat dial device and must not be forced into FlexPen geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0098",
+      "medication": "Actrapid",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "actrapid_vial.png",
+      "requested_filename": "actrapid_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Yellow + white + neutral gray",
+      "distinctive_characteristics": "Human-insulin yellow coding; InnoLet is a wide flat dial device and must not be forced into FlexPen geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0043",
+      "medication": "Adlyxin",
+      "presentation": "10 mcg; 20 mcg",
+      "manufacturer": "Sanofi",
+      "asset_filename": "adlyxin_10mcg_pen.png",
+      "requested_filename": "adlyxin_10mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10 green; 20 burgundy",
+      "distinctive_characteristics": "Compact SoloStar-derived fixed-dose forms; strong full-cap/body differentiation. U.S. legacy",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0043",
+      "medication": "Adlyxin",
+      "presentation": "10 mcg; 20 mcg",
+      "manufacturer": "Sanofi",
+      "asset_filename": "adlyxin_20mcg_pen.png",
+      "requested_filename": "adlyxin_20mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10 green; 20 burgundy",
+      "distinctive_characteristics": "Compact SoloStar-derived fixed-dose forms; strong full-cap/body differentiation. U.S. legacy",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0003",
+      "medication": "Admelog",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "admelog_solostar.png",
+      "requested_filename": "admelog_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Golden yellow + burgundy",
+      "distinctive_characteristics": "Long SoloStar barrel, yellow cap/body field, burgundy dose end; vial mirrors the two-color family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0003",
+      "medication": "Admelog",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "admelog_vial.png",
+      "requested_filename": "admelog_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Golden yellow + burgundy",
+      "distinctive_characteristics": "Long SoloStar barrel, yellow cap/body field, burgundy dose end; vial mirrors the two-color family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0010",
+      "medication": "Afrezza",
+      "presentation": "Inhaler; 4-, 8-, and 12-unit cartridges",
+      "manufacturer": "MannKind",
+      "asset_filename": "afrezza_12_unit_cartridge.png",
+      "requested_filename": "afrezza_12_unit_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "afrezza-cartridge",
+      "verified_color_family": "Inhaler white/gray; cartridges blue, green, yellow",
+      "distinctive_characteristics": "Compact asymmetric whistle-like inhaler; small flat cartridges are separate objects and strength-coded",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0010",
+      "medication": "Afrezza",
+      "presentation": "Inhaler; 4-, 8-, and 12-unit cartridges",
+      "manufacturer": "MannKind",
+      "asset_filename": "afrezza_4_unit_cartridge.png",
+      "requested_filename": "afrezza_4_unit_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "afrezza-cartridge",
+      "verified_color_family": "Inhaler white/gray; cartridges blue, green, yellow",
+      "distinctive_characteristics": "Compact asymmetric whistle-like inhaler; small flat cartridges are separate objects and strength-coded",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0010",
+      "medication": "Afrezza",
+      "presentation": "Inhaler; 4-, 8-, and 12-unit cartridges",
+      "manufacturer": "MannKind",
+      "asset_filename": "afrezza_8_unit_cartridge.png",
+      "requested_filename": "afrezza_8_unit_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "afrezza-cartridge",
+      "verified_color_family": "Inhaler white/gray; cartridges blue, green, yellow",
+      "distinctive_characteristics": "Compact asymmetric whistle-like inhaler; small flat cartridges are separate objects and strength-coded",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0010",
+      "medication": "Afrezza",
+      "presentation": "Inhaler; 4-, 8-, and 12-unit cartridges",
+      "manufacturer": "MannKind",
+      "asset_filename": "afrezza_inhaler.png",
+      "requested_filename": "afrezza_inhaler.png",
+      "status": "GENERATED",
+      "device_archetype": "phase2.1-master",
+      "verified_color_family": "Inhaler white/gray; cartridges blue, green, yellow",
+      "distinctive_characteristics": "Compact asymmetric whistle-like inhaler; small flat cartridges are separate objects and strength-coded",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0009",
+      "medication": "Apidra",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "apidra_solostar.png",
+      "requested_filename": "apidra_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Medium blue + dark blue",
+      "distinctive_characteristics": "Blue barrel/cap, darker injection button and raised end ring; less yellow than Admelog",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0009",
+      "medication": "Apidra",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "apidra_vial.png",
+      "requested_filename": "apidra_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Medium blue + dark blue",
+      "distinctive_characteristics": "Blue barrel/cap, darker injection button and raised end ring; less yellow than Admelog",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0025",
+      "medication": "Awiqli",
+      "presentation": "U-700 1.5 mL FlexTouch",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "awiqli_u700_flextouch.png",
+      "requested_filename": "awiqli_u700_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Pale sage green + deep forest green",
+      "distinctive_characteristics": "Marker-like compact FlexTouch; sage body/cap and dial, dark-green label field and button",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0018",
+      "medication": "Basaglar",
+      "presentation": "KwikPen; Tempo Pen",
+      "manufacturer": "Lilly / KwikPen and Tempo",
+      "asset_filename": "basaglar_kwikpen.png",
+      "requested_filename": "basaglar_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Light gray + green",
+      "distinctive_characteristics": "Light-gray body, green ring/bars; Tempo has a visibly different connected rear module. Tempo is legacy/discontinued but retained for history",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0018",
+      "medication": "Basaglar",
+      "presentation": "KwikPen; Tempo Pen",
+      "manufacturer": "Lilly / KwikPen and Tempo",
+      "asset_filename": "basaglar_tempo_pen.png",
+      "requested_filename": "basaglar_tempo_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "tempo-connected",
+      "verified_color_family": "Light gray + green",
+      "distinctive_characteristics": "Light-gray body, green ring/bars; Tempo has a visibly different connected rear module. Tempo is legacy/discontinued but retained for history",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0037",
+      "medication": "Bydureon BCise",
+      "presentation": "2 mg/0.85 mL",
+      "manufacturer": "AstraZeneca / BCise",
+      "asset_filename": "bydureon_bcise_autoinjector.png",
+      "requested_filename": "bydureon_bcise_autoinjector.png",
+      "status": "GENERATED",
+      "device_archetype": "bydureon-bcise",
+      "verified_color_family": "White + gray + orange",
+      "distinctive_characteristics": "Bulky rounded body, orange cap, viewing window, gray rear end; not a conventional insulin pen",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0040",
+      "medication": "Byetta",
+      "presentation": "5 mcg; 10 mcg pens",
+      "manufacturer": "AstraZeneca",
+      "asset_filename": "byetta_10mcg_pen.png",
+      "requested_filename": "byetta_10mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "exenatide-pen",
+      "verified_color_family": "Teal/blue body; 5 orange; 10 yellow",
+      "distinctive_characteristics": "Shorter dedicated exenatide pen, same geometry with two dose-coded bands",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0040",
+      "medication": "Byetta",
+      "presentation": "5 mcg; 10 mcg pens",
+      "manufacturer": "AstraZeneca",
+      "asset_filename": "byetta_5mcg_pen.png",
+      "requested_filename": "byetta_5mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "exenatide-pen",
+      "verified_color_family": "Teal/blue body; 5 orange; 10 yellow",
+      "distinctive_characteristics": "Shorter dedicated exenatide pen, same geometry with two dose-coded bands",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0041",
+      "medication": "Exenatide (unbranded)",
+      "presentation": "Amneal 5 mcg; Amneal 10 mcg",
+      "manufacturer": "Amneal",
+      "asset_filename": "exenatide_amneal_10mcg_pen.png",
+      "requested_filename": "exenatide_amneal_10mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "exenatide-pen",
+      "verified_color_family": "Teal body; 5 orange; 10 yellow",
+      "distinctive_characteristics": "Manufacturer-specific geometry and strong teal shell; keep separate from branded Byetta even though dose colors are similar",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0041",
+      "medication": "Exenatide (unbranded)",
+      "presentation": "Amneal 5 mcg; Amneal 10 mcg",
+      "manufacturer": "Amneal",
+      "asset_filename": "exenatide_amneal_5mcg_pen.png",
+      "requested_filename": "exenatide_amneal_5mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "exenatide-pen",
+      "verified_color_family": "Teal body; 5 orange; 10 yellow",
+      "distinctive_characteristics": "Manufacturer-specific geometry and strong teal shell; keep separate from branded Byetta even though dose colors are similar",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0006",
+      "medication": "Fiasp",
+      "presentation": "FlexTouch; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "fiasp_flextouch.png",
+      "requested_filename": "fiasp_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Deep blue + red + yellow",
+      "distinctive_characteristics": "Non-extending FlexTouch button; current red/yellow coding must not revert to the older yellow-only system",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0006",
+      "medication": "Fiasp",
+      "presentation": "FlexTouch; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "fiasp_penfill_cartridge.png",
+      "requested_filename": "fiasp_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep blue + red + yellow",
+      "distinctive_characteristics": "Non-extending FlexTouch button; current red/yellow coding must not revert to the older yellow-only system",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0006",
+      "medication": "Fiasp",
+      "presentation": "FlexTouch; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "fiasp_vial.png",
+      "requested_filename": "fiasp_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + red + yellow",
+      "distinctive_characteristics": "Non-extending FlexTouch button; current red/yellow coding must not revert to the older yellow-only system",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0007",
+      "medication": "Garzulys",
+      "presentation": "U-100 prefilled pen; vial",
+      "manufacturer": "Meitheal / proprietary dial-a-dose pen",
+      "asset_filename": "garzulys_pen.png",
+      "requested_filename": "garzulys_prefilled_pen.png",
+      "status": "REUSED",
+      "canonical_asset": "garzulys_pen.png"
+    },
+    {
+      "catalog_id": "MED-0007",
+      "medication": "Garzulys",
+      "presentation": "U-100 prefilled pen; vial",
+      "manufacturer": "Meitheal / proprietary dial-a-dose pen",
+      "asset_filename": "garzulys_vial.png",
+      "requested_filename": "garzulys_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Navy + pale gray + orange",
+      "distinctive_characteristics": "Navy cap and rear barrel, unusually large exposed clear cartridge section, pale-gray selector ring, orange push button",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0027",
+      "medication": "Humalog Mix 50/50",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_mix_50_50_kwikpen.png",
+      "requested_filename": "humalog_mix_50_50_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Deep blue + red + white",
+      "distinctive_characteristics": "Same geometry as 75/25 but red band; must not share the yellow treatment",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0027",
+      "medication": "Humalog Mix 50/50",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_mix_50_50_vial.png",
+      "requested_filename": "humalog_mix_50_50_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + red + white",
+      "distinctive_characteristics": "Same geometry as 75/25 but red band; must not share the yellow treatment",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0026",
+      "medication": "Humalog Mix 75/25",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_mix_75_25_kwikpen.png",
+      "requested_filename": "humalog_mix_75_25_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Deep blue + yellow + white",
+      "distinctive_characteristics": "Dark-blue pen body; bright yellow premix band; suspension window cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0026",
+      "medication": "Humalog Mix 75/25",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_mix_75_25_vial.png",
+      "requested_filename": "humalog_mix_75_25_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + yellow + white",
+      "distinctive_characteristics": "Dark-blue pen body; bright yellow premix band; suspension window cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "presentation": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_u100_cartridge.png",
+      "requested_filename": "humalog_u100_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "U-100 deep blue + burgundy; Junior orange; U-200 charcoal + burgundy",
+      "distinctive_characteristics": "Dark blue standard pen, half-unit Junior with orange cue, charcoal concentrated pen; white label zones become unprinted DiaPilot color blocks",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "presentation": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_u100_junior_kwikpen.png",
+      "requested_filename": "humalog_u100_junior_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "U-100 deep blue + burgundy; Junior orange; U-200 charcoal + burgundy",
+      "distinctive_characteristics": "Dark blue standard pen, half-unit Junior with orange cue, charcoal concentrated pen; white label zones become unprinted DiaPilot color blocks",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "presentation": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_u100_kwikpen.png",
+      "requested_filename": "humalog_u100_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "U-100 deep blue + burgundy; Junior orange; U-200 charcoal + burgundy",
+      "distinctive_characteristics": "Dark blue standard pen, half-unit Junior with orange cue, charcoal concentrated pen; white label zones become unprinted DiaPilot color blocks",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "presentation": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_u100_vial.png",
+      "requested_filename": "humalog_u100_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "U-100 deep blue + burgundy; Junior orange; U-200 charcoal + burgundy",
+      "distinctive_characteristics": "Dark blue standard pen, half-unit Junior with orange cue, charcoal concentrated pen; white label zones become unprinted DiaPilot color blocks",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0002",
+      "medication": "Humalog",
+      "presentation": "U-100 KwikPen; U-100 Junior KwikPen; U-200 KwikPen; U-100 vial; U-100 cartridge",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humalog_u200_kwikpen.png",
+      "requested_filename": "humalog_u200_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "U-100 deep blue + burgundy; Junior orange; U-200 charcoal + burgundy",
+      "distinctive_characteristics": "Dark blue standard pen, half-unit Junior with orange cue, charcoal concentrated pen; white label zones become unprinted DiaPilot color blocks",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0029",
+      "medication": "Humulin 70/30",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_70_30_kwikpen.png",
+      "requested_filename": "humulin_70_30_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Beige + brown + white",
+      "distinctive_characteristics": "Beige body with brown ridged dose knob/band; visible suspension cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0029",
+      "medication": "Humulin 70/30",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_70_30_vial.png",
+      "requested_filename": "humulin_70_30_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Beige + brown + white",
+      "distinctive_characteristics": "Beige body with brown ridged dose knob/band; visible suspension cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0015",
+      "medication": "Humulin N",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_n_kwikpen.png",
+      "requested_filename": "humulin_n_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Beige + light green + white",
+      "distinctive_characteristics": "Beige body, pale-green ridged knob and band; cloudy suspension may be subtly indicated through the window",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0015",
+      "medication": "Humulin N",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_n_vial.png",
+      "requested_filename": "humulin_n_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Beige + light green + white",
+      "distinctive_characteristics": "Beige body, pale-green ridged knob and band; cloudy suspension may be subtly indicated through the window",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0011",
+      "medication": "Humulin R U-100",
+      "presentation": "Vial",
+      "manufacturer": "Lilly",
+      "asset_filename": "humulin_r_u100_vial.png",
+      "requested_filename": "humulin_r_u100_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Clear glass + white + red-orange",
+      "distinctive_characteristics": "Classic squat insulin vial; small metal collar and colored cap/label blocks; no pen asset",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0013",
+      "medication": "Humulin R U-500",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_r_u500_kwikpen.png",
+      "requested_filename": "humulin_r_u500_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Aqua + green + white",
+      "distinctive_characteristics": "Aqua body and ridged dose knob; green concentration block; U-500 must remain visibly distinct from U-100",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0013",
+      "medication": "Humulin R U-500",
+      "presentation": "KwikPen; vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "humulin_r_u500_vial.png",
+      "requested_filename": "humulin_r_u500_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Aqua + green + white",
+      "distinctive_characteristics": "Aqua body and ridged dose knob; green concentration block; U-500 must remain visibly distinct from U-100",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0099",
+      "medication": "Insulatard",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "insulatard_innolet.png",
+      "requested_filename": "insulatard_innolet.png",
+      "status": "GENERATED",
+      "device_archetype": "innolet",
+      "verified_color_family": "Green + white + neutral gray",
+      "distinctive_characteristics": "NPH green coding; cloudy suspension and mixing element; wide InnoLet geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0099",
+      "medication": "Insulatard",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "insulatard_penfill_cartridge.png",
+      "requested_filename": "insulatard_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Green + white + neutral gray",
+      "distinctive_characteristics": "NPH green coding; cloudy suspension and mixing element; wide InnoLet geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0099",
+      "medication": "Insulatard",
+      "presentation": "Vial; PenFill cartridge; InnoLet",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "insulatard_vial.png",
+      "requested_filename": "insulatard_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Green + white + neutral gray",
+      "distinctive_characteristics": "NPH green coding; cloudy suspension and mixing element; wide InnoLet geometry",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0008",
+      "medication": "Insulin aspart (unbranded)",
+      "presentation": "FlexPen; vial; cartridge",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "novolog_penfill_cartridge.png",
+      "requested_filename": "insulin_aspart_unbranded_cartridge.png",
+      "status": "REUSED",
+      "canonical_asset": "novolog_penfill_cartridge.png"
+    },
+    {
+      "catalog_id": "MED-0008",
+      "medication": "Insulin aspart (unbranded)",
+      "presentation": "FlexPen; vial; cartridge",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "novorapid_flexpen.png",
+      "requested_filename": "insulin_aspart_unbranded_flexpen.png",
+      "status": "REUSED",
+      "canonical_asset": "novorapid_flexpen.png"
+    },
+    {
+      "catalog_id": "MED-0008",
+      "medication": "Insulin aspart (unbranded)",
+      "presentation": "FlexPen; vial; cartridge",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "novolog_vial.png",
+      "requested_filename": "insulin_aspart_unbranded_vial.png",
+      "status": "REUSED",
+      "canonical_asset": "novolog_vial.png"
+    },
+    {
+      "catalog_id": "MED-0024",
+      "medication": "Insulin degludec (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; U-100 vial",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "tresiba_u100_flextouch.png",
+      "requested_filename": "insulin_degludec_unbranded_u100_pen.png",
+      "status": "REUSED",
+      "canonical_asset": "tresiba_u100_flextouch.png"
+    },
+    {
+      "catalog_id": "MED-0024",
+      "medication": "Insulin degludec (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; U-100 vial",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "tresiba_u200_flextouch.png",
+      "requested_filename": "insulin_degludec_unbranded_u200_pen.png",
+      "status": "REUSED",
+      "canonical_asset": "tresiba_u200_flextouch.png"
+    },
+    {
+      "catalog_id": "MED-0024",
+      "medication": "Insulin degludec (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; U-100 vial",
+      "manufacturer": "Novo Nordisk-authorized unbranded presentation",
+      "asset_filename": "tresiba_u100_vial.png",
+      "requested_filename": "insulin_degludec_unbranded_vial.png",
+      "status": "REUSED",
+      "canonical_asset": "tresiba_u100_vial.png"
+    },
+    {
+      "catalog_id": "MED-0004",
+      "medication": "Insulin lispro (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; vial",
+      "manufacturer": "Lilly-authorized/unbranded presentations",
+      "asset_filename": "humalog_u100_kwikpen.png",
+      "requested_filename": "insulin_lispro_u100_pen.png",
+      "status": "REUSED",
+      "canonical_asset": "humalog_u100_kwikpen.png"
+    },
+    {
+      "catalog_id": "MED-0004",
+      "medication": "Insulin lispro (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; vial",
+      "manufacturer": "Lilly-authorized/unbranded presentations",
+      "asset_filename": "humalog_u100_vial.png",
+      "requested_filename": "insulin_lispro_u100_vial.png",
+      "status": "REUSED",
+      "canonical_asset": "humalog_u100_vial.png"
+    },
+    {
+      "catalog_id": "MED-0004",
+      "medication": "Insulin lispro (unbranded)",
+      "presentation": "U-100 pen; U-200 pen; vial",
+      "manufacturer": "Lilly-authorized/unbranded presentations",
+      "asset_filename": "humalog_u200_kwikpen.png",
+      "requested_filename": "insulin_lispro_u200_pen.png",
+      "status": "REUSED",
+      "canonical_asset": "humalog_u200_kwikpen.png"
+    },
+    {
+      "catalog_id": "MED-0103",
+      "medication": "Kyinsu",
+      "presentation": "U-700 insulin icodec + semaglutide FlexTouch",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "kyinsu_flextouch.png",
+      "requested_filename": "kyinsu_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Pink body + green cap/control",
+      "distinctive_characteristics": "Distinctive pink-and-green color split, FlexTouch control geometry, clear cartridge window",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0017",
+      "medication": "Lantus",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "lantus_solostar.png",
+      "requested_filename": "lantus_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Cool gray + purple",
+      "distinctive_characteristics": "Light-gray pen body and cap with strong purple injection button/end cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0017",
+      "medication": "Lantus",
+      "presentation": "SoloStar; vial",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "lantus_vial.png",
+      "requested_filename": "lantus_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Cool gray + purple",
+      "distinctive_characteristics": "Light-gray pen body and cap with strong purple injection button/end cue",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0033",
+      "medication": "Levemir",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "levemir_flexpen.png",
+      "requested_filename": "levemir_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Teal-green + deep navy",
+      "distinctive_characteristics": "Green/teal barrel or label field, navy cap/end; U.S. legacy but still relevant internationally/history",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0033",
+      "medication": "Levemir",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "levemir_vial.png",
+      "requested_filename": "levemir_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Teal-green + deep navy",
+      "distinctive_characteristics": "Green/teal barrel or label field, navy cap/end; U.S. legacy but still relevant internationally/history",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0039",
+      "medication": "Liraglutide (generic)",
+      "presentation": "Hikma/Hybio pen; Biocon pen",
+      "manufacturer": "Manufacturer-specific generic pens",
+      "asset_filename": null,
+      "requested_filename": "liraglutide_biocon_pen.png",
+      "status": "HELD",
+      "reason": "Commercial pen appearance remains insufficiently verified in Phase 1 evidence."
+    },
+    {
+      "catalog_id": "MED-0039",
+      "medication": "Liraglutide (generic)",
+      "presentation": "Hikma/Hybio pen; Biocon pen",
+      "manufacturer": "Manufacturer-specific generic pens",
+      "asset_filename": "liraglutide_hikma_pen.png",
+      "requested_filename": "liraglutide_hikma_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Hikma: blue + gray + black; Biocon: **hold pending verified commercial imagery**",
+      "distinctive_characteristics": "The Hikma pen has a blue cap/body, gray identification panel and black dial end. Do not use one generic asset for all suppliers",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0001",
+      "medication": "Lyumjev",
+      "presentation": "U-100 KwikPen; U-200 KwikPen; U-100 vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "lyumjev_u100_kwikpen.png",
+      "requested_filename": "lyumjev_u100_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Warm taupe body; U-100 blue controls; U-200 taupe controls with yellow warning accent",
+      "distinctive_characteristics": "Same KwikPen geometry; U-100 blue ridged knob; U-200 neutral knob and yellow concentration cue; vial is clear glass with blue/yellow family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0001",
+      "medication": "Lyumjev",
+      "presentation": "U-100 KwikPen; U-200 KwikPen; U-100 vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "lyumjev_u100_vial.png",
+      "requested_filename": "lyumjev_u100_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Warm taupe body; U-100 blue controls; U-200 taupe controls with yellow warning accent",
+      "distinctive_characteristics": "Same KwikPen geometry; U-100 blue ridged knob; U-200 neutral knob and yellow concentration cue; vial is clear glass with blue/yellow family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0001",
+      "medication": "Lyumjev",
+      "presentation": "U-100 KwikPen; U-200 KwikPen; U-100 vial",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "lyumjev_u200_kwikpen.png",
+      "requested_filename": "lyumjev_u200_kwikpen.png",
+      "status": "GENERATED",
+      "device_archetype": "kwikpen",
+      "verified_color_family": "Warm taupe body; U-100 blue controls; U-200 taupe controls with yellow warning accent",
+      "distinctive_characteristics": "Same KwikPen geometry; U-100 blue ridged knob; U-200 neutral knob and yellow concentration cue; vial is clear glass with blue/yellow family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0101",
+      "medication": "Lyxumia",
+      "presentation": "10 mcg; 20 mcg pens",
+      "manufacturer": "Sanofi",
+      "asset_filename": "lyxumia_10mcg_pen.png",
+      "requested_filename": "lyxumia_10mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10 green; 20 burgundy/purple",
+      "distinctive_characteristics": "Same active drug family as legacy Adlyxin but region-specific presentation; strong full-color dose distinction",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0101",
+      "medication": "Lyxumia",
+      "presentation": "10 mcg; 20 mcg pens",
+      "manufacturer": "Sanofi",
+      "asset_filename": "lyxumia_20mcg_pen.png",
+      "requested_filename": "lyxumia_20mcg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10 green; 20 burgundy/purple",
+      "distinctive_characteristics": "Same active drug family as legacy Adlyxin but region-specific presentation; strong full-color dose distinction",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_autoinjector_10mg.png",
+      "requested_filename": "mounjaro_autoinjector_10mg.png",
+      "status": "GENERATED",
+      "device_archetype": "mounjaro-autoinjector",
+      "verified_color_family": "Neutral white/clear or gray body + purple control; dose accents: 2.5 gray, 5 purple, 7.5 green, 10 pink, 12.5 blue, 15 orange",
+      "distinctive_characteristics": "Autoinjector has clear base, gray cap and purple button; KwikPen is materially different; vial is a third form. All six strengths require separate assets in each supported presentation",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_autoinjector_12_5mg.png",
+      "requested_filename": "mounjaro_autoinjector_12_5mg.png",
+      "status": "GENERATED",
+      "device_archetype": "mounjaro-autoinjector",
+      "verified_color_family": "Neutral white/clear or gray body + purple control; dose accents: 2.5 gray, 5 purple, 7.5 green, 10 pink, 12.5 blue, 15 orange",
+      "distinctive_characteristics": "Autoinjector has clear base, gray cap and purple button; KwikPen is materially different; vial is a third form. All six strengths require separate assets in each supported presentation",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_autoinjector_15mg.png",
+      "requested_filename": "mounjaro_autoinjector_15mg.png",
+      "status": "GENERATED",
+      "device_archetype": "mounjaro-autoinjector",
+      "verified_color_family": "Neutral white/clear or gray body + purple control; dose accents: 2.5 gray, 5 purple, 7.5 green, 10 pink, 12.5 blue, 15 orange",
+      "distinctive_characteristics": "Autoinjector has clear base, gray cap and purple button; KwikPen is materially different; vial is a third form. All six strengths require separate assets in each supported presentation",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_autoinjector_2_5mg.png",
+      "requested_filename": "mounjaro_autoinjector_2_5mg.png",
+      "status": "GENERATED",
+      "device_archetype": "mounjaro-autoinjector",
+      "verified_color_family": "Neutral white/clear or gray body + purple control; dose accents: 2.5 gray, 5 purple, 7.5 green, 10 pink, 12.5 blue, 15 orange",
+      "distinctive_characteristics": "Autoinjector has clear base, gray cap and purple button; KwikPen is materially different; vial is a third form. All six strengths require separate assets in each supported presentation",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_autoinjector_5mg.png",
+      "requested_filename": "mounjaro_autoinjector_5mg.png",
+      "status": "GENERATED",
+      "device_archetype": "mounjaro-autoinjector",
+      "verified_color_family": "Neutral white/clear or gray body + purple control; dose accents: 2.5 gray, 5 purple, 7.5 green, 10 pink, 12.5 blue, 15 orange",
+      "distinctive_characteristics": "Autoinjector has clear base, gray cap and purple button; KwikPen is materially different; vial is a third form. All six strengths require separate assets in each supported presentation",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": "mounjaro_7_5mg_autoinjector.png",
+      "requested_filename": "mounjaro_autoinjector_7_5mg.png",
+      "status": "REUSED",
+      "canonical_asset": "mounjaro_7_5mg_autoinjector.png"
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_10mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_12_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_15mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_2_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_kwikpen_7_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported international market presentation was not resolved to a verified IFU/device image."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_10mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_12_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_15mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_2_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0035",
+      "medication": "Mounjaro",
+      "presentation": "Six U.S. autoinjectors; six international KwikPens; six market-specific vials",
+      "manufacturer": "Lilly",
+      "asset_filename": null,
+      "requested_filename": "mounjaro_vial_7_5mg.png",
+      "status": "HELD",
+      "reason": "Exact supported market-specific vial presentation was not resolved to a verified official visual reference."
+    },
+    {
+      "catalog_id": "MED-0014",
+      "medication": "Myxredlin",
+      "presentation": "100 mL ready-to-use infusion bag",
+      "manufacturer": "Baxter / Galaxy container",
+      "asset_filename": "myxredlin_infusion_bag.png",
+      "requested_filename": "myxredlin_infusion_bag.png",
+      "status": "GENERATED",
+      "device_archetype": "infusion-bag",
+      "verified_color_family": "Clear + white + red",
+      "distinctive_characteristics": "Soft rectangular non-PVC bag, suspension eyelet and ports, large white/red clinical panel transformed into unprinted color blocking",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0030",
+      "medication": "Novolin 70/30",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_70_30_flexpen.png",
+      "requested_filename": "novolin_70_30_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Deep blue + orange + white/brown",
+      "distinctive_characteristics": "Blue FlexPen with orange push button and premix-coded field; distinct from green Novolin N",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0030",
+      "medication": "Novolin 70/30",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_70_30_vial.png",
+      "requested_filename": "novolin_70_30_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + orange + white/brown",
+      "distinctive_characteristics": "Blue FlexPen with orange push button and premix-coded field; distinct from green Novolin N",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0016",
+      "medication": "Novolin N",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_n_flexpen.png",
+      "requested_filename": "novolin_n_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Deep blue + green + white",
+      "distinctive_characteristics": "Blue FlexPen shell, green NPH coding, mixing-ball/cartridge cues kept subtle",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0016",
+      "medication": "Novolin N",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_n_vial.png",
+      "requested_filename": "novolin_n_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + green + white",
+      "distinctive_characteristics": "Blue FlexPen shell, green NPH coding, mixing-ball/cartridge cues kept subtle",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0012",
+      "medication": "Novolin R",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_r_flexpen.png",
+      "requested_filename": "novolin_r_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Deep blue + yellow-orange",
+      "distinctive_characteristics": "Shared FlexPen proportions, warm rapid/regular-insulin accent and button; clear glass vial equivalent",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0012",
+      "medication": "Novolin R",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolin_r_vial.png",
+      "requested_filename": "novolin_r_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + yellow-orange",
+      "distinctive_characteristics": "Shared FlexPen proportions, warm rapid/regular-insulin accent and button; clear glass vial equivalent",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0005",
+      "medication": "NovoLog",
+      "presentation": "FlexPen; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novorapid_flexpen.png",
+      "requested_filename": "novolog_flexpen.png",
+      "status": "REUSED",
+      "canonical_asset": "novorapid_flexpen.png"
+    },
+    {
+      "catalog_id": "MED-0028",
+      "medication": "NovoLog Mix 70/30",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolog_mix_70_30_flexpen.png",
+      "requested_filename": "novolog_mix_70_30_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Deep blue + pale blue/white + warm button accent",
+      "distinctive_characteristics": "Blue FlexPen family, premix suspension/mixing cue and differentiated banding",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0028",
+      "medication": "NovoLog Mix 70/30",
+      "presentation": "FlexPen; vial",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolog_mix_70_30_vial.png",
+      "requested_filename": "novolog_mix_70_30_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep blue + pale blue/white + warm button accent",
+      "distinctive_characteristics": "Blue FlexPen family, premix suspension/mixing cue and differentiated banding",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0005",
+      "medication": "NovoLog",
+      "presentation": "FlexPen; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolog_penfill_cartridge.png",
+      "requested_filename": "novolog_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep navy + vivid orange + white",
+      "distinctive_characteristics": "Slim blue FlexPen, orange dose button/accent zone, clear cartridge window; vial and cartridge retain orange coding",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0005",
+      "medication": "NovoLog",
+      "presentation": "FlexPen; vial; PenFill cartridge",
+      "manufacturer": "Novo Nordisk / FlexPen",
+      "asset_filename": "novolog_vial.png",
+      "requested_filename": "novolog_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep navy + vivid orange + white",
+      "distinctive_characteristics": "Slim blue FlexPen, orange dose button/accent zone, clear cartridge window; vial and cartridge retain orange coding",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0096",
+      "medication": "NovoMix 30",
+      "presentation": "FlexPen; PenFill cartridge",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novomix_30_flexpen.png",
+      "requested_filename": "novomix_30_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "flexpen",
+      "verified_color_family": "Deep blue + blue/white premix field",
+      "distinctive_characteristics": "Dark-blue FlexPen, cloudy suspension cues, blue/white identification band",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0096",
+      "medication": "NovoMix 30",
+      "presentation": "FlexPen; PenFill cartridge",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novomix_30_penfill_cartridge.png",
+      "requested_filename": "novomix_30_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep blue + blue/white premix field",
+      "distinctive_characteristics": "Dark-blue FlexPen, cloudy suspension cues, blue/white identification band",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0095",
+      "medication": "NovoRapid",
+      "presentation": "FlexPen; vial; PenFill cartridge; PumpCart",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novorapid_flexpen.png",
+      "requested_filename": "novorapid_flexpen.png",
+      "status": "GENERATED",
+      "device_archetype": "phase2.1-master",
+      "verified_color_family": "Deep navy + orange + white",
+      "distinctive_characteristics": "International counterpart to NovoLog; orange coding is essential. PumpCart is a distinct compact pump cartridge, not a pen",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0095",
+      "medication": "NovoRapid",
+      "presentation": "FlexPen; vial; PenFill cartridge; PumpCart",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novorapid_penfill_cartridge.png",
+      "requested_filename": "novorapid_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep navy + orange + white",
+      "distinctive_characteristics": "International counterpart to NovoLog; orange coding is essential. PumpCart is a distinct compact pump cartridge, not a pen",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0095",
+      "medication": "NovoRapid",
+      "presentation": "FlexPen; vial; PenFill cartridge; PumpCart",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novorapid_pumpcart.png",
+      "requested_filename": "novorapid_pumpcart.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep navy + orange + white",
+      "distinctive_characteristics": "International counterpart to NovoLog; orange coding is essential. PumpCart is a distinct compact pump cartridge, not a pen",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0095",
+      "medication": "NovoRapid",
+      "presentation": "FlexPen; vial; PenFill cartridge; PumpCart",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "novorapid_vial.png",
+      "requested_filename": "novorapid_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Deep navy + orange + white",
+      "distinctive_characteristics": "International counterpart to NovoLog; orange coding is essential. PumpCart is a distinct compact pump cartridge, not a pen",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0034",
+      "medication": "Ozempic injection",
+      "presentation": "0.25/0.5 mg; 1 mg; 2 mg pens",
+      "manufacturer": "Novo Nordisk / multi-dose pen",
+      "asset_filename": "ozempic_0_25_0_5mg_pen.png",
+      "requested_filename": "ozempic_0_25_0_5mg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "ozempic-multidose",
+      "verified_color_family": "Light blue body; red, blue, or yellow strength accent",
+      "distinctive_characteristics": "Same pen geometry, gray dose end, three essential strength-coded color treatments",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0034",
+      "medication": "Ozempic injection",
+      "presentation": "0.25/0.5 mg; 1 mg; 2 mg pens",
+      "manufacturer": "Novo Nordisk / multi-dose pen",
+      "asset_filename": "ozempic_1mg_pen.png",
+      "requested_filename": "ozempic_1mg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "ozempic-multidose",
+      "verified_color_family": "Light blue body; red, blue, or yellow strength accent",
+      "distinctive_characteristics": "Same pen geometry, gray dose end, three essential strength-coded color treatments",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0034",
+      "medication": "Ozempic injection",
+      "presentation": "0.25/0.5 mg; 1 mg; 2 mg pens",
+      "manufacturer": "Novo Nordisk / multi-dose pen",
+      "asset_filename": "ozempic_2mg_pen.png",
+      "requested_filename": "ozempic_2mg_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "ozempic-multidose",
+      "verified_color_family": "Light blue body; red, blue, or yellow strength accent",
+      "distinctive_characteristics": "Same pen geometry, gray dose end, three essential strength-coded color treatments",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0020",
+      "medication": "Rezvoglar",
+      "presentation": "KwikPen",
+      "manufacturer": "Lilly / KwikPen",
+      "asset_filename": "basaglar_kwikpen.png",
+      "requested_filename": "rezvoglar_kwikpen.png",
+      "status": "REUSED",
+      "canonical_asset": "basaglar_kwikpen.png"
+    },
+    {
+      "catalog_id": "MED-0097",
+      "medication": "Ryzodeg 70/30",
+      "presentation": "FlexTouch; PenFill cartridge",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "ryzodeg_70_30_flextouch.png",
+      "requested_filename": "ryzodeg_70_30_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Deep navy + medium blue + white",
+      "distinctive_characteristics": "FlexTouch non-extending button; calmer blue combination coding than orange NovoRapid or green Tresiba",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0097",
+      "medication": "Ryzodeg 70/30",
+      "presentation": "FlexTouch; PenFill cartridge",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "ryzodeg_70_30_penfill_cartridge.png",
+      "requested_filename": "ryzodeg_70_30_penfill_cartridge.png",
+      "status": "GENERATED",
+      "device_archetype": "cartridge",
+      "verified_color_family": "Deep navy + medium blue + white",
+      "distinctive_characteristics": "FlexTouch non-extending button; calmer blue combination coding than orange NovoRapid or green Tresiba",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0019",
+      "medication": "Semglee",
+      "presentation": "Prefilled pen; vial",
+      "manufacturer": "Biocon/Viatris",
+      "asset_filename": "semglee_prefilled_pen.png",
+      "requested_filename": "semglee_prefilled_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Cobalt blue + lavender/purple",
+      "distinctive_characteristics": "Blue cap/body with broad lavender band and purple end; vial mirrors the purple/blue family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0019",
+      "medication": "Semglee",
+      "presentation": "Prefilled pen; vial",
+      "manufacturer": "Biocon/Viatris",
+      "asset_filename": "semglee_vial.png",
+      "requested_filename": "semglee_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Cobalt blue + lavender/purple",
+      "distinctive_characteristics": "Blue cap/body with broad lavender band and purple end; vial mirrors the purple/blue family",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0031",
+      "medication": "Soliqua 100/33",
+      "presentation": "SoloStar",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "soliqua_100_33_solostar.png",
+      "requested_filename": "soliqua_100_33_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Light green + orange",
+      "distinctive_characteristics": "Light-green SoloStar barrel/cap and bright orange injection button",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0102",
+      "medication": "Suliqua",
+      "presentation": "10\u201340 pen; 30\u201360 pen",
+      "manufacturer": "Sanofi / SoloStar-derived",
+      "asset_filename": "suliqua_10_40_pen.png",
+      "requested_filename": "suliqua_10_40_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10\u201340 peach + orange; 30\u201360 olive + dark orange",
+      "distinctive_characteristics": "Two ratio pens share geometry but use intentionally different body/cap colors and orange-family buttons",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0102",
+      "medication": "Suliqua",
+      "presentation": "10\u201340 pen; 30\u201360 pen",
+      "manufacturer": "Sanofi / SoloStar-derived",
+      "asset_filename": "suliqua_30_60_pen.png",
+      "requested_filename": "suliqua_30_60_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "10\u201340 peach + orange; 30\u201360 olive + dark orange",
+      "distinctive_characteristics": "Two ratio pens share geometry but use intentionally different body/cap colors and orange-family buttons",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0042",
+      "medication": "SymlinPen",
+      "presentation": "60; 120",
+      "manufacturer": "AstraZeneca/legacy Amylin platform",
+      "asset_filename": null,
+      "requested_filename": "symlinpen_120.png",
+      "status": "HELD",
+      "reason": "Current distribution presentation photography was not sufficiently verified."
+    },
+    {
+      "catalog_id": "MED-0042",
+      "medication": "SymlinPen",
+      "presentation": "60; 120",
+      "manufacturer": "AstraZeneca/legacy Amylin platform",
+      "asset_filename": null,
+      "requested_filename": "symlinpen_60.png",
+      "status": "HELD",
+      "reason": "Current distribution presentation photography was not sufficiently verified."
+    },
+    {
+      "catalog_id": "MED-0022",
+      "medication": "Toujeo Max",
+      "presentation": "U-300 Max SoloStar",
+      "manufacturer": "Sanofi / Max SoloStar",
+      "asset_filename": "toujeo_max_solostar.png",
+      "requested_filename": "toujeo_max_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Light gray + green + purple",
+      "distinctive_characteristics": "Larger/thicker high-capacity body than standard Toujeo; green button with purple identification band",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0021",
+      "medication": "Toujeo",
+      "presentation": "U-300 SoloStar",
+      "manufacturer": "Sanofi / SoloStar",
+      "asset_filename": "toujeo_solostar.png",
+      "requested_filename": "toujeo_solostar.png",
+      "status": "GENERATED",
+      "device_archetype": "solostar",
+      "verified_color_family": "Light gray + green",
+      "distinctive_characteristics": "Standard-capacity SoloStar proportions, green dose button and green band",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0023",
+      "medication": "Tresiba",
+      "presentation": "U-100 FlexTouch; U-200 FlexTouch; U-100 vial",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "tresiba_u100_flextouch.png",
+      "requested_filename": "tresiba_u100_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Navy + light green (U-100); navy + dark green (U-200)",
+      "distinctive_characteristics": "Identical family and non-extending button, differentiated by green value and concentration treatment",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0023",
+      "medication": "Tresiba",
+      "presentation": "U-100 FlexTouch; U-200 FlexTouch; U-100 vial",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "tresiba_u100_vial.png",
+      "requested_filename": "tresiba_u100_vial.png",
+      "status": "GENERATED",
+      "device_archetype": "vial",
+      "verified_color_family": "Navy + light green (U-100); navy + dark green (U-200)",
+      "distinctive_characteristics": "Identical family and non-extending button, differentiated by green value and concentration treatment",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0023",
+      "medication": "Tresiba",
+      "presentation": "U-100 FlexTouch; U-200 FlexTouch; U-100 vial",
+      "manufacturer": "Novo Nordisk / FlexTouch",
+      "asset_filename": "tresiba_u200_flextouch.png",
+      "requested_filename": "tresiba_u200_flextouch.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Navy + light green (U-100); navy + dark green (U-200)",
+      "distinctive_characteristics": "Identical family and non-extending button, differentiated by green value and concentration treatment",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0036",
+      "medication": "Trulicity",
+      "presentation": "0.75, 1.5, 3, and 4.5 mg autoinjectors",
+      "manufacturer": "Lilly",
+      "asset_filename": "trulicity_0_75mg_autoinjector.png",
+      "requested_filename": "trulicity_0_75mg_autoinjector.png",
+      "status": "GENERATED",
+      "device_archetype": "trulicity",
+      "verified_color_family": "White/clear + green control; strength accents yellow, blue, gray, green",
+      "distinctive_characteristics": "Ribbed white upper shell, clear lower chamber, fixed-dose color band; one asset per strength",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0036",
+      "medication": "Trulicity",
+      "presentation": "0.75, 1.5, 3, and 4.5 mg autoinjectors",
+      "manufacturer": "Lilly",
+      "asset_filename": "trulicity_1_5mg_autoinjector.png",
+      "requested_filename": "trulicity_1_5mg_autoinjector.png",
+      "status": "GENERATED",
+      "device_archetype": "trulicity",
+      "verified_color_family": "White/clear + green control; strength accents yellow, blue, gray, green",
+      "distinctive_characteristics": "Ribbed white upper shell, clear lower chamber, fixed-dose color band; one asset per strength",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0036",
+      "medication": "Trulicity",
+      "presentation": "0.75, 1.5, 3, and 4.5 mg autoinjectors",
+      "manufacturer": "Lilly",
+      "asset_filename": "trulicity_3mg_autoinjector.png",
+      "requested_filename": "trulicity_3mg_autoinjector.png",
+      "status": "GENERATED",
+      "device_archetype": "trulicity",
+      "verified_color_family": "White/clear + green control; strength accents yellow, blue, gray, green",
+      "distinctive_characteristics": "Ribbed white upper shell, clear lower chamber, fixed-dose color band; one asset per strength",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0036",
+      "medication": "Trulicity",
+      "presentation": "0.75, 1.5, 3, and 4.5 mg autoinjectors",
+      "manufacturer": "Lilly",
+      "asset_filename": "trulicity_4_5mg_autoinjector.png",
+      "requested_filename": "trulicity_4_5mg_autoinjector.png",
+      "status": "GENERATED",
+      "device_archetype": "trulicity",
+      "verified_color_family": "White/clear + green control; strength accents yellow, blue, gray, green",
+      "distinctive_characteristics": "Ribbed white upper shell, clear lower chamber, fixed-dose color band; one asset per strength",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0038",
+      "medication": "Victoza",
+      "presentation": "6 mg/mL multi-dose pen",
+      "manufacturer": "Novo Nordisk",
+      "asset_filename": "victoza_pen.png",
+      "requested_filename": "victoza_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Deep blue + burgundy/maroon",
+      "distinctive_characteristics": "Blue pen/cap family, dark dose end, broad warm burgundy identification field",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    },
+    {
+      "catalog_id": "MED-0032",
+      "medication": "Xultophy 100/3.6",
+      "presentation": "Prefilled pen",
+      "manufacturer": "Novo Nordisk / FlexTouch-family",
+      "asset_filename": "xultophy_100_3_6_pen.png",
+      "requested_filename": "xultophy_100_3_6_pen.png",
+      "status": "GENERATED",
+      "device_archetype": "flextouch",
+      "verified_color_family": "Deep navy + magenta/pink",
+      "distinctive_characteristics": "Dark-blue pen geometry with pink cap/button/accent band",
+      "source_basis": "Phase 1 authoritative research set plus locked Phase 2.1 master quartet",
+      "generation_version": "phase3-family-template-v1"
+    }
+  ]
+}

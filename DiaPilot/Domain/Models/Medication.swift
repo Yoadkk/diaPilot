@@ -1,0 +1,128 @@
+import Foundation
+
+struct Medication: Identifiable, Codable, Equatable, Sendable {
+    let id: UUID
+    let ownerID: UUID
+    var name: String
+    var usageType: MedicationUsageType
+    var deliveryMethod: DeliveryMethod
+    var defaultDose: Double
+    var doseUnit: DoseUnit
+    var schedule: MedicationSchedule?
+    /// User-entered start date. Pens additionally retain their precise opening date on `Pen`.
+    var startedAt: Date? = nil
+    let createdAt: Date
+    var updatedAt: Date
+    /// Optional catalog reference. Catalog metadata remains separate from the user's record.
+    var catalogID: String? = nil
+    /// Stable commercial-presentation identity resolved through the bundled Phase 3 manifest.
+    var presentationID: String? = nil
+    /// Human-facing presentation snapshot, for example "SoloStar pen".
+    var presentationName: String? = nil
+    /// Human-facing strength/concentration snapshot, for example "U-100".
+    var strength: String? = nil
+    var lifecycleState: MedicationLifecycleState = .active
+    var endedAt: Date? = nil
+}
+
+enum MedicationLifecycleState: String, Codable, CaseIterable, Sendable {
+    case active
+    case finished
+    case archived
+}
+
+enum MedicationUsageType: String, Codable, CaseIterable, Sendable {
+    case scheduled
+    case asNeeded
+    case other
+}
+
+extension MedicationUsageType {
+    var displayName: String {
+        switch self {
+        case .scheduled: "Planned"
+        case .asNeeded: "As needed"
+        case .other: "Other"
+        }
+    }
+}
+
+enum DeliveryMethod: String, Codable, CaseIterable, Sendable {
+    case pen
+    case injection
+    case oral
+    case inhaled
+    /// Classifies medication delivered by a pump. A future Pump remains a separate domain entity.
+    case pump
+    case other
+}
+
+extension DeliveryMethod {
+    var displayName: String {
+        switch self {
+        case .pen: "Pen"
+        case .injection: "Injection"
+        case .oral: "Oral"
+        case .inhaled: "Inhaled"
+        case .pump: "Pump"
+        case .other: "Other"
+        }
+    }
+
+    var systemImage: String {
+        switch self {
+        case .pen, .injection: "syringe"
+        case .oral: "pills"
+        case .inhaled: "lungs"
+        case .pump: "waveform.path.ecg.rectangle"
+        case .other: "cross.case"
+        }
+    }
+}
+
+struct DoseUnit: RawRepresentable, Codable, Hashable, Sendable {
+    let rawValue: String
+
+    init(rawValue: String) {
+        self.rawValue = rawValue
+    }
+
+    static let units = Self(rawValue: "units")
+    static let milligrams = Self(rawValue: "mg")
+    static let micrograms = Self(rawValue: "mcg")
+    static let milliliters = Self(rawValue: "mL")
+    static let tablets = Self(rawValue: "tablets")
+    static let doseSteps = Self(rawValue: "dose steps")
+    static let inhaledUnits = Self(rawValue: "inhaled units")
+
+    var displayName: String { rawValue }
+}
+
+struct MedicationSchedule: Codable, Equatable, Sendable {
+    var frequency: ScheduleFrequency
+    /// One or more user-local minutes after midnight (0...1439).
+    /// Multiple values represent real twice-daily and other fixed multi-time schedules.
+    var minutesOfDay: [Int]
+    /// Calendar weekday (1...7) for weekly schedules; nil for daily schedules.
+    var weekday: Int?
+
+    var isValid: Bool {
+        guard
+            !minutesOfDay.isEmpty,
+            minutesOfDay.allSatisfy({ (0...1439).contains($0) }),
+            Set(minutesOfDay).count == minutesOfDay.count
+        else {
+            return false
+        }
+
+        return switch frequency {
+        case .daily: weekday == nil
+        case .weekly: weekday.map { (1...7).contains($0) } == true
+        }
+    }
+}
+
+enum ScheduleFrequency: String, Codable, CaseIterable, Sendable {
+    case daily
+    case weekly
+}

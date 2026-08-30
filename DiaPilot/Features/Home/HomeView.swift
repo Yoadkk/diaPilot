@@ -1,0 +1,234 @@
+import SwiftUI
+
+struct HomeView: View {
+    let store: MedicationStore
+    @State private var presentedSheet: HomeSheet?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 20) {
+                    HomeHeader { presentedSheet = .add }
+
+                    if store.activeMedications.isEmpty {
+                        EmptyMedicationView { presentedSheet = .add }
+                    } else {
+                        ActiveMedicationSection(
+                            medications: store.activeMedications,
+                            visualForMedication: store.visual(for:),
+                            logAction: { presentedSheet = .log($0) }
+                        )
+                        MedicationReadinessCard(medications: store.activeMedications)
+                    }
+
+                    if !store.recentLogs.isEmpty {
+                        RecentActivitySection(logs: Array(store.recentLogs.prefix(3)))
+                    }
+                }
+                .padding(.horizontal, 18)
+                .padding(.top, 10)
+                .padding(.bottom, 32)
+            }
+            .background(DiaPilotStyle.canvas)
+            .navigationDestination(for: UUID.self) { id in
+                MedicationDetailView(medicationID: id, store: store)
+            }
+            .overlay {
+                if store.isLoading && store.activeMedications.isEmpty {
+                    ProgressView("Loading medications")
+                }
+            }
+            .refreshable { await store.load() }
+            .task { await store.load() }
+            .sheet(item: $presentedSheet) { sheet in
+                switch sheet {
+                case .add:
+                    AddMedicationFlow(store: store)
+                case let .log(id):
+                    LogUseView(medicationID: id, store: store)
+                }
+            }
+            .alert("Unable to load medications", isPresented: loadErrorIsPresented) {
+                Button("Try Again") { Task { await store.load() } }
+                Button("Dismiss", role: .cancel) { store.clearError() }
+            } message: {
+                Text(store.errorMessage ?? "Please try again.")
+            }
+        }
+    }
+
+    private var loadErrorIsPresented: Binding<Bool> {
+        Binding(
+            get: { store.errorMessage != nil },
+            set: { if !$0 { store.clearError() } }
+        )
+    }
+}
+
+private enum HomeSheet: Identifiable {
+    case add
+    case log(UUID)
+
+    var id: String {
+        switch self {
+        case .add: "add"
+        case let .log(id): "log-\(id)"
+        }
+    }
+}
+
+private struct HomeHeader: View {
+    let addAction: () -> Void
+
+    var body: some View {
+        HStack(alignment: .center, spacing: 16) {
+            VStack(alignment: .leading, spacing: 5) {
+                Text("Dia Pilot")
+                    .font(.largeTitle.bold())
+                Text("Stay on track. Live your life.")
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 12)
+            Button(action: addAction) {
+                Image(systemName: "plus")
+                    .font(.title2.weight(.medium))
+                    .foregroundStyle(.white)
+                    .frame(width: 52, height: 52)
+                    .background(DiaPilotStyle.teal, in: .circle)
+                    .shadow(color: DiaPilotStyle.teal.opacity(0.24), radius: 10, y: 5)
+            }
+            .accessibilityLabel("Add medication")
+            .accessibilityIdentifier("home-add-medication")
+        }
+        .padding(.top, 4)
+    }
+}
+
+private struct ActiveMedicationSection: View {
+    let medications: [MedicationOverview]
+    let visualForMedication: (Medication) -> MedicationVisual
+    let logAction: (UUID) -> Void
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 12) {
+            Text("My Medications")
+                .font(.title3.bold())
+            ForEach(medications) { medication in
+                MedicationCard(
+                    item: medication,
+                    visual: visualForMedication(medication.medication),
+                    logAction: logAction
+                )
+            }
+        }
+    }
+}
+
+private struct EmptyMedicationView: View {
+    let addAction: () -> Void
+
+    var body: some View {
+        VStack(spacing: 16) {
+            MedicationDeviceImage(
+                visual: MedicationVisual(
+                    presentationID: nil,
+                    status: .unmapped,
+                    assetName: nil,
+                    category: .pen,
+                    fallbackReason: .unmapped
+                )
+            )
+                .frame(width: 142, height: 78)
+            VStack(spacing: 5) {
+                Text("Add your current medication")
+                    .font(.title3.bold())
+                Text("Choose it from the catalog, then logging takes only a few taps.")
+                    .font(.subheadline)
+                    .multilineTextAlignment(.center)
+                    .foregroundStyle(.secondary)
+            }
+            Button("Add Medication", systemImage: "plus", action: addAction)
+                .buttonStyle(.borderedProminent)
+                .tint(DiaPilotStyle.teal)
+                .controlSize(.large)
+                .accessibilityIdentifier("empty-add-medication")
+        }
+        .frame(maxWidth: .infinity)
+        .padding(.vertical, 30)
+        .padding(.horizontal, 22)
+        .diaPilotCard(cornerRadius: 22)
+        .accessibilityElement(children: .contain)
+    }
+}
+
+private struct MedicationReadinessCard: View {
+    let medications: [MedicationOverview]
+
+    private var scheduled: [MedicationOverview] {
+        medications.filter {
+            if case .progress = $0.completion { return true }
+            return false
+        }
+    }
+
+    private var completedCount: Int {
+        scheduled.filter { $0.completion.isComplete }.count
+    }
+
+    var body: some View {
+        HStack(spacing: 13) {
+            Image(systemName: statusIcon)
+                .font(.title3.bold())
+                .foregroundStyle(.white)
+                .frame(width: 42, height: 42)
+                .background(statusColor, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(title)
+                    .font(.headline)
+                Text(message)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+            }
+            Spacer(minLength: 0)
+        }
+        .padding(15)
+        .background(statusColor.opacity(0.07), in: .rect(cornerRadius: 18))
+        .overlay {
+            RoundedRectangle(cornerRadius: 18)
+                .stroke(statusColor.opacity(0.12), lineWidth: 1)
+        }
+        .accessibilityElement(children: .combine)
+    }
+
+    private var allComplete: Bool { !scheduled.isEmpty && completedCount == scheduled.count }
+    private var title: String { scheduled.isEmpty ? "Logging is ready" : allComplete ? "All set!" : "Today’s plan" }
+    private var message: String {
+        if scheduled.isEmpty { return "No tracking schedule configured. Log only what you report." }
+        if allComplete { return "All of today’s planned logs are recorded." }
+        let remaining = scheduled.count - completedCount
+        return "\(remaining) medication plan\(remaining == 1 ? "" : "s") still in progress."
+    }
+    private var statusIcon: String { allComplete ? "checkmark" : "list.clipboard.fill" }
+    private var statusColor: Color { allComplete ? DiaPilotStyle.teal : DiaPilotStyle.purple }
+}
+
+private struct RecentActivitySection: View {
+    let logs: [DoseLog]
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Recent Activity")
+                .font(.title3.bold())
+            VStack(spacing: 0) {
+                ForEach(logs) { log in
+                    DoseLogRow(log: log)
+                    if log.id != logs.last?.id { Divider().padding(.leading, 44) }
+                }
+            }
+            .padding(.horizontal, 14)
+            .diaPilotCard(cornerRadius: 18)
+        }
+    }
+}

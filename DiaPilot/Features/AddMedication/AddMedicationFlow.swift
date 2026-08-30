@@ -1,0 +1,276 @@
+import SwiftUI
+
+struct AddMedicationFlow: View {
+    @Environment(\.dismiss) private var dismiss
+    let store: MedicationStore
+    @State private var model = AddMedicationFormModel()
+
+    var body: some View {
+        NavigationStack {
+            if model.selectedProduct == nil {
+                CatalogSearchStep(model: model, store: store)
+                    .navigationTitle("Add Medication")
+                    .toolbar { cancelToolbar }
+            } else {
+                MedicationSetupStep(model: model, store: store)
+                    .navigationTitle("Set Up Medication")
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbar { setupToolbar }
+            }
+        }
+        .tint(DiaPilotStyle.teal)
+        .interactiveDismissDisabled(model.isSaving)
+        .alert("Medication wasn’t added", isPresented: errorIsPresented) {
+            Button("OK", role: .cancel) { model.errorMessage = nil }
+        } message: {
+            Text(model.errorMessage ?? "Please review the details and try again.")
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var cancelToolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Cancel") { dismiss() }
+        }
+    }
+
+    @ToolbarContentBuilder
+    private var setupToolbar: some ToolbarContent {
+        ToolbarItem(placement: .cancellationAction) {
+            Button("Back", systemImage: "chevron.left") { model.returnToSearch() }
+                .disabled(model.isSaving)
+        }
+        ToolbarItem(placement: .confirmationAction) {
+            Button("Add") { Task { await save() } }
+                .fontWeight(.semibold)
+                .disabled(model.isSaving)
+                .accessibilityIdentifier("setup-add")
+        }
+    }
+
+    private var errorIsPresented: Binding<Bool> {
+        Binding(
+            get: { model.errorMessage != nil },
+            set: { if !$0 { model.errorMessage = nil } }
+        )
+    }
+
+    private func save() async {
+        model.isSaving = true
+        defer { model.isSaving = false }
+        do {
+            try await store.addMedication(model.makeInput())
+            dismiss()
+        } catch {
+            model.errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? "Medication could not be saved."
+        }
+    }
+}
+
+private struct CatalogSearchStep: View {
+    @Bindable var model: AddMedicationFormModel
+    let store: MedicationStore
+
+    private var results: [CatalogMedicationPresentation] {
+        store.catalogResults(matching: model.query)
+    }
+
+    var body: some View {
+        List {
+            Section {
+                ForEach(results) { product in
+                    Button { model.select(product) } label: {
+                        CatalogProductRow(
+                            product: product,
+                            visual: store.visual(for: product)
+                        )
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityIdentifier(accessibilityIdentifier(for: product))
+                }
+            } footer: {
+                Text("Catalog details help identify the product. Your own logging plan is configured next.")
+            }
+        }
+        .listStyle(.plain)
+        .scrollContentBackground(.hidden)
+        .background(DiaPilotStyle.canvas)
+        .searchable(text: $model.query, prompt: "Brand, ingredient, or presentation")
+        .overlay {
+            if results.isEmpty {
+                ContentUnavailableView.search(text: model.query)
+            }
+        }
+    }
+
+    private func accessibilityIdentifier(for product: CatalogMedicationPresentation) -> String {
+        if results.first(where: { $0.catalogID == product.catalogID })?.presentationID == product.presentationID {
+            return "catalog-product-\(product.catalogID)"
+        }
+        return "catalog-presentation-\(product.presentationID)"
+    }
+}
+
+private struct CatalogProductRow: View {
+    let product: CatalogMedicationPresentation
+    let visual: MedicationVisual
+
+    var body: some View {
+        HStack(spacing: 12) {
+            MedicationDeviceImage(visual: visual)
+                .frame(width: 74, height: 60)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(product.name)
+                    .font(.headline)
+                    .foregroundStyle(.primary)
+                    .lineLimit(2)
+                Text(product.ingredient)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                Text([product.presentation, product.strength].filter { !$0.isEmpty }.joined(separator: " · "))
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
+                    .lineLimit(2)
+            }
+        }
+        .padding(.vertical, 5)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .contentShape(.rect)
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(.isButton)
+    }
+}
+
+private struct MedicationSetupStep: View {
+    @Bindable var model: AddMedicationFormModel
+    let store: MedicationStore
+    @FocusState private var focusedField: Field?
+
+    private enum Field: Hashable { case amount, lifetime, quantity }
+
+    var body: some View {
+        Form {
+            productSection
+            loggingSection
+            if model.deliveryMethod == .pen { penSection }
+            intentionSection
+            safetySection
+        }
+        .scrollContentBackground(.hidden)
+        .background(DiaPilotStyle.canvas)
+        .disabled(model.isSaving)
+        .overlay {
+            if model.isSaving { ProgressView("Adding medication") }
+        }
+    }
+
+    private var productSection: some View {
+        Section("Medication") {
+            if let product = model.selectedProduct {
+                MedicationDeviceImage(visual: store.visual(for: product))
+                    .frame(height: 96)
+                    .frame(maxWidth: .infinity)
+                LabeledContent("Product", value: product.name)
+                LabeledContent("Presentation", value: product.presentation)
+                if !product.strength.isEmpty { LabeledContent("Strength", value: product.strength) }
+                if product.availableDeliveryMethods.count > 1 {
+                    Picker("Using as", selection: $model.deliveryMethod) {
+                        ForEach(product.availableDeliveryMethods, id: \.rawValue) { method in
+                            Text(method.displayName).tag(method)
+                        }
+                    }
+                } else {
+                    LabeledContent("Using as", value: model.deliveryMethod.displayName)
+                }
+                DatePicker("Started", selection: $model.startDate, in: ...Date.now, displayedComponents: .date)
+            }
+        }
+    }
+
+    private var loggingSection: some View {
+        Section {
+            HStack {
+                TextField("Amount", text: $model.amountText)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedField, equals: .amount)
+                    .multilineTextAlignment(.trailing)
+                    .accessibilityIdentifier("setup-default-amount")
+                Text(model.selectedProduct?.logUnit.displayName ?? "")
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Quick Log Default")
+        } footer: {
+            Text("This is only a logging shortcut you enter. DiaPilot does not recommend a dose.")
+        }
+    }
+
+    private var penSection: some View {
+        Section {
+            TextField("In-use lifetime in days (optional)", text: $model.afterOpeningDaysText)
+                .keyboardType(.numberPad)
+                .focused($focusedField, equals: .lifetime)
+                .accessibilityIdentifier("setup-lifetime-days")
+            Toggle("Add printed expiration", isOn: $model.hasPrintedExpiration)
+            if model.hasPrintedExpiration {
+                DatePicker("Printed expiration", selection: $model.printedExpirationDate, displayedComponents: .date)
+            }
+            HStack {
+                TextField("Starting quantity (optional)", text: $model.initialQuantityText)
+                    .keyboardType(.decimalPad)
+                    .focused($focusedField, equals: .quantity)
+                    .accessibilityIdentifier("setup-starting-quantity")
+                Text(model.selectedProduct?.logUnit.displayName ?? "")
+                    .foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Pen Details")
+        } footer: {
+            Text("Use the package or pharmacy label for expiration details. If both dates are entered, DiaPilot uses the earlier one.")
+        }
+    }
+
+    private var intentionSection: some View {
+        Section {
+            Toggle("Track a planned log", isOn: $model.tracksIntention)
+            if model.tracksIntention {
+                Picker("Repeats", selection: $model.scheduleFrequency) {
+                    Text("Daily").tag(ScheduleFrequency.daily)
+                    Text("Weekly").tag(ScheduleFrequency.weekly)
+                }
+                if model.scheduleFrequency == .weekly {
+                    Picker("Day", selection: $model.scheduleWeekday) {
+                        ForEach(WeekdayOption.all) { option in
+                            Text(option.name).tag(option.id)
+                        }
+                    }
+                }
+                DatePicker("Time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
+            }
+        } header: {
+            Text("Optional Intention")
+        } footer: {
+            Text("This is a plan you define for tracking. It is not inferred from catalog dosing information.")
+        }
+    }
+
+    private var safetySection: some View {
+        Section {
+            Label("DiaPilot records what you report and does not provide dosing advice.", systemImage: "info.circle")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+        }
+    }
+}
+
+private struct WeekdayOption: Identifiable {
+    let id: Int
+    let name: String
+
+    static let all: [WeekdayOption] = {
+        let symbols = Calendar.current.weekdaySymbols
+        return symbols.enumerated().map { WeekdayOption(id: $0.offset + 1, name: $0.element) }
+    }()
+}
