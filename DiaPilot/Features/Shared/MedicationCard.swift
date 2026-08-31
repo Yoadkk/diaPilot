@@ -25,7 +25,16 @@ struct MedicationCard: View {
                             .foregroundStyle(.secondary)
                     }
                     Spacer(minLength: 5)
-                    ExpirationBadge(presentation: item.expirationPresentation)
+                    if item.currentInstance?.lifecycleState == .finished {
+                        Text("Finished")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.secondary)
+                            .padding(.horizontal, 9)
+                            .padding(.vertical, 7)
+                            .background(.secondary.opacity(0.08), in: .capsule)
+                    } else {
+                        ExpirationBadge(presentation: item.expirationPresentation)
+                    }
                 }
                 .contentShape(.rect)
             }
@@ -45,18 +54,28 @@ struct MedicationCard: View {
                     .foregroundStyle(.secondary)
                     .lineLimit(1)
                 Spacer(minLength: 4)
-                Button("Log", systemImage: "plus.circle.fill") {
-                    logAction(item.id)
+                if canLog {
+                    Button("Log", systemImage: "plus.circle.fill") {
+                        logAction(item.id)
+                    }
+                    .buttonStyle(.bordered)
+                    .buttonBorderShape(.capsule)
+                    .tint(DiaPilotStyle.teal)
+                    .controlSize(.small)
+                    .frame(minHeight: 44)
+                    .accessibilityHint("Records an amount for \(item.medication.name)")
+                    .accessibilityIdentifier("log-use-button-\(item.id)")
                 }
-                .buttonStyle(.bordered)
-                .buttonBorderShape(.capsule)
-                .tint(DiaPilotStyle.teal)
-                .controlSize(.small)
-                .accessibilityHint("Records an amount for \(item.medication.name)")
-                .accessibilityIdentifier("log-use-button-\(item.id)")
             }
-            ScheduleCompletionLabel(completion: item.completion)
-                .frame(maxWidth: .infinity, alignment: .leading)
+            if canLog {
+                ScheduleCompletionLabel(completion: item.completion)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            } else {
+                Label("Ready to start another", systemImage: "arrow.clockwise")
+                    .font(.caption.weight(.medium))
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+            }
         }
         .padding(14)
         .diaPilotCard(cornerRadius: 18)
@@ -71,8 +90,16 @@ struct MedicationCard: View {
     }
 
     private var expirationFooter: String {
+        if let endedAt = item.currentInstance?.endedAt, item.currentInstance?.lifecycleState == .finished {
+            return "Finished \(endedAt.formatted(.dateTime.month(.abbreviated).day().year()))"
+        }
         guard let date = item.effectiveExpirationDate else { return "No expiration date entered" }
         return "Expires \(date.formatted(.dateTime.month(.abbreviated).day().year()))"
+    }
+
+    private var canLog: Bool {
+        item.medication.lifecycleState == .active
+            && item.currentInstance?.lifecycleState != .finished
     }
 }
 

@@ -3,22 +3,43 @@ import SwiftUI
 struct MedicationHistoryView: View {
     let store: MedicationStore
 
+    private var currentInstances: [MedicationInstanceOverview] {
+        store.medicationInstances.filter { $0.instance.lifecycleState == .active }
+    }
+
+    private var previousInstances: [MedicationInstanceOverview] {
+        store.medicationInstances.filter { $0.instance.lifecycleState != .active }
+    }
+
     var body: some View {
         NavigationStack {
             Group {
-                if store.previousMedications.isEmpty {
+                if currentInstances.isEmpty && previousInstances.isEmpty && store.previousMedications.isEmpty {
                     ContentUnavailableView(
-                        "No previous medications",
+                        "No medication history",
                         systemImage: "clock.arrow.circlepath",
-                        description: Text("Medications you finish will remain here with their logs.")
+                        description: Text("Finished and replacement devices will remain here with their logs.")
                     )
                 } else {
-                    List(store.previousMedications) { item in
-                        NavigationLink(value: item.id) {
-                            MedicationHistoryRow(
-                                item: item,
-                                visual: store.visual(for: item.medication)
-                            )
+                    List {
+                        if !currentInstances.isEmpty {
+                            Section("Active") {
+                                ForEach(currentInstances) { item in instanceLink(item) }
+                            }
+                        }
+                        if !previousInstances.isEmpty {
+                            Section("Previous Devices and Packages") {
+                                ForEach(previousInstances) { item in instanceLink(item) }
+                            }
+                        }
+                        if !store.previousMedications.isEmpty {
+                            Section("Previous Medications") {
+                                ForEach(store.previousMedications) { item in
+                                    NavigationLink(value: HistoryDestination.medication(item.id)) {
+                                        PreviousMedicationRow(item: item, visual: store.visual(for: item.medication))
+                                    }
+                                }
+                            }
                         }
                     }
                     .listStyle(.insetGrouped)
@@ -27,16 +48,69 @@ struct MedicationHistoryView: View {
                 }
             }
             .navigationTitle("History")
-            .navigationDestination(for: UUID.self) { id in
-                MedicationDetailView(medicationID: id, store: store)
+            .navigationDestination(for: HistoryDestination.self) { destination in
+                switch destination {
+                case let .medication(id): MedicationDetailView(medicationID: id, store: store)
+                case let .instance(id): MedicationInstanceDetailView(instanceID: id, store: store)
+                }
             }
             .refreshable { await store.load() }
             .task { await store.load() }
         }
     }
+
+    private func instanceLink(_ item: MedicationInstanceOverview) -> some View {
+        NavigationLink(value: HistoryDestination.instance(item.id)) {
+            MedicationInstanceHistoryRow(item: item, visual: store.visual(for: item.instance))
+        }
+    }
 }
 
-private struct MedicationHistoryRow: View {
+private enum HistoryDestination: Hashable {
+    case medication(UUID)
+    case instance(UUID)
+}
+
+struct MedicationInstanceHistoryRow: View {
+    let item: MedicationInstanceOverview
+    let visual: MedicationVisual
+
+    var body: some View {
+        HStack(spacing: 12) {
+            MedicationDeviceImage(visual: visual)
+                .frame(width: 72, height: 58)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(item.instance.medicationName)
+                    .font(.headline)
+                    .lineLimit(2)
+                Text(item.instance.presentationName ?? item.instance.deliveryMethod.displayName)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .lineLimit(2)
+                HStack(spacing: 7) {
+                    Text(lifecycleTitle).fontWeight(.semibold)
+                    Text(item.instance.openedAt, format: .dateTime.month(.abbreviated).day().year())
+                    Text("· \(item.logs.count) log\(item.logs.count == 1 ? "" : "s")")
+                }
+                .font(.caption)
+                .foregroundStyle(.tertiary)
+            }
+        }
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .combine)
+        .accessibilityIdentifier("history-instance-\(item.id)")
+    }
+
+    private var lifecycleTitle: String {
+        switch item.instance.lifecycleState {
+        case .active: item.instance.homePresentationState(on: .now) == .expired ? "Active · Expired" : "Active"
+        case .finished: "Finished"
+        case .archived: "Archived"
+        }
+    }
+}
+
+private struct PreviousMedicationRow: View {
     let item: MedicationOverview
     let visual: MedicationVisual
 
@@ -44,26 +118,16 @@ private struct MedicationHistoryRow: View {
         HStack(spacing: 12) {
             MedicationDeviceImage(visual: visual)
                 .frame(width: 72, height: 58)
-            VStack(alignment: .leading, spacing: 6) {
-                Text(item.medication.name)
-                    .font(.headline)
-                    .lineLimit(2)
+            VStack(alignment: .leading, spacing: 5) {
+                Text(item.medication.name).font(.headline)
                 Text(item.medication.presentationName ?? item.medication.deliveryMethod.displayName)
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
-                    .lineLimit(2)
-                HStack {
-                    if let endedAt = item.medication.endedAt {
-                        Text("Finished \(endedAt, format: .dateTime.month(.abbreviated).day().year())")
-                    }
-                    Spacer(minLength: 8)
-                    Text("\(item.logs.count) log\(item.logs.count == 1 ? "" : "s")")
-                }
-                .font(.caption)
-                .foregroundStyle(.tertiary)
+                Text("Finished · \(item.logs.count) log\(item.logs.count == 1 ? "" : "s")")
+                    .font(.caption)
+                    .foregroundStyle(.tertiary)
             }
         }
-        .padding(.vertical, 4)
         .accessibilityElement(children: .combine)
     }
 }

@@ -13,6 +13,7 @@ enum RepositoryError: Error, Equatable {
     case medicationNotActive
     case penNotActive
     case insufficientRemainingQuantity
+    case identityMutation
 }
 
 @ModelActor
@@ -38,9 +39,12 @@ actor SwiftDataMedicationRepository: MedicationRepository {
             .filter { $0.lifecycleState != .archived }
             .map { medication in
                 let medicationPens = pensByMedication[medication.id, default: []]
-                let instance = medicationPens
-                    .sorted { $0.openedAt > $1.openedAt }
-                    .first { medication.lifecycleState == .active ? $0.lifecycleState == .active : true }
+                let sortedInstances = medicationPens.sorted { $0.openedAt > $1.openedAt }
+                let instance = medication.lifecycleState == .active
+                    ? sortedInstances.first(where: { $0.lifecycleState == .active })
+                        ?? sortedInstances.first(where: { $0.lifecycleState == .finished })
+                    : sortedInstances.first(where: { $0.lifecycleState != .archived })
+                        ?? sortedInstances.first
                 let medicationLogs = logsByMedication[medication.id, default: []]
                     .sorted { $0.timestamp > $1.timestamp }
                 return MedicationOverview(
@@ -69,6 +73,46 @@ actor SwiftDataMedicationRepository: MedicationRepository {
                 }
                 return $0.medication.name.localizedCaseInsensitiveCompare($1.medication.name) == .orderedAscending
             }
+    }
+
+    func medicationInstanceOverviews(
+        ownerID: UUID,
+        asOf date: Date
+    ) throws -> [MedicationInstanceOverview] {
+        let medicationDescriptor = FetchDescriptor<MedicationRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        let penDescriptor = FetchDescriptor<PenRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        let logDescriptor = FetchDescriptor<DoseLogRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+
+        let medications = try modelContext.fetch(medicationDescriptor)
+            .map(LocalModelMapper.medication(from:))
+        let medicationByID = Dictionary(uniqueKeysWithValues: medications.map { ($0.id, $0) })
+        let logs = try modelContext.fetch(logDescriptor).map(LocalModelMapper.doseLog(from:))
+        let logsByInstance = Dictionary(grouping: logs.compactMap { log in
+            log.penID.map { ($0, log) }
+        }, by: { $0.0 })
+
+        return try modelContext.fetch(penDescriptor)
+            .map(LocalModelMapper.pen(from:))
+            .compactMap { instance in
+                guard let medication = medicationByID[instance.medicationID] else { return nil }
+                let instanceLogs = logsByInstance[instance.id, default: []]
+                    .map { $0.1 }
+                    .sorted { $0.timestamp > $1.timestamp }
+                return MedicationInstanceOverview(
+                    medication: medication,
+                    instance: instance,
+                    expirationPresentation: ExpirationPolicy.presentation(for: instance, on: date),
+                    effectiveExpirationDate: ExpirationPolicy.effectiveExpiration(for: instance),
+                    logs: instanceLogs
+                )
+            }
+            .sorted { $0.instance.openedAt > $1.instance.openedAt }
     }
 
     func homePens(ownerID: UUID, asOf date: Date) throws -> [HomePen] {
@@ -260,6 +304,61 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         }
 
         modelContext.insert(DoseLogRecord(log: log))
+        try modelContext.save()
+    }
+
+    func updateMedicationConfiguration(
+        medication: Medication,
+        currentInstance: Pen?
+    ) throws {
+        try validateSchedule(medication.schedule, usageType: medication.usageType)
+        let medicationID = medication.id
+        let ownerID = medication.ownerID
+        let descriptor = FetchDescriptor<MedicationRecord>(
+            predicate: #Predicate {
+                $0.id == medicationID && $0.ownerID == ownerID && $0.deletedAt == nil
+            }
+        )
+        guard let record = try modelContext.fetch(descriptor).first else {
+            throw RepositoryError.medicationNotFound
+        }
+        guard
+            record.catalogID == medication.catalogID,
+            record.presentationID == medication.presentationID,
+            record.name == medication.name,
+            record.doseUnitRaw == medication.doseUnit.rawValue
+        else {
+            throw RepositoryError.identityMutation
+        }
+        record.apply(medication)
+
+        if let currentInstance {
+            try validateSchedule(currentInstance.schedule, usageType: currentInstance.usageType)
+            guard
+                currentInstance.ownerID == ownerID,
+                currentInstance.medicationID == medicationID
+            else {
+                throw RepositoryError.medicationMismatch
+            }
+            let instanceID = currentInstance.id
+            let instanceDescriptor = FetchDescriptor<PenRecord>(
+                predicate: #Predicate {
+                    $0.id == instanceID && $0.ownerID == ownerID && $0.deletedAt == nil
+                }
+            )
+            guard let instanceRecord = try modelContext.fetch(instanceDescriptor).first else {
+                throw RepositoryError.penNotFound
+            }
+            guard
+                instanceRecord.catalogID == currentInstance.catalogID,
+                instanceRecord.presentationID == currentInstance.presentationID,
+                instanceRecord.medicationName == currentInstance.medicationName,
+                instanceRecord.doseUnitRaw == currentInstance.doseUnit.rawValue
+            else {
+                throw RepositoryError.identityMutation
+            }
+            instanceRecord.apply(currentInstance)
+        }
         try modelContext.save()
     }
 

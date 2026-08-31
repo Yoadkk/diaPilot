@@ -45,7 +45,7 @@ struct MedicationLogView: View {
                                 Text("Previous medications")
                                     .font(.headline)
                                     .foregroundStyle(.primary)
-                                Text("\(store.previousMedications.count) finished")
+                                Text("\(previousCount) previous")
                                     .font(.caption)
                                     .foregroundStyle(.secondary)
                             }
@@ -66,8 +66,11 @@ struct MedicationLogView: View {
                 .padding(.bottom, 32)
             }
             .background(DiaPilotStyle.canvas)
-            .navigationDestination(for: UUID.self) { id in
-                MedicationDetailView(medicationID: id, store: store)
+            .navigationDestination(for: LogItemDestination.self) { destination in
+                switch destination {
+                case let .medication(id): MedicationDetailView(medicationID: id, store: store)
+                case let .instance(id): MedicationInstanceDetailView(instanceID: id, store: store)
+                }
             }
             .navigationDestination(for: LogDestination.self) { destination in
                 switch destination {
@@ -85,10 +88,22 @@ struct MedicationLogView: View {
         case .all:
             store.recentLogs
         case .active:
-            store.recentLogs.filter { store.activeMedications.map(\.id).contains($0.medicationID) }
+            store.recentLogs.filter(isActiveLog)
         case .previous:
-            store.recentLogs.filter { store.previousMedications.map(\.id).contains($0.medicationID) }
+            store.recentLogs.filter { !isActiveLog($0) }
         }
+    }
+
+    private var previousCount: Int {
+        store.medicationInstances.filter { $0.instance.lifecycleState != .active }.count
+            + store.previousMedications.filter { $0.currentInstance == nil }.count
+    }
+
+    private func isActiveLog(_ log: DoseLog) -> Bool {
+        if let instanceID = log.penID {
+            return store.instance(id: instanceID)?.instance.lifecycleState == .active
+        }
+        return store.activeMedications.contains { $0.id == log.medicationID }
     }
 
     private var groups: [LogDayGroup] {
@@ -102,6 +117,11 @@ struct MedicationLogView: View {
 
 private enum LogDestination: Hashable {
     case previousMedications
+}
+
+private enum LogItemDestination: Hashable {
+    case medication(UUID)
+    case instance(UUID)
 }
 
 private enum LogFilter: String, CaseIterable, Identifiable {
@@ -164,7 +184,7 @@ private struct LogTimelineRow: View {
                 .fill(DiaPilotStyle.teal)
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
-            NavigationLink(value: log.medicationID) {
+            NavigationLink(value: destination) {
                 HStack {
                     VStack(alignment: .leading, spacing: 4) {
                         Text(log.medicationName)
@@ -189,46 +209,56 @@ private struct LogTimelineRow: View {
         .padding(.vertical, 5)
         .accessibilityElement(children: .contain)
     }
+
+    private var destination: LogItemDestination {
+        if let instanceID = log.penID { return .instance(instanceID) }
+        return .medication(log.medicationID)
+    }
 }
 
 private struct PreviousMedicationsList: View {
     let store: MedicationStore
 
+    private var instances: [MedicationInstanceOverview] {
+        store.medicationInstances.filter { $0.instance.lifecycleState != .active }
+    }
+
+    private var medications: [MedicationOverview] {
+        store.previousMedications.filter { $0.currentInstance == nil }
+    }
+
     var body: some View {
         Group {
-            if store.previousMedications.isEmpty {
+            if instances.isEmpty && medications.isEmpty {
                 ContentUnavailableView(
                     "No previous medications",
                     systemImage: "clock.arrow.circlepath",
                     description: Text("Medications you finish will remain here with their logs.")
                 )
             } else {
-                List(store.previousMedications) { item in
-                    NavigationLink(value: item.id) {
-                        HStack(spacing: 12) {
-                            MedicationDeviceImage(visual: store.visual(for: item.medication))
-                                .frame(width: 72, height: 58)
-                            VStack(alignment: .leading, spacing: 5) {
-                                Text(item.medication.name)
-                                    .font(.headline)
-                                    .lineLimit(2)
-                                Text(item.medication.presentationName ?? item.medication.deliveryMethod.displayName)
-                                    .font(.subheadline)
-                                    .foregroundStyle(.secondary)
-                                    .lineLimit(2)
-                                HStack {
-                                    if let endedAt = item.medication.endedAt {
-                                        Text("Finished \(endedAt, format: .dateTime.month(.abbreviated).day().year())")
-                                    }
-                                    Spacer(minLength: 8)
-                                    Text("\(item.logs.count) log\(item.logs.count == 1 ? "" : "s")")
+                List {
+                    if !instances.isEmpty {
+                        Section("Devices and Packages") {
+                            ForEach(instances) { item in
+                                NavigationLink(value: LogItemDestination.instance(item.id)) {
+                                    MedicationInstanceHistoryRow(item: item, visual: store.visual(for: item.instance))
                                 }
-                                .font(.caption)
-                                .foregroundStyle(.tertiary)
                             }
                         }
-                        .padding(.vertical, 4)
-                        .accessibilityElement(children: .combine)
+                    }
+                    if !medications.isEmpty {
+                        Section("Medications") {
+                            ForEach(medications) { item in
+                                NavigationLink(value: LogItemDestination.medication(item.id)) {
+                                    VStack(alignment: .leading, spacing: 4) {
+                                        Text(item.medication.name).font(.headline)
+                                        Text("Finished · \(item.logs.count) log\(item.logs.count == 1 ? "" : "s")")
+                                            .font(.caption)
+                                            .foregroundStyle(.secondary)
+                                    }
+                                }
+                            }
+                        }
                     }
                 }
                 .scrollContentBackground(.hidden)

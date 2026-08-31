@@ -1,13 +1,22 @@
 import SwiftUI
+import UIKit
 
 enum DiaPilotStyle {
-    static let canvas = Color(red: 0.975, green: 0.968, blue: 0.946)
-    static let card = Color(red: 0.995, green: 0.992, blue: 0.982)
+    static let canvas = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.055, green: 0.055, blue: 0.052, alpha: 1)
+            : UIColor(red: 0.975, green: 0.968, blue: 0.946, alpha: 1)
+    })
+    static let card = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.115, green: 0.115, blue: 0.120, alpha: 1)
+            : UIColor(red: 0.995, green: 0.992, blue: 0.982, alpha: 1)
+    })
     static let teal = Color(red: 0.00, green: 0.56, blue: 0.49)
     static let tealSoft = Color(red: 0.88, green: 0.96, blue: 0.94)
     static let purple = Color(red: 0.45, green: 0.27, blue: 0.72)
     static let orange = Color(red: 0.95, green: 0.52, blue: 0.12)
-    static let border = Color.black.opacity(0.075)
+    static let border = Color.primary.opacity(0.075)
 }
 
 struct DiaPilotCardModifier: ViewModifier {

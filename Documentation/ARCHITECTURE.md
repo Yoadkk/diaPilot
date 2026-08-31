@@ -1,10 +1,10 @@
-# Dia Pilot architecture foundation
+# Dia Pilot V1 architecture
 
 ## Foundation status and scope
 
-This document freezes the approved Dia Pilot foundation after validation against the 2026-08-29 diabetes-medication and insulin-pump research workbooks. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
+This document describes the approved Dia Pilot foundation and the Phase 5 medication-management implementation. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
 
-The foundation includes domain rules, repository boundaries, SwiftData persistence, cloud/auth/sync contracts, a minimal SwiftUI shell, Supabase schema groundwork, and tests. Authentication, cloud synchronization, dose-entry UI, and other product features are later milestones.
+The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, cloud/auth/sync contracts, Supabase schema groundwork, and tests. Authentication and cloud synchronization remain later milestones.
 
 ## Architectural shape
 
@@ -42,13 +42,13 @@ Dependencies point inward. Domain code imports Foundation only. SwiftUI does not
 
 ### Medication
 
-`Medication` is a user-owned medication configuration, not a catalog row. It contains the patient's display/product name, usage type, delivery method, default dose/unit, optional user-selected schedule, and timestamps. It can exist without a `Pen`, which is required for oral, inhaled, non-pen injectable, and future pump-delivered medications.
+`Medication` is a user-owned medication configuration, not a catalog row. It contains stable catalog and presentation references, the patient-facing product name, usage type, delivery method, default dose/unit, optional user-selected schedule, notes, and timestamps. It can exist without a physical instance, which is the V1 behavior for oral and unsupported delivery categories.
 
 `DeliveryMethod` classifies the user's method as pen, injection, oral, inhaled, pump, or other. A pump delivery classification never makes the pump a `Pen`; a future pump remains its own domain entity.
 
 ### Pen
 
-`Pen` is one physical medication instance. It contains its owner and medication IDs, opening date, optional after-opening lifetime, optional printed expiration date, medication-name/default-dose/dose-unit/full-schedule snapshots, explicit lifecycle, and timestamps. Pumps, CGMs, cartridges, reservoirs, pods, infusion sets, and inventory are not forced into `Pen`; they can receive suitable domain models later.
+`Pen` is the legacy type name retained for migration compatibility and represents one physical V1 medication instance: a pen, injectable package, or inhaled device. It contains its owner and medication IDs; catalog, presentation, strength, and delivery-method snapshots; opening date; optional after-opening lifetime; optional printed expiration date; medication-name/default-dose/dose-unit/schedule snapshots; explicit lifecycle; and timestamps. Pumps, CGMs, reservoirs, pods, infusion sets, and inventory are not forced into this model.
 
 ### DoseLog
 
@@ -64,7 +64,7 @@ The catalog also contains prescription-specific, meal-linked, divided-dose, and 
 
 ## Medication and device catalog boundary
 
-The workbook review justifies explicit catalog entities eventually, but not seeding them in this foundation. The medication workbook's 119 rows mix product families, regional aliases, multiple concentrations, and multiple presentations in single rows. The pump workbook shows that safe compatibility requires finer keys than those rows currently provide: exact pump model, market, hardware/software or controller version when applicable, exact insulin brand and presentation, concentration, reservoir/cartridge/pod context, compatibility status, in-device time, source version, and verification date.
+The bundled medication catalog and authoritative visual manifest provide exact catalog and presentation identities. Selection persists those identities and the physical-instance snapshot; approved visuals resolve only through `catalogID::presentationID`. Display names remain user-facing snapshots and are never visual lookup keys. Unknown, legacy, held, oral, or missing-image records use deterministic category fallbacks.
 
 The future boundary is:
 
@@ -82,9 +82,7 @@ PumpModel (catalog device model) <-> MedicationProductCompatibility
 Pump (user-owned device instance)
 ```
 
-`CGMModel` and pump-to-CGM compatibility are separate catalog concerns. A CGM is not a medication container. Compatibility belongs between versioned catalog products/models, not as arbitrary text on a patient's pump instance.
-
-Catalog implementation is deferred until medication search/catalog or pump work begins. At that milestone the data must first be normalized to product presentation, concentration, market, and source version. A nullable catalog reference can then be added to existing user-owned medication/device records without changing their ownership or historical semantics. The research workbook itself is reference evidence, not a live formulary or prescribing source.
+`CGMModel` and pump-to-CGM compatibility remain separate future catalog concerns. A CGM is not a medication container. The research workbook remains reference evidence, not a live formulary or prescribing source.
 
 ## Frozen pen lifecycle
 
@@ -172,6 +170,14 @@ Both phones synchronize expiration inputs, not an expired mutation. Given the sa
 
 V1 authentication will support Sign in with Apple and email/password. Magic link is not the primary authentication method. Authentication is not implemented in this foundation.
 
+## V1 medication application behavior
+
+- Home presents the current `active` instance or a just-finished instance awaiting replacement, with exact approved imagery, dates, derived expiration, configured amount, schedule context, and quick logging.
+- Logging always stores the medication ID and, when present, the physical-instance ID. A one-off amount is a log snapshot and never changes the configured usual amount.
+- Configuration editing is restricted to non-identity fields. Only an active physical instance receives updated expiration/configuration snapshots; finished and archived history is immutable.
+- Starting another physical item creates a new UUID, copies safe product/configuration values, requires fresh item-specific dates, activates the new item, and archives the prior finished or derived-expired item atomically.
+- History queries exact instances so presentation snapshots and associated logs remain readable even if catalog availability later changes.
+
 ## Future boundaries
 
 - Inventory: future unopened-pen inventory remains possible but has no V1 screens or business logic now.
@@ -179,6 +185,4 @@ V1 authentication will support Sign in with Apple and email/password. Magic link
 - Devices: pumps, CGMs, and other delivery methods receive separate user-instance and catalog models later; their concepts are not added to `Pen`.
 - Widgets and notifications: later consumers of the same domain/repository interfaces; neither drives expiration correctness.
 
-## Next milestone
-
-After this foundation is frozen, the next milestone is a Supabase development project, pinned Supabase Swift SDK, Sign in with Apple plus email/password authentication, authenticated ownership, and initial multi-device synchronization. It is intentionally not part of this task.
+Supabase connectivity, authentication, multi-device synchronization, pumps, CGM integrations, widgets, notifications, medical recommendations, and other Phase 6 work are intentionally outside the V1 medication-management implementation.

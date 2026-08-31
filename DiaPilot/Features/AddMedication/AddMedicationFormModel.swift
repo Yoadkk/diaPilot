@@ -7,6 +7,7 @@ final class AddMedicationFormModel {
     var query = ""
     var selectedProduct: CatalogMedicationPresentation?
     var deliveryMethod: DeliveryMethod = .other
+    var usageType: MedicationUsageType = .other
     var amountText = "1"
     var startDate = Date.now
     var hasPrintedExpiration = false
@@ -19,10 +20,13 @@ final class AddMedicationFormModel {
     var scheduleTime = Calendar.current.date(from: DateComponents(hour: 8)) ?? .now
     var isSaving = false
     var errorMessage: String?
+    var notes = ""
 
     func select(_ product: CatalogMedicationPresentation) {
         selectedProduct = product
         deliveryMethod = product.availableDeliveryMethods.first ?? .other
+        usageType = .other
+        tracksIntention = false
         errorMessage = nil
     }
 
@@ -74,11 +78,13 @@ final class AddMedicationFormModel {
             product: product,
             deliveryMethod: deliveryMethod,
             defaultAmount: amount,
+            usageType: tracksIntention ? .scheduled : usageType,
             openedAt: startDate,
-            printedExpirationDate: deliveryMethod == .pen && hasPrintedExpiration ? printedExpirationDate : nil,
-            afterOpeningLifetimeDays: deliveryMethod == .pen ? lifetime : nil,
-            initialQuantity: deliveryMethod == .pen ? quantity : nil,
-            schedule: schedule
+            printedExpirationDate: deliveryMethod.supportsPhysicalInstances && hasPrintedExpiration ? printedExpirationDate : nil,
+            afterOpeningLifetimeDays: deliveryMethod.supportsPhysicalInstances ? lifetime : nil,
+            initialQuantity: deliveryMethod.supportsPhysicalInstances ? quantity : nil,
+            schedule: schedule,
+            notes: notes
         )
     }
 

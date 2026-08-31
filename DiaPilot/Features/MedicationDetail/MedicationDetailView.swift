@@ -3,7 +3,7 @@ import SwiftUI
 struct MedicationDetailView: View {
     let medicationID: UUID
     let store: MedicationStore
-    @State private var presentsLog = false
+    @State private var presentedSheet: DetailSheet?
     @State private var confirmsFinish = false
     @State private var isFinishing = false
     @State private var errorMessage: String?
@@ -19,12 +19,22 @@ struct MedicationDetailView: View {
                         )
                         MedicationLifetimeCard(item: item)
                         MedicationSecondaryFacts(item: item)
-                        MedicationLogHistory(logs: item.logs)
-                        if item.medication.lifecycleState == .active {
+                        MedicationLogHistory(logs: logs(for: item))
+                        if canStartReplacement(item) {
+                            Button("Start Another", systemImage: "arrow.clockwise") {
+                                presentedSheet = .replacement
+                            }
+                            .buttonStyle(.borderedProminent)
+                            .tint(DiaPilotStyle.teal)
+                            .controlSize(.large)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("start-replacement")
+                        }
+                        if canFinish(item) {
                             Button(role: .destructive) {
                                 confirmsFinish = true
                             } label: {
-                                Text("Finish Medication")
+                                Text(item.currentInstance == nil ? "Finish Medication" : "Mark Current Item Finished")
                                     .frame(maxWidth: .infinity)
                             }
                             .buttonStyle(.bordered)
@@ -41,10 +51,18 @@ struct MedicationDetailView: View {
                 .background(DiaPilotStyle.canvas)
                 .navigationTitle(item.medication.name)
                 .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Edit", systemImage: "slider.horizontal.3") {
+                            presentedSheet = .edit
+                        }
+                        .accessibilityIdentifier("edit-medication")
+                    }
+                }
                 .overlay { if isFinishing { ProgressView("Finishing medication") } }
                 .safeAreaInset(edge: .bottom) {
-                    if item.medication.lifecycleState == .active {
-                        Button { presentsLog = true } label: {
+                    if canLog(item) {
+                        Button { presentedSheet = .log } label: {
                             Text("Log dose")
                                 .frame(maxWidth: .infinity)
                         }
@@ -59,8 +77,15 @@ struct MedicationDetailView: View {
                             .accessibilityIdentifier("detail-log-use")
                     }
                 }
-                .sheet(isPresented: $presentsLog) {
-                    LogUseView(medicationID: medicationID, store: store)
+                .sheet(item: $presentedSheet) { sheet in
+                    switch sheet {
+                    case .log:
+                        LogUseView(medicationID: medicationID, store: store)
+                    case .edit:
+                        EditMedicationConfigurationView(item: item, store: store)
+                    case .replacement:
+                        StartReplacementView(item: item, store: store)
+                    }
                 }
                 .confirmationDialog(
                     "Finish this medication?",
@@ -72,7 +97,9 @@ struct MedicationDetailView: View {
                     }
                     Button("Cancel", role: .cancel) { }
                 } message: {
-                    Text("It will move to Previous Medications. Its dates and logs will be preserved.")
+                    Text(item.currentInstance == nil
+                         ? "It will move to Previous Medications. Its logs will be preserved."
+                         : "The current physical item and its logs will be preserved until you start another.")
                 }
             } else {
                 ContentUnavailableView(
@@ -100,12 +127,41 @@ struct MedicationDetailView: View {
         isFinishing = true
         defer { isFinishing = false }
         do {
-            try await store.finishMedication(id: medicationID)
+            try await store.finishCurrentInstance(medicationID: medicationID)
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription
                 ?? "The medication could not be finished."
         }
     }
+
+    private func canLog(_ item: MedicationOverview) -> Bool {
+        guard item.medication.lifecycleState == .active else { return false }
+        return item.currentInstance?.lifecycleState != .finished
+    }
+
+    private func canFinish(_ item: MedicationOverview) -> Bool {
+        item.medication.lifecycleState == .active
+            && item.currentInstance?.lifecycleState != .finished
+    }
+
+    private func canStartReplacement(_ item: MedicationOverview) -> Bool {
+        guard let instance = item.currentInstance else { return false }
+        return instance.lifecycleState == .finished
+            || instance.homePresentationState(on: .now) == .expired
+    }
+
+    private func logs(for item: MedicationOverview) -> [DoseLog] {
+        guard let instanceID = item.currentInstance?.id else { return item.logs }
+        return item.logs.filter { $0.penID == instanceID }
+    }
+}
+
+private enum DetailSheet: String, Identifiable {
+    case log
+    case edit
+    case replacement
+
+    var id: String { rawValue }
 }
 
 private struct MedicationDetailHero: View {
@@ -130,10 +186,15 @@ private struct MedicationDetailHero: View {
             }
             MedicationDeviceImage(visual: visual)
                 .frame(height: 112)
-            if item.medication.lifecycleState == .finished {
+            if item.currentInstance?.lifecycleState == .finished || item.medication.lifecycleState == .finished {
                 Label("Finished", systemImage: "checkmark.seal.fill")
                     .font(.subheadline.weight(.semibold))
                     .foregroundStyle(.secondary)
+                    .accessibilityIdentifier("instance-finished-state")
+            } else if item.currentInstance?.homePresentationState(on: .now) == .expired {
+                Label("Expired", systemImage: "xmark.octagon.fill")
+                    .font(.subheadline.weight(.semibold))
+                    .foregroundStyle(.red)
             } else {
                 ScheduleCompletionLabel(completion: item.completion)
             }
@@ -144,20 +205,37 @@ private struct MedicationDetailHero: View {
 
 private struct MedicationLifetimeCard: View {
     let item: MedicationOverview
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 14) {
-            HStack(alignment: .top, spacing: 0) {
-                LifetimeMetric(title: startTitle, value: startValue, icon: "calendar")
-                Divider().frame(height: 60)
-                LifetimeMetric(
-                    title: "Days left",
-                    value: item.expirationPresentation.conciseText,
-                    icon: "hourglass",
-                    accent: item.expirationPresentation.statusColor
-                )
-                Divider().frame(height: 60)
-                LifetimeMetric(title: "Expires on", value: expirationValue, icon: "calendar.badge.clock")
+            if dynamicTypeSize.isAccessibilitySize {
+                VStack(spacing: 12) {
+                    LifetimeMetric(title: startTitle, value: startValue, icon: "calendar", horizontal: true)
+                    Divider()
+                    LifetimeMetric(
+                        title: "Days left",
+                        value: item.expirationPresentation.conciseText,
+                        icon: "hourglass",
+                        accent: item.expirationPresentation.statusColor,
+                        horizontal: true
+                    )
+                    Divider()
+                    LifetimeMetric(title: "Expires on", value: expirationValue, icon: "calendar.badge.clock", horizontal: true)
+                }
+            } else {
+                HStack(alignment: .top, spacing: 0) {
+                    LifetimeMetric(title: startTitle, value: startValue, icon: "calendar")
+                    Divider().frame(height: 60)
+                    LifetimeMetric(
+                        title: "Days left",
+                        value: item.expirationPresentation.conciseText,
+                        icon: "hourglass",
+                        accent: item.expirationPresentation.statusColor
+                    )
+                    Divider().frame(height: 60)
+                    LifetimeMetric(title: "Expires on", value: expirationValue, icon: "calendar.badge.clock")
+                }
             }
             if let progress = item.expirationProgress {
                 VStack(alignment: .leading, spacing: 6) {
@@ -189,24 +267,40 @@ private struct LifetimeMetric: View {
     let value: String
     let icon: String
     var accent: Color = .primary
+    var horizontal = false
 
     var body: some View {
-        VStack(spacing: 5) {
-            Text(title)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-            Text(value)
-                .font(.subheadline.weight(.semibold))
-                .foregroundStyle(accent)
-                .multilineTextAlignment(.center)
-                .lineLimit(2)
-                .minimumScaleFactor(0.72)
-            Image(systemName: icon)
-                .font(.caption)
-                .foregroundStyle(.secondary)
-                .accessibilityHidden(true)
+        Group {
+            if horizontal {
+                HStack(spacing: 10) {
+                    Label(title, systemImage: icon)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                    Spacer(minLength: 12)
+                    Text(value)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .multilineTextAlignment(.trailing)
+                }
+            } else {
+                VStack(spacing: 5) {
+                    Text(title)
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                    Text(value)
+                        .font(.subheadline.weight(.semibold))
+                        .foregroundStyle(accent)
+                        .multilineTextAlignment(.center)
+                        .lineLimit(2)
+                        .minimumScaleFactor(0.72)
+                    Image(systemName: icon)
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .accessibilityHidden(true)
+                }
+                .frame(maxWidth: .infinity)
+            }
         }
-        .frame(maxWidth: .infinity)
         .accessibilityElement(children: .combine)
     }
 }
@@ -217,6 +311,15 @@ private struct MedicationSecondaryFacts: View {
     var body: some View {
         VStack(spacing: 0) {
             DetailFactRow(label: "Method", value: item.medication.deliveryMethod.displayName)
+            Divider()
+            DetailFactRow(
+                label: "Usual amount",
+                value: "\(item.medication.defaultDose.formatted(.number.precision(.fractionLength(0...2)))) \(item.medication.doseUnit.displayName)"
+            )
+            if let schedule = item.medication.schedule {
+                Divider()
+                DetailFactRow(label: "Schedule", value: schedule.summary)
+            }
             if let remaining = item.currentInstance?.remainingQuantity {
                 Divider()
                 DetailFactRow(
@@ -228,9 +331,115 @@ private struct MedicationSecondaryFacts: View {
                 Divider()
                 DetailFactRow(label: "Finished", date: endedAt)
             }
+            if let notes = item.medication.notes, !notes.isEmpty {
+                Divider()
+                DetailFactRow(label: "Notes", value: notes)
+            }
         }
         .padding(.horizontal, 15)
         .diaPilotCard(cornerRadius: 18)
+    }
+}
+
+private extension MedicationSchedule {
+    var summary: String {
+        let times = minutesOfDay.map { minutes in
+            let date = Calendar.current.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? .now
+            return date.formatted(date: .omitted, time: .shortened)
+        }.joined(separator: ", ")
+        if frequency == .weekly, let weekday {
+            let symbols = Calendar.current.weekdaySymbols
+            let day = symbols.indices.contains(weekday - 1) ? symbols[weekday - 1] : "Weekly"
+            return "\(day) at \(times)"
+        }
+        return "Daily at \(times)"
+    }
+}
+
+struct MedicationInstanceDetailView: View {
+    let instanceID: UUID
+    let store: MedicationStore
+
+    var body: some View {
+        Group {
+            if let item = store.instance(id: instanceID) {
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 16) {
+                        VStack(alignment: .leading, spacing: 10) {
+                            Text(item.instance.medicationName)
+                                .font(.title.bold())
+                            Text(item.instance.presentationName ?? item.instance.deliveryMethod.displayName)
+                                .font(.subheadline)
+                                .foregroundStyle(.secondary)
+                            MedicationDeviceImage(visual: store.visual(for: item.instance))
+                                .frame(height: 112)
+                            InstanceLifecycleLabel(instance: item.instance)
+                        }
+                        VStack(spacing: 0) {
+                            DetailFactRow(label: "Started", date: item.instance.openedAt)
+                            Divider()
+                            DetailFactRow(label: "Expiration", value: item.expirationPresentation.fullText)
+                            if let endedAt = item.instance.endedAt {
+                                Divider()
+                                DetailFactRow(label: "Finished", date: endedAt)
+                            }
+                            if let archivedAt = item.instance.archivedAt {
+                                Divider()
+                                DetailFactRow(label: "Archived", date: archivedAt)
+                            }
+                            Divider()
+                            DetailFactRow(
+                                label: "Usual amount",
+                                value: "\(item.instance.defaultDose.formatted(.number.precision(.fractionLength(0...2)))) \(item.instance.doseUnit.displayName)"
+                            )
+                        }
+                        .padding(.horizontal, 15)
+                        .diaPilotCard(cornerRadius: 18)
+                        MedicationLogHistory(logs: item.logs)
+                    }
+                    .padding(.horizontal, 18)
+                    .padding(.vertical, 10)
+                }
+                .background(DiaPilotStyle.canvas)
+                .navigationTitle("Medication History")
+                .navigationBarTitleDisplayMode(.inline)
+            } else {
+                ContentUnavailableView("Instance unavailable", systemImage: "cross.case")
+            }
+        }
+    }
+}
+
+private struct InstanceLifecycleLabel: View {
+    let instance: Pen
+
+    var body: some View {
+        Label(title, systemImage: icon)
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(color)
+            .accessibilityLabel("Lifecycle: \(title)")
+    }
+
+    private var title: String {
+        switch instance.lifecycleState {
+        case .active: instance.homePresentationState(on: .now) == .expired ? "Active · Expired" : "Active"
+        case .finished: "Finished"
+        case .archived: "Archived"
+        }
+    }
+
+    private var icon: String {
+        switch instance.lifecycleState {
+        case .active: "checkmark.circle.fill"
+        case .finished: "checkmark.seal.fill"
+        case .archived: "archivebox.fill"
+        }
+    }
+
+    private var color: Color {
+        instance.lifecycleState == .active && instance.homePresentationState(on: .now) != .expired
+            ? DiaPilotStyle.teal
+            : .secondary
     }
 }
 

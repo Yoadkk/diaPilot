@@ -458,6 +458,175 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         XCTAssertEqual(overview.logs, [log])
     }
 
+    func testVariableDoseLogKeepsConfiguredDefaultAndExactInstanceIdentity() async throws {
+        let (_, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let instanceID = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_805_000_000)
+        var medication = makeMedication(id: medicationID, ownerID: ownerID, date: timestamp)
+        medication.defaultDose = 12
+        medication.catalogID = "MED-0017"
+        medication.presentationID = "MED-0017::lantus_solostar"
+        medication.presentationName = "SoloStar pen"
+        var instance = makePen(
+            id: instanceID,
+            ownerID: ownerID,
+            medicationID: medicationID,
+            openedAt: timestamp,
+            defaultDose: 12
+        )
+        instance.catalogID = medication.catalogID
+        instance.presentationID = medication.presentationID
+        instance.presentationName = medication.presentationName
+        try await repository.createMedicationWithFirstPen(medication: medication, pen: instance)
+
+        let oneOffLog = DoseLog(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medicationID,
+            medicationName: medication.name,
+            penID: instanceID,
+            timestamp: timestamp,
+            amount: 7,
+            unit: .units,
+            notes: "One-off amount",
+            createdAt: timestamp,
+            updatedAt: timestamp
+        )
+        try await repository.createDoseLog(oneOffLog)
+
+        let loadedOverviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+        let overview = try XCTUnwrap(loadedOverviews.first)
+        XCTAssertEqual(overview.medication.defaultDose, 12)
+        XCTAssertEqual(overview.currentInstance?.defaultDose, 12)
+        XCTAssertEqual(overview.logs.first?.amount, 7)
+        XCTAssertEqual(overview.logs.first?.penID, instanceID)
+        XCTAssertEqual(overview.medication.presentationID, "MED-0017::lantus_solostar")
+    }
+
+    func testReplacementHistoryRetainsPresentationSnapshotAndInstanceLogs() async throws {
+        let (_, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let oldInstanceID = UUID()
+        let openedAt = Date(timeIntervalSince1970: 1_806_000_000)
+        let replacementDate = openedAt.addingTimeInterval(86_400)
+        var medication = makeMedication(id: medicationID, ownerID: ownerID, date: openedAt)
+        medication.catalogID = "MED-0017"
+        medication.presentationID = "MED-0017::lantus_solostar"
+        medication.presentationName = "SoloStar pen"
+        medication.strength = "U-100"
+        var oldInstance = makePen(
+            id: oldInstanceID,
+            ownerID: ownerID,
+            medicationID: medicationID,
+            openedAt: openedAt,
+            defaultDose: 10
+        )
+        oldInstance.catalogID = medication.catalogID
+        oldInstance.presentationID = medication.presentationID
+        oldInstance.presentationName = medication.presentationName
+        oldInstance.strength = medication.strength
+        try await repository.createMedicationWithFirstPen(medication: medication, pen: oldInstance)
+        let historicalLog = DoseLog(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medicationID,
+            medicationName: medication.name,
+            penID: oldInstanceID,
+            timestamp: openedAt,
+            amount: 9,
+            unit: .units,
+            notes: nil,
+            createdAt: openedAt,
+            updatedAt: openedAt
+        )
+        try await repository.createDoseLog(historicalLog)
+        try await repository.markPenFinished(id: oldInstanceID, ownerID: ownerID, at: replacementDate)
+
+        var replacement = makePen(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medicationID,
+            openedAt: replacementDate,
+            defaultDose: 10
+        )
+        replacement.catalogID = medication.catalogID
+        replacement.presentationID = medication.presentationID
+        replacement.presentationName = medication.presentationName
+        replacement.strength = medication.strength
+        try await repository.startReplacement(replacement, ownerID: ownerID, at: replacementDate)
+
+        let instances = try await repository.medicationInstanceOverviews(
+            ownerID: ownerID,
+            asOf: replacementDate
+        )
+        XCTAssertEqual(instances.count, 2)
+        let historical = try XCTUnwrap(instances.first { $0.id == oldInstanceID })
+        XCTAssertEqual(historical.instance.lifecycleState, .archived)
+        XCTAssertEqual(historical.instance.presentationID, "MED-0017::lantus_solostar")
+        XCTAssertEqual(historical.logs, [historicalLog])
+        let active = try XCTUnwrap(instances.first { $0.id == replacement.id })
+        XCTAssertEqual(active.instance.lifecycleState, .active)
+        XCTAssertTrue(active.logs.isEmpty)
+        XCTAssertNotEqual(active.id, historical.id)
+    }
+
+    func testConfigurationEditUpdatesOnlyNonIdentityFields() async throws {
+        let (_, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let instanceID = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_807_000_000)
+        var medication = makeMedication(id: medicationID, ownerID: ownerID, date: timestamp)
+        medication.catalogID = "MED-0017"
+        medication.presentationID = "MED-0017::lantus_solostar"
+        medication.presentationName = "SoloStar pen"
+        var instance = makePen(
+            id: instanceID,
+            ownerID: ownerID,
+            medicationID: medicationID,
+            openedAt: timestamp,
+            defaultDose: 10
+        )
+        instance.catalogID = medication.catalogID
+        instance.presentationID = medication.presentationID
+        instance.presentationName = medication.presentationName
+        try await repository.createMedicationWithFirstPen(medication: medication, pen: instance)
+
+        medication.defaultDose = 14
+        medication.notes = "Keep refrigerated before opening"
+        medication.updatedAt = timestamp.addingTimeInterval(60)
+        instance.defaultDose = 14
+        instance.printedExpirationDate = timestamp.addingTimeInterval(30 * 86_400)
+        instance.updatedAt = medication.updatedAt
+        try await repository.updateMedicationConfiguration(
+            medication: medication,
+            currentInstance: instance
+        )
+
+        let loadedOverviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+        let loaded = try XCTUnwrap(loadedOverviews.first)
+        XCTAssertEqual(loaded.medication.defaultDose, 14)
+        XCTAssertEqual(loaded.medication.notes, "Keep refrigerated before opening")
+        XCTAssertEqual(loaded.medication.presentationID, "MED-0017::lantus_solostar")
+        XCTAssertEqual(loaded.currentInstance?.defaultDose, 14)
+        XCTAssertEqual(loaded.currentInstance?.presentationID, "MED-0017::lantus_solostar")
+
+        var invalidIdentity = medication
+        invalidIdentity.presentationID = "MED-0017::lantus_vial"
+        do {
+            try await repository.updateMedicationConfiguration(
+                medication: invalidIdentity,
+                currentInstance: instance
+            )
+            XCTFail("Expected catalog identity mutation to be rejected")
+        } catch {
+            XCTAssertEqual(error as? RepositoryError, .identityMutation)
+        }
+    }
+
     private func makeStore() throws -> (ModelContainer, SwiftDataMedicationRepository) {
         let schema = Schema([MedicationRecord.self, PenRecord.self, DoseLogRecord.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)

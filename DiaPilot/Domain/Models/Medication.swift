@@ -21,6 +21,8 @@ struct Medication: Identifiable, Codable, Equatable, Sendable {
     var presentationName: String? = nil
     /// Human-facing strength/concentration snapshot, for example "U-100".
     var strength: String? = nil
+    /// User-owned organizational notes. Catalog identity never depends on this value.
+    var notes: String? = nil
     var lifecycleState: MedicationLifecycleState = .active
     var endedAt: Date? = nil
 }
@@ -58,6 +60,15 @@ enum DeliveryMethod: String, Codable, CaseIterable, Sendable {
 }
 
 extension DeliveryMethod {
+    /// Existing local storage names physical instances `Pen`, but V1 also uses the
+    /// same historical snapshot model for injectable packages and inhaled devices.
+    var supportsPhysicalInstances: Bool {
+        switch self {
+        case .pen, .injection, .inhaled: true
+        case .oral, .pump, .other: false
+        }
+    }
+
     var displayName: String {
         switch self {
         case .pen: "Pen"

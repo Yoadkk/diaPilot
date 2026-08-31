@@ -26,6 +26,12 @@ final class PenRecord {
     var syncStatusRaw: String
     var initialQuantity: Double?
     var remainingQuantity: Double?
+    var catalogID: String?
+    var presentationID: String?
+    var presentationName: String?
+    var strength: String?
+    /// Optional for migration of Phase 4 stores where every record represented a pen.
+    var deliveryMethodRaw: String?
 
     init(pen: Pen, syncStatus: LocalSyncStatus = .pendingUpload) {
         id = pen.id
@@ -51,6 +57,11 @@ final class PenRecord {
         syncStatusRaw = syncStatus.rawValue
         initialQuantity = pen.initialQuantity
         remainingQuantity = pen.remainingQuantity
+        catalogID = pen.catalogID
+        presentationID = pen.presentationID
+        presentationName = pen.presentationName
+        strength = pen.strength
+        deliveryMethodRaw = pen.deliveryMethod.rawValue
     }
 
     func apply(_ pen: Pen, syncStatus: LocalSyncStatus = .pendingUpload) {
@@ -72,5 +83,10 @@ final class PenRecord {
         syncStatusRaw = syncStatus.rawValue
         initialQuantity = pen.initialQuantity
         remainingQuantity = pen.remainingQuantity
+        catalogID = pen.catalogID
+        presentationID = pen.presentationID
+        presentationName = pen.presentationName
+        strength = pen.strength
+        deliveryMethodRaw = pen.deliveryMethod.rawValue
     }
 }

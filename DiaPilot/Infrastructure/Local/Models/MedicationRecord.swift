@@ -24,6 +24,7 @@ final class MedicationRecord {
     var presentationID: String?
     var presentationName: String?
     var strength: String?
+    var notes: String?
     /// Optional for lightweight migration of stores created by the foundation build.
     var lifecycleStateRaw: String?
     var endedAt: Date?
@@ -49,6 +50,7 @@ final class MedicationRecord {
         presentationID = medication.presentationID
         presentationName = medication.presentationName
         strength = medication.strength
+        notes = medication.notes
         lifecycleStateRaw = medication.lifecycleState.rawValue
         endedAt = medication.endedAt
     }
@@ -67,6 +69,7 @@ final class MedicationRecord {
         presentationID = medication.presentationID
         presentationName = medication.presentationName
         strength = medication.strength
+        notes = medication.notes
         lifecycleStateRaw = medication.lifecycleState.rawValue
         endedAt = medication.endedAt
         updatedAt = medication.updatedAt

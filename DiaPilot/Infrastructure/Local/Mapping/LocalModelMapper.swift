@@ -52,6 +52,7 @@ enum LocalModelMapper {
             presentationID: record.presentationID,
             presentationName: record.presentationName,
             strength: record.strength,
+            notes: record.notes,
             lifecycleState: MedicationLifecycleState(rawValue: record.lifecycleStateRaw ?? "") ?? .active,
             endedAt: record.endedAt
         )
@@ -102,7 +103,12 @@ enum LocalModelMapper {
             createdAt: record.createdAt,
             updatedAt: record.updatedAt,
             initialQuantity: record.initialQuantity,
-            remainingQuantity: record.remainingQuantity
+            remainingQuantity: record.remainingQuantity,
+            catalogID: record.catalogID,
+            presentationID: record.presentationID,
+            presentationName: record.presentationName,
+            strength: record.strength,
+            deliveryMethod: record.deliveryMethodRaw.flatMap(DeliveryMethod.init(rawValue:)) ?? .pen
         )
     }
 

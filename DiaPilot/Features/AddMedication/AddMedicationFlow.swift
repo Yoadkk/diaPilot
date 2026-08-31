@@ -154,8 +154,9 @@ private struct MedicationSetupStep: View {
         Form {
             productSection
             loggingSection
-            if model.deliveryMethod == .pen { penSection }
+            if model.deliveryMethod.supportsPhysicalInstances { instanceSection }
             intentionSection
+            notesSection
             safetySection
         }
         .scrollContentBackground(.hidden)
@@ -207,7 +208,7 @@ private struct MedicationSetupStep: View {
         }
     }
 
-    private var penSection: some View {
+    private var instanceSection: some View {
         Section {
             TextField("In-use lifetime in days (optional)", text: $model.afterOpeningDaysText)
                 .keyboardType(.numberPad)
@@ -226,15 +227,22 @@ private struct MedicationSetupStep: View {
                     .foregroundStyle(.secondary)
             }
         } header: {
-            Text("Pen Details")
+            Text("Current Device or Package")
         } footer: {
-            Text("Use the package or pharmacy label for expiration details. If both dates are entered, DiaPilot uses the earlier one.")
+            Text("Use the package or pharmacy label. When two expiration dates apply, DiaPilot displays the earlier one.")
         }
     }
 
     private var intentionSection: some View {
         Section {
-            Toggle("Track a planned log", isOn: $model.tracksIntention)
+            Picker("Tracking pattern", selection: $model.usageType) {
+                Text("Flexible").tag(MedicationUsageType.other)
+                Text("Planned").tag(MedicationUsageType.scheduled)
+                Text("As needed").tag(MedicationUsageType.asNeeded)
+            }
+            if model.usageType != .asNeeded {
+                Toggle("Add a regular time", isOn: $model.tracksIntention)
+            }
             if model.tracksIntention {
                 Picker("Repeats", selection: $model.scheduleFrequency) {
                     Text("Daily").tag(ScheduleFrequency.daily)
@@ -252,7 +260,20 @@ private struct MedicationSetupStep: View {
         } header: {
             Text("Optional Intention")
         } footer: {
-            Text("This is a plan you define for tracking. It is not inferred from catalog dosing information.")
+            Text(model.usageType == .asNeeded
+                 ? "As-needed logs can vary each time and do not create a fixed schedule."
+                 : "This is a plan you define for tracking. It is not inferred from catalog dosing information.")
+        }
+        .onChange(of: model.usageType) {
+            if model.usageType == .asNeeded { model.tracksIntention = false }
+        }
+    }
+
+    private var notesSection: some View {
+        Section("Notes") {
+            TextField("Optional notes", text: $model.notes, axis: .vertical)
+                .lineLimit(2...5)
+                .accessibilityIdentifier("setup-notes")
         }
     }
 

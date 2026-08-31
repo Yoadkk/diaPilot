@@ -3,12 +3,13 @@ import SwiftUI
 struct HomeView: View {
     let store: MedicationStore
     @State private var presentedSheet: HomeSheet?
+    @State private var presentsQuickAdd = false
 
     var body: some View {
         NavigationStack {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 20) {
-                    HomeHeader { presentedSheet = .add }
+                    HomeHeader { presentsQuickAdd = true }
 
                     if store.activeMedications.isEmpty {
                         EmptyMedicationView { presentedSheet = .add }
@@ -46,7 +47,23 @@ struct HomeView: View {
                     AddMedicationFlow(store: store)
                 case let .log(id):
                     LogUseView(medicationID: id, store: store)
+                case .chooseLog:
+                    ChooseMedicationToLogView(store: store)
                 }
+            }
+            .confirmationDialog("Quick Add", isPresented: $presentsQuickAdd, titleVisibility: .visible) {
+                Button("Add Medication or Device", systemImage: "cross.case.fill") {
+                    presentedSheet = .add
+                }
+                Button("Add Medication Log", systemImage: "list.clipboard.fill") {
+                    beginQuickLog()
+                }
+                .disabled(loggableMedications.isEmpty)
+                Button("Cancel", role: .cancel) { }
+            } message: {
+                Text(loggableMedications.isEmpty
+                     ? "Add a medication before recording a log."
+                     : "Choose what you want to record.")
             }
             .alert("Unable to load medications", isPresented: loadErrorIsPresented) {
                 Button("Try Again") { Task { await store.load() } }
@@ -54,6 +71,18 @@ struct HomeView: View {
             } message: {
                 Text(store.errorMessage ?? "Please try again.")
             }
+        }
+    }
+
+    private var loggableMedications: [MedicationOverview] {
+        store.activeMedications.filter { $0.currentInstance?.lifecycleState != .finished }
+    }
+
+    private func beginQuickLog() {
+        if let only = loggableMedications.only {
+            presentedSheet = .log(only.id)
+        } else {
+            presentedSheet = .chooseLog
         }
     }
 
@@ -68,11 +97,13 @@ struct HomeView: View {
 private enum HomeSheet: Identifiable {
     case add
     case log(UUID)
+    case chooseLog
 
     var id: String {
         switch self {
         case .add: "add"
         case let .log(id): "log-\(id)"
+        case .chooseLog: "choose-log"
         }
     }
 }
@@ -98,11 +129,16 @@ private struct HomeHeader: View {
                     .background(DiaPilotStyle.teal, in: .circle)
                     .shadow(color: DiaPilotStyle.teal.opacity(0.24), radius: 10, y: 5)
             }
-            .accessibilityLabel("Add medication")
-            .accessibilityIdentifier("home-add-medication")
+            .accessibilityLabel("Quick Add")
+            .accessibilityHint("Add a medication or medication log")
+            .accessibilityIdentifier("home-quick-add")
         }
         .padding(.top, 4)
     }
+}
+
+private extension Collection {
+    var only: Element? { count == 1 ? first : nil }
 }
 
 private struct ActiveMedicationSection: View {

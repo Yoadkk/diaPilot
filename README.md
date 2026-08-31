@@ -1,6 +1,6 @@
 # Dia Pilot
 
-Dia Pilot is an iPhone-first medication and diabetes-device tracking app. The runnable V1 includes catalog-backed medication setup, local SwiftData persistence, fast use logging, quantity tracking, derived expiration, lifecycle finishing, retained history, and native SwiftUI screens. Cloud/sync boundaries and Supabase schema groundwork remain available for a later authenticated sync milestone.
+Dia Pilot is an iPhone-first medication and diabetes-device tracking app. The runnable V1 includes exact-presentation catalog selection, category-aware setup, local SwiftData persistence, per-instance dose logging, derived expiration, safe configuration editing, finish/replacement lifecycle flows, retained history, and native SwiftUI screens. Cloud/sync boundaries and Supabase schema groundwork remain available for a later authenticated sync milestone.
 
 The app records user-entered medication activity. It does not prescribe doses or provide medical recommendations.
 
