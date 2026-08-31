@@ -4,16 +4,23 @@ import Foundation
 final class UITestAccountRepository: AccountRepository, @unchecked Sendable {
     private let defaults: UserDefaults
     private let profileKey = "DiaPilotUITestAccountProfile"
+    private let arguments: [String]
 
     init(arguments: [String] = ProcessInfo.processInfo.arguments) {
+        self.arguments = arguments
         defaults = .standard
         if arguments.contains("-reset-ui-test-auth-session") {
             defaults.removeObject(forKey: profileKey)
+        } else if arguments.contains("-ui-test-signed-in"), loadProfile() == nil {
+            save(Self.defaultProfile)
         }
     }
 
     func restoreSession() async throws -> UserProfile? {
-        loadProfile()
+        if arguments.contains("-ui-test-auth-resolution-delay") {
+            try? await Task.sleep(for: .seconds(1))
+        }
+        return loadProfile()
     }
 
     func authStateChanges() async -> AsyncStream<AccountEvent> {
@@ -28,6 +35,18 @@ final class UITestAccountRepository: AccountRepository, @unchecked Sendable {
             displayName: nil,
             isEmailVerified: true
         )
+        save(profile)
+        return profile
+    }
+
+    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+        let profile = Self.defaultProfile
+        save(profile)
+        return profile
+    }
+
+    func signInWithGoogle() async throws -> UserProfile {
+        let profile = Self.defaultProfile
         save(profile)
         return profile
     }
@@ -89,5 +108,12 @@ final class UITestAccountRepository: AccountRepository, @unchecked Sendable {
         dictionary["displayName"] = profile.displayName
         defaults.set(dictionary, forKey: profileKey)
     }
+
+    private static let defaultProfile = UserProfile(
+        id: UUID(uuidString: "A11CE000-0000-0000-0000-000000000001")!,
+        email: "pilot@example.com",
+        displayName: "Pilot Person",
+        isEmailVerified: true
+    )
 }
 #endif

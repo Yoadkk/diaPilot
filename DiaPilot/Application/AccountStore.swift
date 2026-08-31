@@ -73,6 +73,24 @@ final class AccountStore {
     }
 
     @discardableResult
+    func signInWithApple(idToken: String, nonce: String) async -> Bool {
+        await performSocialSignIn {
+            try await repository.signInWithApple(idToken: idToken, nonce: nonce)
+        }
+    }
+
+    @discardableResult
+    func signInWithGoogle() async -> Bool {
+        await performSocialSignIn {
+            try await repository.signInWithGoogle()
+        }
+    }
+
+    func reportAuthenticationFailure() {
+        present(AccountRepositoryError.unknown)
+    }
+
+    @discardableResult
     func signUp(
         email: String,
         password: String,
@@ -199,6 +217,25 @@ final class AccountStore {
         return true
     }
 
+    private func performSocialSignIn(
+        _ operation: () async throws -> UserProfile
+    ) async -> Bool {
+        guard beginSubmission() else { return false }
+        defer { isSubmitting = false }
+
+        do {
+            state = .signedIn(try await operation())
+            notice = nil
+            return true
+        } catch AccountRepositoryError.cancelled {
+            notice = nil
+            return false
+        } catch {
+            present(error)
+            return false
+        }
+    }
+
     private func apply(_ event: AccountEvent) {
         switch event {
         case let .signedIn(profile), let .profileUpdated(profile):
@@ -253,6 +290,7 @@ private enum AccountErrorPresentation: Equatable {
         }
         guard let repository = error as? AccountRepositoryError else { return .unknown }
         return switch repository {
+        case .cancelled: .unknown
         case .configurationMissing: .configurationMissing
         case .invalidCredentials: .invalidCredentials
         case .emailNotConfirmed: .emailNotConfirmed
@@ -289,7 +327,7 @@ private enum AccountErrorPresentation: Equatable {
     var message: String {
         switch self {
         case .configurationMissing:
-            "Account access hasn’t been configured in this build. Local medication tracking is still available."
+            "Account access hasn’t been configured in this build. Add the public Supabase configuration to sign in."
         case .invalidEmail:
             "Enter a valid email address."
         case .passwordRequired:
@@ -313,7 +351,7 @@ private enum AccountErrorPresentation: Equatable {
         case .rateLimited:
             "Too many requests were made. Wait briefly, then try again."
         case .sessionExpired:
-            "Sign in again to continue using account features. Your local medication data was not changed."
+            "Sign in again to continue using DiaPilot. Your local medication data was not changed."
         case .serverFailure, .unknown:
             "The account service couldn’t complete the request. Please try again."
         }

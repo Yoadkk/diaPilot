@@ -1,4 +1,5 @@
 import Foundation
+import AuthenticationServices
 import OSLog
 import Supabase
 
@@ -61,6 +62,33 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
     func signIn(email: String, password: String) async throws -> UserProfile {
         do {
             let session = try await client.auth.signIn(email: email, password: password)
+            return profile(from: session.user)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+        do {
+            let session = try await client.auth.signInWithIdToken(
+                credentials: OpenIDConnectCredentials(
+                    provider: .apple,
+                    idToken: idToken,
+                    nonce: nonce
+                )
+            )
+            return profile(from: session.user)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func signInWithGoogle() async throws -> UserProfile {
+        do {
+            let session = try await client.auth.signInWithOAuth(
+                provider: .google,
+                redirectTo: configuration.callbackURL
+            )
             return profile(from: session.user)
         } catch {
             throw map(error)
@@ -142,7 +170,10 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
 
     private func map(_ error: any Error) -> AccountRepositoryError {
         let mapped: AccountRepositoryError
-        if let authError = error as? AuthError {
+        if let webAuthenticationError = error as? ASWebAuthenticationSessionError,
+           webAuthenticationError.code == .canceledLogin {
+            mapped = .cancelled
+        } else if let authError = error as? AuthError {
             mapped = switch authError.errorCode {
             case .invalidCredentials: .invalidCredentials
             case .emailNotConfirmed: .emailNotConfirmed

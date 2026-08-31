@@ -33,6 +33,7 @@ enum AccountEvent: Equatable, Sendable {
 }
 
 enum AccountRepositoryError: Error, Equatable, Sendable {
+    case cancelled
     case configurationMissing
     case invalidCredentials
     case emailNotConfirmed

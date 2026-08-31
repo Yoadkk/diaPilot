@@ -4,6 +4,8 @@ protocol AccountRepository: Sendable {
     func restoreSession() async throws -> UserProfile?
     func authStateChanges() async -> AsyncStream<AccountEvent>
     func signIn(email: String, password: String) async throws -> UserProfile
+    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile
+    func signInWithGoogle() async throws -> UserProfile
     func signUp(
         email: String,
         password: String,

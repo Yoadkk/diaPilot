@@ -4,36 +4,31 @@ struct MedicationCard: View {
     let item: MedicationOverview
     let visual: MedicationVisual
     let logAction: (UUID) -> Void
+    @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
     var body: some View {
         VStack(spacing: 12) {
             NavigationLink(value: item.id) {
-                HStack(spacing: 13) {
-                    MedicationDeviceImage(visual: visual)
-                        .frame(width: 94, height: 76)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(item.medication.name)
-                            .font(.headline)
-                            .foregroundStyle(.primary)
-                            .lineLimit(2)
-                        Text(item.medication.presentationName ?? item.medication.deliveryMethod.displayName)
-                            .font(.caption)
-                            .foregroundStyle(.secondary)
-                            .lineLimit(2)
-                        Text(startedText)
-                            .font(.caption2)
-                            .foregroundStyle(.secondary)
-                    }
-                    Spacer(minLength: 5)
-                    if item.currentInstance?.lifecycleState == .finished {
-                        Text("Finished")
-                            .font(.caption.weight(.semibold))
-                            .foregroundStyle(.secondary)
-                            .padding(.horizontal, 9)
-                            .padding(.vertical, 7)
-                            .background(.secondary.opacity(0.08), in: .capsule)
+                Group {
+                    if dynamicTypeSize.isAccessibilitySize {
+                        VStack(alignment: .leading, spacing: 12) {
+                            MedicationDeviceImage(visual: visual, prominence: .homeCard)
+                                .frame(maxWidth: .infinity)
+                                .frame(height: 124)
+                            HStack(alignment: .top, spacing: 12) {
+                                medicationIdentity
+                                Spacer(minLength: 4)
+                                medicationStatus
+                            }
+                        }
                     } else {
-                        ExpirationBadge(presentation: item.expirationPresentation)
+                        HStack(alignment: .center, spacing: 12) {
+                            MedicationDeviceImage(visual: visual, prominence: .homeCard)
+                                .frame(width: 124, height: 94)
+                            medicationIdentity
+                            Spacer(minLength: 4)
+                            medicationStatus
+                        }
                     }
                 }
                 .contentShape(.rect)
@@ -52,7 +47,7 @@ struct MedicationCard: View {
                 Text(expirationFooter)
                     .font(.caption)
                     .foregroundStyle(.secondary)
-                    .lineLimit(1)
+                    .lineLimit(2)
                 Spacer(minLength: 4)
                 if canLog {
                     Button("Log", systemImage: "plus.circle.fill") {
@@ -79,6 +74,38 @@ struct MedicationCard: View {
         }
         .padding(14)
         .diaPilotCard(cornerRadius: 18)
+    }
+
+    private var medicationIdentity: some View {
+        VStack(alignment: .leading, spacing: 4) {
+            Text(item.medication.name)
+                .font(.headline)
+                .foregroundStyle(.primary)
+                .lineLimit(2)
+            Text(item.medication.presentationName ?? item.medication.deliveryMethod.displayName)
+                .font(.caption)
+                .foregroundStyle(.secondary)
+                .lineLimit(2)
+            Text(startedText)
+                .font(.caption2)
+                .foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .layoutPriority(1)
+    }
+
+    @ViewBuilder
+    private var medicationStatus: some View {
+        if item.currentInstance?.lifecycleState == .finished {
+            Text("Finished")
+                .font(.caption.weight(.semibold))
+                .foregroundStyle(.secondary)
+                .padding(.horizontal, 9)
+                .padding(.vertical, 7)
+                .background(.secondary.opacity(0.08), in: .capsule)
+        } else {
+            ExpirationBadge(presentation: item.expirationPresentation)
+        }
     }
 
     private var startedText: String {

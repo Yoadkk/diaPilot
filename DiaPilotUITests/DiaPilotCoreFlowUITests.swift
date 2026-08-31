@@ -2,6 +2,33 @@ import XCTest
 
 final class DiaPilotCoreFlowUITests: XCTestCase {
     @MainActor
+    func testQuickAddSheetDismissesAndContinuesToMedicationWorkflow() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ui-test-authentication",
+            "-ui-test-signed-in",
+            "-reset-ui-test-store"
+        ]
+        app.launch()
+
+        let quickAdd = app.buttons["home-quick-add"]
+        XCTAssertTrue(quickAdd.waitForExistence(timeout: 5))
+        quickAdd.tap()
+        XCTAssertTrue(app.otherElements["quick-add-sheet"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["quick-add-medication"].exists)
+        XCTAssertFalse(app.buttons["quick-add-log"].isEnabled)
+        app.buttons["quick-add-done"].tap()
+        XCTAssertTrue(app.otherElements["quick-add-sheet"].waitForNonExistence(timeout: 5))
+
+        quickAdd.tap()
+        app.buttons["quick-add-medication"].tap()
+        XCTAssertTrue(
+            app.searchFields["Brand, ingredient, or presentation"].waitForExistence(timeout: 5)
+        )
+    }
+
+    @MainActor
     func testCompleteMedicationInstanceReplacementAndHistoryFlow() throws {
         try runCompleteFlow(appearance: .light)
     }
@@ -32,19 +59,22 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
 
         let lifetime = app.textFields["setup-lifetime-days"]
         XCTAssertTrue(lifetime.waitForExistence(timeout: 5))
-        scrollToHittable(lifetime, in: app)
-        lifetime.tap()
-        lifetime.typeText("28")
         let quantity = app.textFields["setup-starting-quantity"]
+        scrollToComfortablyVisible(quantity, in: app)
         quantity.tap()
         quantity.typeText("10")
+        scrollToComfortablyVisible(lifetime, in: app)
+        lifetime.tap()
+        lifetime.typeText("28")
         attachScreenshot(named: "03-medication-setup")
         app.buttons["setup-add"].tap()
 
         XCTAssertTrue(app.staticTexts["Lantus"].waitForExistence(timeout: 5))
         XCTAssertTrue(element(containing: "28 days left", in: app).waitForExistence(timeout: 5))
         attachScreenshot(named: "04-active-home")
-        app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH 'log-use-button-'" )).firstMatch.tap()
+        app.buttons["home-quick-add"].tap()
+        XCTAssertTrue(app.otherElements["quick-add-sheet"].waitForExistence(timeout: 5))
+        app.buttons["quick-add-log"].tap()
 
         let logAmount = app.textFields["log-amount"]
         XCTAssertTrue(logAmount.waitForExistence(timeout: 5))
@@ -55,12 +85,14 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         XCTAssertTrue(element(containing: "1 unit", in: app).waitForExistence(timeout: 5))
         app.staticTexts["Lantus"].firstMatch.tap()
         XCTAssertTrue(element(containing: "9 units", in: app).waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["delete-archived-pen"].exists)
         attachScreenshot(named: "05-medication-detail")
         app.buttons["finish-medication"].tap()
         app.sheets.buttons["Finish Medication"].tap()
 
         XCTAssertTrue(app.buttons["start-replacement"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.staticTexts["Finished"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.buttons["delete-archived-pen"].exists)
         app.swipeDown()
         attachScreenshot(named: "06-finished-state")
         app.buttons["start-replacement"].tap()
@@ -74,23 +106,35 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         app.buttons["previous-medications"].tap()
         let historicalInstance = app.descendants(matching: .any)
             .matching(NSPredicate(format: "identifier BEGINSWITH 'history-instance-'"))
-            .firstMatch
+            .element(boundBy: 1)
         XCTAssertTrue(historicalInstance.waitForExistence(timeout: 5))
         attachScreenshot(named: "09-previous-instance")
         historicalInstance.tap()
         XCTAssertTrue(element(containing: "1 unit", in: app).waitForExistence(timeout: 5))
+        let deleteArchivedPen = app.buttons["delete-archived-pen"]
+        XCTAssertTrue(deleteArchivedPen.waitForExistence(timeout: 5))
+        deleteArchivedPen.tap()
+        XCTAssertTrue(app.sheets.buttons["Cancel"].waitForExistence(timeout: 5))
+        app.sheets.buttons["Cancel"].tap()
+        XCTAssertTrue(deleteArchivedPen.exists)
+        deleteArchivedPen.tap()
+        XCTAssertTrue(app.sheets.buttons["Delete"].waitForExistence(timeout: 5))
+        app.sheets.buttons["Delete"].tap()
+        XCTAssertTrue(deleteArchivedPen.waitForNonExistence(timeout: 5))
 
         app.terminate()
         app.launchArguments = appearance.launchArguments
         app.launch()
         XCTAssertTrue(app.staticTexts["Lantus"].waitForExistence(timeout: 5))
         app.tabBars.buttons["Log"].tap()
+        XCTAssertTrue(element(containing: "1 unit", in: app).waitForExistence(timeout: 5))
         app.buttons["previous-medications"].tap()
-        XCTAssertTrue(
+        XCTAssertTrue(app.staticTexts["No previous medications"].waitForExistence(timeout: 5))
+        XCTAssertFalse(
             app.descendants(matching: .any)
                 .matching(NSPredicate(format: "identifier BEGINSWITH 'history-instance-'"))
                 .firstMatch
-                .waitForExistence(timeout: 5)
+                .exists
         )
 
         app.terminate()
@@ -127,6 +171,16 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         XCTAssertTrue(element.isHittable)
     }
 
+    @MainActor
+    private func scrollToComfortablyVisible(_ element: XCUIElement, in app: XCUIApplication) {
+        let safeBottom = app.frame.maxY - 96
+        for _ in 0..<5 where !element.isHittable || element.frame.maxY > safeBottom {
+            app.swipeUp()
+        }
+        XCTAssertTrue(element.isHittable)
+        XCTAssertLessThanOrEqual(element.frame.maxY, safeBottom)
+    }
+
 }
 
 private enum InterfaceAppearance {
@@ -134,9 +188,10 @@ private enum InterfaceAppearance {
     case dark
 
     var launchArguments: [String] {
-        switch self {
-        case .light: []
-        case .dark: ["-AppleInterfaceStyle", "Dark"]
+        let authentication = ["-ui-test-authentication", "-ui-test-signed-in"]
+        return switch self {
+        case .light: authentication
+        case .dark: authentication + ["-ui-test-dark-mode", "-AppleInterfaceStyle", "Dark"]
         }
     }
 

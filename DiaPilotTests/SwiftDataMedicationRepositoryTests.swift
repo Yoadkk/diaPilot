@@ -627,6 +627,107 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         }
     }
 
+    func testDeletingArchivedPenRemovesPenAndPreservesUnlinkedDoseHistory() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let archivedPenID = UUID()
+        let openedAt = Date(timeIntervalSince1970: 1_808_000_000)
+        let replacementDate = openedAt.addingTimeInterval(86_400)
+        try await repository.createMedicationWithFirstPen(
+            medication: makeMedication(id: medicationID, ownerID: ownerID, date: openedAt),
+            pen: makePen(
+                id: archivedPenID,
+                ownerID: ownerID,
+                medicationID: medicationID,
+                openedAt: openedAt,
+                defaultDose: 10
+            )
+        )
+        let log = DoseLog(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medicationID,
+            medicationName: "Test Medication",
+            penID: archivedPenID,
+            timestamp: openedAt,
+            amount: 3,
+            unit: .units,
+            notes: nil,
+            createdAt: openedAt,
+            updatedAt: openedAt
+        )
+        try await repository.createDoseLog(log)
+        try await repository.markPenFinished(id: archivedPenID, ownerID: ownerID, at: replacementDate)
+        try await repository.startReplacement(
+            makePen(
+                id: UUID(),
+                ownerID: ownerID,
+                medicationID: medicationID,
+                openedAt: replacementDate,
+                defaultDose: 10
+            ),
+            ownerID: ownerID,
+            at: replacementDate
+        )
+
+        try await repository.deleteArchivedPen(
+            id: archivedPenID,
+            ownerID: ownerID,
+            at: replacementDate.addingTimeInterval(60)
+        )
+
+        let penRecord = try XCTUnwrap(
+            container.mainContext.fetch(FetchDescriptor<PenRecord>()).first { $0.id == archivedPenID }
+        )
+        XCTAssertEqual(penRecord.deletedAt, replacementDate.addingTimeInterval(60))
+        XCTAssertEqual(penRecord.syncStatusRaw, LocalSyncStatus.pendingDeletion.rawValue)
+        let logRecord = try XCTUnwrap(
+            container.mainContext.fetch(FetchDescriptor<DoseLogRecord>()).first { $0.id == log.id }
+        )
+        XCTAssertNil(logRecord.penID)
+        let overviews = try await repository.medicationOverviews(
+            ownerID: ownerID,
+            asOf: replacementDate
+        )
+        let overview = try XCTUnwrap(overviews.first)
+        XCTAssertEqual(overview.logs.map(\.id), [log.id])
+        let instances = try await repository.medicationInstanceOverviews(
+            ownerID: ownerID,
+            asOf: replacementDate
+        )
+        XCTAssertFalse(
+            instances.contains { $0.id == archivedPenID }
+        )
+    }
+
+    func testDeletingNonArchivedPenIsRejectedWithoutChangingData() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let activePenID = UUID()
+        let openedAt = Date(timeIntervalSince1970: 1_809_000_000)
+        try await repository.createMedicationWithFirstPen(
+            medication: makeMedication(id: medicationID, ownerID: ownerID, date: openedAt),
+            pen: makePen(
+                id: activePenID,
+                ownerID: ownerID,
+                medicationID: medicationID,
+                openedAt: openedAt,
+                defaultDose: 10
+            )
+        )
+
+        do {
+            try await repository.deleteArchivedPen(id: activePenID, ownerID: ownerID, at: openedAt)
+            XCTFail("Expected active pen deletion to be rejected")
+        } catch {
+            XCTAssertEqual(error as? RepositoryError, .penNotArchived)
+        }
+
+        XCTAssertEqual(try container.mainContext.fetch(FetchDescriptor<PenRecord>()).map(\.id), [activePenID])
+    }
+
     private func makeStore() throws -> (ModelContainer, SwiftDataMedicationRepository) {
         let schema = Schema([MedicationRecord.self, PenRecord.self, DoseLogRecord.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)

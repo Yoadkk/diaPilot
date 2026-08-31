@@ -2,6 +2,22 @@ import XCTest
 
 final class DiaPilotAccountFlowUITests: XCTestCase {
     @MainActor
+    func testSignedOutLaunchIsGatedWithoutProtectedContentFlash() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = [
+            "-ui-test-authentication",
+            "-reset-ui-test-auth-session",
+            "-ui-test-auth-resolution-delay"
+        ]
+        app.launch()
+
+        XCTAssertTrue(app.buttons["auth-continue-apple"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        XCTAssertTrue(app.buttons["auth-continue-google"].exists)
+    }
+
+    @MainActor
     func testCreateRestoreEditSignOutAndSignInAccountFlow() {
         continueAfterFailure = false
         let app = XCUIApplication()
@@ -14,9 +30,9 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         ]
         app.launch()
 
-        openProfile(in: app)
-        XCTAssertTrue(app.buttons["profile-create-account"].waitForExistence(timeout: 5))
-        app.buttons["profile-create-account"].tap()
+        XCTAssertTrue(app.buttons["auth-email-sign-up"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        app.buttons["auth-email-sign-up"].tap()
 
         let displayName = app.textFields["account-display-name-field"]
         let email = app.textFields["account-email-field"]
@@ -30,6 +46,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         attachScreenshot(named: "account-01-create", to: self)
         app.buttons["account-create-account-button"].tap()
 
+        openProfile(in: app)
         XCTAssertTrue(app.staticTexts["pilot@example.com"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["profile-edit-button"].exists)
         XCTAssertTrue(app.buttons["profile-sign-out-button"].exists)
@@ -58,16 +75,33 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         XCTAssertTrue(destructiveSignOut.waitForExistence(timeout: 5))
         XCTAssertTrue(app.sheets.staticTexts["Your medication and log history will remain on this device."].exists)
         destructiveSignOut.tap()
-        XCTAssertTrue(app.buttons["profile-sign-in"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
 
-        app.buttons["profile-sign-in"].tap()
+        app.buttons["auth-email-sign-in"].tap()
         let signInEmail = app.textFields["account-email-field"]
         let signInPassword = app.secureTextFields["account-password-field"]
         XCTAssertTrue(signInEmail.waitForExistence(timeout: 5))
         XCTAssertEqual(signInEmail.value as? String, "pilot@example.com")
         XCTAssertTrue(signInPassword.exists)
         app.buttons["account-sign-in-button"].tap()
+        openProfile(in: app)
         XCTAssertTrue(app.staticTexts["pilot@example.com"].waitForExistence(timeout: 5))
+    }
+
+    @MainActor
+    func testSuccessfulGoogleAuthenticationEntersApplication() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-test-authentication", "-reset-ui-test-auth-session"]
+        app.launch()
+
+        let google = app.buttons["auth-continue-google"]
+        XCTAssertTrue(google.waitForExistence(timeout: 5))
+        google.tap()
+
+        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 5))
+        XCTAssertFalse(app.otherElements["authentication-gate"].exists)
     }
 
     @MainActor
@@ -78,17 +112,20 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
             "-ui-test-authentication",
             "-ui-test-prefill-authentication",
             "-reset-ui-test-auth-session",
+            "-ui-test-dark-mode",
             "-AppleInterfaceStyle", "Dark",
             "-UIPreferredContentSizeCategoryName",
             "UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge"
         ]
         app.launch()
 
-        openProfile(in: app)
-        XCTAssertTrue(app.buttons["profile-sign-in"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["profile-create-account"].exists)
+        XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["auth-email-sign-up"].exists)
+        XCTAssertTrue(app.buttons["auth-continue-apple"].exists)
+        XCTAssertTrue(app.buttons["auth-continue-google"].exists)
         attachScreenshot(named: "account-03-dark-accessibility", to: self)
-        app.buttons["profile-sign-in"].tap()
+        scrollToHittable(app.buttons["auth-email-sign-in"], in: app)
+        app.buttons["auth-email-sign-in"].tap()
 
         XCTAssertTrue(app.textFields["account-email-field"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.secureTextFields["account-password-field"].exists)

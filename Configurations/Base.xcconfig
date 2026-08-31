@@ -1,5 +1,5 @@
 // Public Supabase client configuration is supplied by an ignored local file.
-// The app remains fully usable for local medication tracking when it is absent.
+// A build without these values remains authentication-gated and reports configuration as missing.
 SUPABASE_URL =
 SUPABASE_PUBLISHABLE_KEY =
 

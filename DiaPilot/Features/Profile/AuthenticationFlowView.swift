@@ -1,4 +1,6 @@
 import SwiftUI
+import AuthenticationServices
+import CryptoKit
 
 enum AuthenticationMode: String, Identifiable {
     case signIn
@@ -54,13 +56,6 @@ struct AuthenticationFlowView: View {
             .interactiveDismissDisabled(accountStore.isSubmitting)
         }
         .tint(DiaPilotStyle.teal)
-        .alert(item: $accountStore.notice) { notice in
-            Alert(
-                title: Text(notice.title),
-                message: Text(notice.message),
-                dismissButton: .default(Text("OK")) { accountStore.dismissNotice() }
-            )
-        }
         .onAppear { configureUITestFieldsIfNeeded() }
     }
 
@@ -228,5 +223,166 @@ struct AuthenticationFlowView: View {
         confirmation = "DiaPilot1"
         displayName = "Pilot Person"
         #endif
+    }
+}
+
+struct AuthenticationGateView: View {
+    let accountStore: AccountStore
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var presentedMode: AuthenticationMode?
+    @State private var appleNonce: String?
+
+    var body: some View {
+        NavigationStack {
+            ScrollView {
+                VStack(spacing: 28) {
+                    Spacer(minLength: 20)
+                    VStack(spacing: 16) {
+                        DiaPilotBrandMark()
+                        VStack(spacing: 8) {
+                            Text("DiaPilot")
+                                .font(.largeTitle.bold())
+                            Text("Medication tracking that stays clear, calm, and close at hand.")
+                                .font(.body)
+                                .foregroundStyle(.secondary)
+                                .multilineTextAlignment(.center)
+                        }
+                    }
+
+                    VStack(spacing: 12) {
+                        SignInWithAppleButton(.continue) { request in
+                            let nonce = AppleAuthenticationNonce.make()
+                            appleNonce = nonce
+                            request.requestedScopes = [.email, .fullName]
+                            request.nonce = AppleAuthenticationNonce.sha256(nonce)
+                        } onCompletion: { result in
+                            handleAppleCompletion(result)
+                        }
+                        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                        .frame(maxWidth: .infinity, minHeight: 52)
+                        .clipShape(.rect(cornerRadius: 12))
+                        .disabled(accountStore.isSubmitting)
+                        .accessibilityIdentifier("auth-continue-apple")
+
+                        Button {
+                            Task { await accountStore.signInWithGoogle() }
+                        } label: {
+                            HStack(spacing: 10) {
+                                Text("G")
+                                    .font(.headline.weight(.bold))
+                                    .accessibilityHidden(true)
+                                Text("Continue with Google")
+                                    .fontWeight(.semibold)
+                            }
+                            .frame(maxWidth: .infinity, minHeight: 50)
+                        }
+                        .buttonStyle(.bordered)
+                        .tint(.primary)
+                        .disabled(accountStore.isSubmitting)
+                        .accessibilityIdentifier("auth-continue-google")
+
+                        if accountStore.isSubmitting {
+                            ProgressView("Signing in")
+                                .font(.footnote)
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+
+                    HStack(spacing: 12) {
+                        Rectangle().frame(height: 1).foregroundStyle(.quaternary)
+                        Text("or use email")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                            .fixedSize()
+                        Rectangle().frame(height: 1).foregroundStyle(.quaternary)
+                    }
+
+                    VStack(spacing: 12) {
+                        Button("Sign In with Email") { presentedMode = .signIn }
+                            .buttonStyle(.borderedProminent)
+                            .tint(DiaPilotStyle.teal)
+                            .controlSize(.large)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("auth-email-sign-in")
+                        Button("Create Account with Email") { presentedMode = .signUp }
+                            .buttonStyle(.bordered)
+                            .tint(DiaPilotStyle.teal)
+                            .controlSize(.large)
+                            .frame(maxWidth: .infinity)
+                            .accessibilityIdentifier("auth-email-sign-up")
+                    }
+
+                    Label(
+                        "Medication and log history stays on this device when you sign out.",
+                        systemImage: "lock.shield.fill"
+                    )
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(16)
+                    .diaPilotCard()
+                    Spacer(minLength: 10)
+                }
+                .frame(maxWidth: 480)
+                .padding(.horizontal, 24)
+                .padding(.vertical, 24)
+                .frame(maxWidth: .infinity)
+            }
+            .background(DiaPilotStyle.canvas)
+            .accessibilityIdentifier("authentication-gate")
+        }
+        .sheet(item: $presentedMode) { mode in
+            AuthenticationFlowView(initialMode: mode, accountStore: accountStore)
+        }
+    }
+
+    private func handleAppleCompletion(
+        _ result: Result<ASAuthorization, any Error>
+    ) {
+        switch result {
+        case let .success(authorization):
+            guard
+                let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+                let tokenData = credential.identityToken,
+                let token = String(data: tokenData, encoding: .utf8),
+                let nonce = appleNonce
+            else {
+                accountStore.reportAuthenticationFailure()
+                return
+            }
+            Task { await accountStore.signInWithApple(idToken: token, nonce: nonce) }
+        case let .failure(error):
+            if let authorizationError = error as? ASAuthorizationError,
+               authorizationError.code == .canceled {
+                return
+            }
+            accountStore.reportAuthenticationFailure()
+        }
+    }
+}
+
+struct DiaPilotBrandMark: View {
+    @ScaledMetric(relativeTo: .largeTitle) private var size = 72.0
+
+    var body: some View {
+        Image(systemName: "cross.case.fill")
+            .font(.system(size: size * 0.46, weight: .semibold))
+            .foregroundStyle(.white)
+            .frame(width: size, height: size)
+            .background(DiaPilotStyle.teal.gradient, in: .rect(cornerRadius: size * 0.28))
+            .shadow(color: DiaPilotStyle.teal.opacity(0.22), radius: 14, y: 7)
+            .accessibilityHidden(true)
+    }
+}
+
+private enum AppleAuthenticationNonce {
+    static func make() -> String {
+        UUID().uuidString.replacingOccurrences(of: "-", with: "")
+    }
+
+    static func sha256(_ input: String) -> String {
+        SHA256.hash(data: Data(input.utf8))
+            .map { String(format: "%02x", $0) }
+            .joined()
     }
 }

@@ -11,15 +11,10 @@ struct ProfileView: View {
         NavigationStack {
             Group {
                 switch accountStore.state {
-                case .resolving:
+                case .resolving, .signedOut:
                     ProgressView("Checking your account")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .accessibilityIdentifier("profile-resolving")
-                case .signedOut:
-                    SignedOutProfileView(
-                        signIn: { presentedSheet = .authentication(.signIn) },
-                        createAccount: { presentedSheet = .authentication(.signUp) }
-                    )
                 case let .signedIn(profile):
                     SignedInProfileView(
                         profile: profile,
@@ -33,8 +28,6 @@ struct ProfileView: View {
         }
         .sheet(item: $presentedSheet) { sheet in
             switch sheet {
-            case let .authentication(mode):
-                AuthenticationFlowView(initialMode: mode, accountStore: accountStore)
             case let .edit(profile):
                 EditProfileView(profile: profile, accountStore: accountStore)
             }
@@ -51,79 +44,15 @@ struct ProfileView: View {
         } message: {
             Text("Your medication and log history will remain on this device.")
         }
-        .alert(item: $accountStore.notice) { notice in
-            Alert(
-                title: Text(notice.title),
-                message: Text(notice.message),
-                dismissButton: .default(Text("OK")) { accountStore.dismissNotice() }
-            )
-        }
     }
 }
 
 private enum ProfileSheet: Identifiable {
-    case authentication(AuthenticationMode)
     case edit(UserProfile)
 
     var id: String {
         switch self {
-        case let .authentication(mode): "authentication-\(mode.rawValue)"
         case let .edit(profile): "edit-\(profile.id)"
-        }
-    }
-}
-
-private struct SignedOutProfileView: View {
-    let signIn: () -> Void
-    let createAccount: () -> Void
-    @ScaledMetric(relativeTo: .largeTitle) private var symbolSize = 62.0
-
-    var body: some View {
-        ScrollView {
-            VStack(spacing: 24) {
-                Image(systemName: "person.crop.circle.badge.plus")
-                    .font(.system(size: symbolSize, weight: .regular))
-                    .foregroundStyle(DiaPilotStyle.teal)
-                    .accessibilityHidden(true)
-
-                VStack(spacing: 8) {
-                    Text("Your DiaPilot account")
-                        .font(.title2.bold())
-                        .multilineTextAlignment(.center)
-                    Text("Keep using medication tracking locally. An account prepares DiaPilot for secure device sync and future sharing or integrations when those features arrive.")
-                        .font(.body)
-                        .foregroundStyle(.secondary)
-                        .multilineTextAlignment(.center)
-                }
-
-                VStack(spacing: 12) {
-                    Button("Sign In", action: signIn)
-                        .buttonStyle(.borderedProminent)
-                        .tint(DiaPilotStyle.teal)
-                        .controlSize(.large)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityIdentifier("profile-sign-in")
-                    Button("Create Account", action: createAccount)
-                        .buttonStyle(.bordered)
-                        .tint(DiaPilotStyle.teal)
-                        .controlSize(.large)
-                        .frame(maxWidth: .infinity)
-                        .accessibilityIdentifier("profile-create-account")
-                }
-
-                Label(
-                    "Signing in never uploads, merges, or removes local medication history.",
-                    systemImage: "iphone.and.arrow.forward"
-                )
-                .font(.footnote)
-                .foregroundStyle(.secondary)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(16)
-                .diaPilotCard()
-            }
-            .padding(.horizontal, 24)
-            .padding(.top, 36)
-            .padding(.bottom, 32)
         }
     }
 }

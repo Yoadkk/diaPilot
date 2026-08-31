@@ -34,6 +34,11 @@ struct DiaPilotApp: App {
             )
             #endif
             }
+            #if DEBUG
+            .preferredColorScheme(
+                ProcessInfo.processInfo.arguments.contains("-ui-test-dark-mode") ? .dark : nil
+            )
+            #endif
             .onOpenURL { container.accountStore.handleIncomingURL($0) }
         }
         .modelContainer(container.modelContainer)

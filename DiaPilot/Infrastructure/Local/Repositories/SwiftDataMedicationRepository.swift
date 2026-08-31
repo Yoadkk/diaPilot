@@ -12,6 +12,7 @@ enum RepositoryError: Error, Equatable {
     case incorrectDoseUnit
     case medicationNotActive
     case penNotActive
+    case penNotArchived
     case insufficientRemainingQuantity
     case identityMutation
 }
@@ -191,6 +192,33 @@ actor SwiftDataMedicationRepository: MedicationRepository {
             at: date
         )
         record.apply(finished)
+        try modelContext.save()
+    }
+
+    func deleteArchivedPen(id: UUID, ownerID: UUID, at date: Date) throws {
+        let descriptor = FetchDescriptor<PenRecord>(
+            predicate: #Predicate { $0.id == id && $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        guard let record = try modelContext.fetch(descriptor).first else {
+            throw RepositoryError.penNotFound
+        }
+        guard record.lifecycleStateRaw == PenLifecycleState.archived.rawValue else {
+            throw RepositoryError.penNotArchived
+        }
+
+        let logDescriptor = FetchDescriptor<DoseLogRecord>(
+            predicate: #Predicate {
+                $0.penID == id && $0.ownerID == ownerID && $0.deletedAt == nil
+            }
+        )
+        for logRecord in try modelContext.fetch(logDescriptor) {
+            logRecord.penID = nil
+            logRecord.updatedAt = date
+            logRecord.syncStatusRaw = LocalSyncStatus.pendingUpload.rawValue
+        }
+        record.deletedAt = date
+        record.updatedAt = date
+        record.syncStatusRaw = LocalSyncStatus.pendingDeletion.rawValue
         try modelContext.save()
     }
 

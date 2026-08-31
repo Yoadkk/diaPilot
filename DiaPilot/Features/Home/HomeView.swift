@@ -4,6 +4,7 @@ struct HomeView: View {
     let store: MedicationStore
     @State private var presentedSheet: HomeSheet?
     @State private var presentsQuickAdd = false
+    @State private var pendingQuickAddSheet: HomeSheet?
 
     var body: some View {
         NavigationStack {
@@ -51,19 +52,21 @@ struct HomeView: View {
                     ChooseMedicationToLogView(store: store)
                 }
             }
-            .confirmationDialog("Quick Add", isPresented: $presentsQuickAdd, titleVisibility: .visible) {
-                Button("Add Medication or Device", systemImage: "cross.case.fill") {
-                    presentedSheet = .add
-                }
-                Button("Add Medication Log", systemImage: "list.clipboard.fill") {
-                    beginQuickLog()
-                }
-                .disabled(loggableMedications.isEmpty)
-                Button("Cancel", role: .cancel) { }
-            } message: {
-                Text(loggableMedications.isEmpty
-                     ? "Add a medication before recording a log."
-                     : "Choose what you want to record.")
+            .sheet(isPresented: $presentsQuickAdd, onDismiss: presentPendingQuickAddSheet) {
+                QuickAddSheet(
+                    canAddLog: !loggableMedications.isEmpty,
+                    addMedication: {
+                        pendingQuickAddSheet = .add
+                        presentsQuickAdd = false
+                    },
+                    addLog: {
+                        pendingQuickAddSheet = quickLogSheet
+                        presentsQuickAdd = false
+                    },
+                    dismiss: { presentsQuickAdd = false }
+                )
+                .presentationDetents([.medium])
+                .presentationDragIndicator(.visible)
             }
             .alert("Unable to load medications", isPresented: loadErrorIsPresented) {
                 Button("Try Again") { Task { await store.load() } }
@@ -78,12 +81,14 @@ struct HomeView: View {
         store.activeMedications.filter { $0.currentInstance?.lifecycleState != .finished }
     }
 
-    private func beginQuickLog() {
-        if let only = loggableMedications.only {
-            presentedSheet = .log(only.id)
-        } else {
-            presentedSheet = .chooseLog
-        }
+    private var quickLogSheet: HomeSheet {
+        loggableMedications.only.map { .log($0.id) } ?? .chooseLog
+    }
+
+    private func presentPendingQuickAddSheet() {
+        guard let pendingQuickAddSheet else { return }
+        self.pendingQuickAddSheet = nil
+        presentedSheet = pendingQuickAddSheet
     }
 
     private var loadErrorIsPresented: Binding<Bool> {
@@ -91,6 +96,83 @@ struct HomeView: View {
             get: { store.errorMessage != nil },
             set: { if !$0 { store.clearError() } }
         )
+    }
+}
+
+private struct QuickAddSheet: View {
+    let canAddLog: Bool
+    let addMedication: () -> Void
+    let addLog: () -> Void
+    let dismiss: () -> Void
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    quickAddButton(
+                        title: "Add Medication or Device",
+                        subtitle: "Set up a medication, pen, or package.",
+                        systemImage: "cross.case.fill",
+                        identifier: "quick-add-medication",
+                        action: addMedication
+                    )
+                    quickAddButton(
+                        title: "Add Medication Log",
+                        subtitle: canAddLog
+                            ? "Record a dose or medication use."
+                            : "Add a medication before recording a log.",
+                        systemImage: "list.clipboard.fill",
+                        identifier: "quick-add-log",
+                        action: addLog
+                    )
+                    .disabled(!canAddLog)
+                }
+            }
+            .listStyle(.insetGrouped)
+            .scrollContentBackground(.hidden)
+            .background(DiaPilotStyle.canvas)
+            .navigationTitle("Quick Add")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Done", action: dismiss)
+                        .accessibilityIdentifier("quick-add-done")
+                }
+            }
+        }
+        .accessibilityIdentifier("quick-add-sheet")
+    }
+
+    private func quickAddButton(
+        title: String,
+        subtitle: String,
+        systemImage: String,
+        identifier: String,
+        action: @escaping () -> Void
+    ) -> some View {
+        Button(action: action) {
+            HStack(spacing: 14) {
+                Image(systemName: systemImage)
+                    .font(.title3.weight(.semibold))
+                    .foregroundStyle(.white)
+                    .frame(width: 42, height: 42)
+                    .background(DiaPilotStyle.teal, in: .rect(cornerRadius: 11))
+                    .accessibilityHidden(true)
+                VStack(alignment: .leading, spacing: 3) {
+                    Text(title)
+                        .font(.headline)
+                        .foregroundStyle(.primary)
+                    Text(subtitle)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                }
+                Spacer(minLength: 0)
+            }
+            .padding(.vertical, 5)
+            .contentShape(.rect)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(identifier)
     }
 }
 

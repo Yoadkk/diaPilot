@@ -357,8 +357,12 @@ private extension MedicationSchedule {
 }
 
 struct MedicationInstanceDetailView: View {
+    @Environment(\.dismiss) private var dismiss
     let instanceID: UUID
     let store: MedicationStore
+    @State private var confirmsDelete = false
+    @State private var isDeleting = false
+    @State private var deletionError: String?
 
     var body: some View {
         Group {
@@ -396,6 +400,18 @@ struct MedicationInstanceDetailView: View {
                         .padding(.horizontal, 15)
                         .diaPilotCard(cornerRadius: 18)
                         MedicationLogHistory(logs: item.logs)
+                        if item.instance.lifecycleState == .archived {
+                            Button(role: .destructive) {
+                                confirmsDelete = true
+                            } label: {
+                                Text("Delete Archived Pen")
+                                    .frame(maxWidth: .infinity)
+                            }
+                            .buttonStyle(.bordered)
+                            .tint(.red)
+                            .controlSize(.large)
+                            .accessibilityIdentifier("delete-archived-pen")
+                        }
                     }
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
@@ -403,9 +419,45 @@ struct MedicationInstanceDetailView: View {
                 .background(DiaPilotStyle.canvas)
                 .navigationTitle("Medication History")
                 .navigationBarTitleDisplayMode(.inline)
+                .overlay { if isDeleting { ProgressView("Deleting archived pen") } }
             } else {
                 ContentUnavailableView("Instance unavailable", systemImage: "cross.case")
             }
+        }
+        .confirmationDialog(
+            "Delete this pen?",
+            isPresented: $confirmsDelete,
+            titleVisibility: .visible
+        ) {
+            Button("Delete", role: .destructive) {
+                Task { await deleteArchivedPen() }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("The archived pen will be permanently removed. Its dose logs will remain in medication history without a pen link.")
+        }
+        .alert("Unable to delete pen", isPresented: deletionErrorIsPresented) {
+            Button("OK", role: .cancel) { deletionError = nil }
+        } message: {
+            Text(deletionError ?? "Please try again.")
+        }
+    }
+
+    private var deletionErrorIsPresented: Binding<Bool> {
+        Binding(
+            get: { deletionError != nil },
+            set: { if !$0 { deletionError = nil } }
+        )
+    }
+
+    private func deleteArchivedPen() async {
+        isDeleting = true
+        defer { isDeleting = false }
+        do {
+            try await store.deleteArchivedInstance(id: instanceID)
+            dismiss()
+        } catch {
+            deletionError = "The archived pen could not be deleted. Your history was not changed."
         }
     }
 }

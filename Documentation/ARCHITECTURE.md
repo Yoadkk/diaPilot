@@ -4,7 +4,7 @@
 
 This document describes the approved Dia Pilot foundation, the Phase 5 medication-management implementation, and the Phase 6 account/profile implementation. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
 
-The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, Supabase email/password authentication, editable non-clinical profiles, schema groundwork, and tests. Medication cloud synchronization remains a later milestone.
+The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, required Supabase authentication with Apple, Google, and email/password options, editable non-clinical profiles, schema groundwork, and tests. Medication cloud synchronization remains a later milestone.
 
 ## Architectural shape
 
@@ -152,11 +152,11 @@ Local sync metadata (`syncStatus`, `deletedAt`, and server timestamps) stays out
 
 `AccountRepository` is the domain-facing identity boundary. `AccountStore` owns explicit `resolving`, `signedOut`, and `signedIn` presentation state, validation, duplicate-submission protection, and user-safe error translation. SwiftUI views depend on that store and never import or call Supabase.
 
-`SupabaseAccountRepository` implements email/password sign-up, sign-in, secure session restoration/refresh, sign-out, reset-email initiation, reset-link completion, display-name update, and auth-state events. The SDK uses its supported Apple Keychain session storage, PKCE redirects, and automatic token refresh. The pinned SDK version and transitive revisions are recorded in `Package.resolved`.
+`SupabaseAccountRepository` implements email/password sign-up and sign-in, native Sign in with Apple token exchange, Google OAuth through an `ASWebAuthenticationSession`, secure session restoration/refresh, sign-out, reset-email initiation, reset-link completion, display-name update, and auth-state events. The SDK uses its supported Apple Keychain session storage, PKCE redirects, and automatic token refresh. The pinned SDK version and transitive revisions are recorded in `Package.resolved`.
 
 Profile email and stable user ID come from the authenticated Supabase user. The editable display name is non-authoritative user metadata: it is for presentation only and must never be used for authorization or medication ownership. Additional non-clinical profile fields can be added behind the account boundary without introducing Supabase types into medication models.
 
-Account UI is optional and local-first. If public Supabase client configuration is absent, the app resolves to signed out and medication tracking remains available. The account screen explains future sync/integration value without claiming those services exist today.
+Authentication is a root application gate. While state is `resolving`, only a neutral branded loading view exists; the protected tab hierarchy is not constructed. A signed-out or expired session presents authentication, and only `signedIn` constructs Home, Log, History, Profile, medication details, and setup workflows. If public Supabase client configuration is absent, the app remains signed out and reports that account access is unavailable.
 
 ## Supabase, ownership, and future doctors
 
@@ -181,9 +181,9 @@ Both phones synchronize expiration inputs, not an expired mutation. Given the sa
 
 ## Authentication scope
 
-Phase 6 V1 authentication supports email/password accounts. Email verification follows the Supabase project setting: sign-up either establishes a session immediately or presents verification instructions. Password recovery always uses an account-enumeration-safe confirmation and returns through `diapilot://auth/reset-password` to complete the verified password update in-app. Sign out clears the account session without deleting device-local medication data.
+Authentication supports native Sign in with Apple, Google OAuth, and the existing email/password account flows. Email verification follows the Supabase project setting: sign-up either establishes a session immediately or presents verification instructions. Password recovery always uses an account-enumeration-safe confirmation and returns through `diapilot://auth/reset-password` to complete the verified password update in-app. Sign out clears the account session without deleting device-local medication data.
 
-Sign in with Apple, magic-link primary sign-in, multifactor authentication, account deletion, and account-to-local-data association are not implemented in this phase.
+Magic-link primary sign-in, multifactor authentication, account deletion, and account-to-local-data association are not implemented in this phase.
 
 ## V1 medication application behavior
 
@@ -192,6 +192,7 @@ Sign in with Apple, magic-link primary sign-in, multifactor authentication, acco
 - Configuration editing is restricted to non-identity fields. Only an active physical instance receives updated expiration/configuration snapshots; finished and archived history is immutable.
 - Starting another physical item creates a new UUID, copies safe product/configuration values, requires fresh item-specific dates, activates the new item, and archives the prior finished or derived-expired item atomically.
 - History queries exact instances so presentation snapshots and associated logs remain readable even if catalog availability later changes.
+- Permanent deletion is offered only from an archived physical item's history detail. Deletion tombstones and hides the pen for safe future synchronization, clears its optional `penID` from associated dose logs, and preserves those logs under their medication/name/unit snapshots. Active and merely finished items cannot use the repository deletion operation.
 
 ## Future boundaries
 

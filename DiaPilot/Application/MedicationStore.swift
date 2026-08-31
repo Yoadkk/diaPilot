@@ -256,6 +256,14 @@ final class MedicationStore {
         await load()
     }
 
+    func deleteArchivedInstance(id: UUID, at date: Date = .now) async throws {
+        guard instance(id: id)?.instance.lifecycleState == .archived else {
+            throw RepositoryError.penNotArchived
+        }
+        try await repository.deleteArchivedPen(id: id, ownerID: ownerID, at: date)
+        await load()
+    }
+
     func updateConfiguration(
         medicationID: UUID,
         input: MedicationConfigurationInput,

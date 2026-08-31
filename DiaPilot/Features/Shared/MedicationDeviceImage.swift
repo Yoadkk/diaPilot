@@ -4,12 +4,23 @@ import UIKit
 /// Renders a resolved medication visual. Structured catalog data supplies identity;
 /// the bitmap is never inspected to determine which medication it represents.
 struct MedicationDeviceImage: View {
+    enum Prominence {
+        case standard
+        case homeCard
+    }
+
     let visual: MedicationVisual
     var accessibilityLabel: String?
+    var prominence: Prominence
 
-    init(visual: MedicationVisual, accessibilityLabel: String? = nil) {
+    init(
+        visual: MedicationVisual,
+        accessibilityLabel: String? = nil,
+        prominence: Prominence = .standard
+    ) {
         self.visual = visual
         self.accessibilityLabel = accessibilityLabel
+        self.prominence = prominence
     }
 
     var body: some View {
@@ -36,8 +47,8 @@ struct MedicationDeviceImage: View {
                     .resizable()
                     .interpolation(.high)
                     .antialiased(true)
-                    .scaledToFit()
-                    .padding(5)
+                    .aspectRatio(contentMode: prominence == .homeCard ? .fill : .fit)
+                    .padding(prominence == .homeCard ? 0 : 5)
             } else {
                 MedicationFallbackArtwork(category: visual.category)
                     .padding(10)

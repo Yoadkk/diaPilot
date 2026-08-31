@@ -50,6 +50,52 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertNil(store.notice)
     }
 
+    func testAppleAndGoogleAuthenticationEnterTheProtectedState() async {
+        let repository = FakeAccountRepository()
+        repository.socialSignInProfile = profile
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didSignInWithApple = await store.signInWithApple(
+            idToken: "apple-token",
+            nonce: "raw-nonce"
+        )
+        XCTAssertTrue(didSignInWithApple)
+        XCTAssertEqual(store.state, .signedIn(profile))
+        XCTAssertEqual(repository.lastAppleIDToken, "apple-token")
+        XCTAssertEqual(repository.lastAppleNonce, "raw-nonce")
+
+        repository.send(.signedOut)
+        await allowEventDelivery()
+        store.dismissNotice()
+        let didSignInWithGoogle = await store.signInWithGoogle()
+        XCTAssertTrue(didSignInWithGoogle)
+        XCTAssertEqual(store.state, .signedIn(profile))
+        XCTAssertEqual(repository.googleSignInCallCount, 1)
+    }
+
+    func testSocialAuthenticationCancellationAndFailureStaySignedOut() async {
+        let cancelledRepository = FakeAccountRepository()
+        cancelledRepository.socialSignInError = .cancelled
+        let cancelledStore = AccountStore(repository: cancelledRepository)
+        await cancelledStore.start()
+
+        let didCancelGoogle = await cancelledStore.signInWithGoogle()
+        XCTAssertFalse(didCancelGoogle)
+        XCTAssertEqual(cancelledStore.state, .signedOut)
+        XCTAssertNil(cancelledStore.notice)
+
+        let failedRepository = FakeAccountRepository()
+        failedRepository.socialSignInError = .offline
+        let failedStore = AccountStore(repository: failedRepository)
+        await failedStore.start()
+
+        let didFailApple = await failedStore.signInWithApple(idToken: "token", nonce: "nonce")
+        XCTAssertFalse(didFailApple)
+        XCTAssertEqual(failedStore.state, .signedOut)
+        XCTAssertEqual(failedStore.notice?.title, "You appear to be offline")
+    }
+
     func testDuplicateSubmissionIsRejectedWhileRequestIsInFlight() async {
         let repository = FakeAccountRepository()
         repository.signInProfile = profile
@@ -274,6 +320,8 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     var restoreError: AccountRepositoryError?
     var signInProfile: UserProfile?
     var signInError: AccountRepositoryError?
+    var socialSignInProfile: UserProfile?
+    var socialSignInError: AccountRepositoryError?
     var signInDelay: Duration?
     var signUpResult: AccountSignUpResult?
     var updatedProfile: UserProfile?
@@ -282,6 +330,9 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     private(set) var lastPasswordResetEmail: String?
     private(set) var signUpCallCount = 0
     private(set) var signInCallCount = 0
+    private(set) var googleSignInCallCount = 0
+    private(set) var lastAppleIDToken: String?
+    private(set) var lastAppleNonce: String?
     private(set) var signOutCallCount = 0
     private(set) var updatedPasswordCallCount = 0
     private var eventContinuation: AsyncStream<AccountEvent>.Continuation?
@@ -308,6 +359,19 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
             displayName: nil,
             isEmailVerified: true
         )
+    }
+
+    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+        lastAppleIDToken = idToken
+        lastAppleNonce = nonce
+        if let socialSignInError { throw socialSignInError }
+        return socialSignInProfile ?? profile(for: "apple@example.com")
+    }
+
+    func signInWithGoogle() async throws -> UserProfile {
+        googleSignInCallCount += 1
+        if let socialSignInError { throw socialSignInError }
+        return socialSignInProfile ?? profile(for: "google@example.com")
     }
 
     func signUp(
@@ -346,5 +410,9 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
 
     func send(_ event: AccountEvent) {
         eventContinuation?.yield(event)
+    }
+
+    private func profile(for email: String) -> UserProfile {
+        UserProfile(id: UUID(), email: email, displayName: nil, isEmailVerified: true)
     }
 }

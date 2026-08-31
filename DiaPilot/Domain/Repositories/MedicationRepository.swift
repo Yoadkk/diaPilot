@@ -10,6 +10,7 @@ protocol MedicationRepository: Sendable {
         pen: Pen
     ) async throws
     func markPenFinished(id: UUID, ownerID: UUID, at date: Date) async throws
+    func deleteArchivedPen(id: UUID, ownerID: UUID, at date: Date) async throws
     func startReplacement(_ pen: Pen, ownerID: UUID, at date: Date) async throws
     func createDoseLog(_ log: DoseLog) async throws
     func updateMedicationConfiguration(
