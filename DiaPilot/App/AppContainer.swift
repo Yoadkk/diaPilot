@@ -6,15 +6,19 @@ final class AppContainer {
     let modelContainer: ModelContainer
     let medicationRepository: any MedicationRepository
     let medicationStore: MedicationStore
+    let accountRepository: any AccountRepository
+    let accountStore: AccountStore
 
-    /// Temporary local identity until Supabase Auth is connected.
-    /// The next authentication task must replace this with the authenticated user ID
-    /// and define local-store behavior during account switching/sign-out.
+    /// Device-local ownership is intentionally independent from authentication.
+    /// Login and logout never migrate, merge, upload, or delete these SwiftData records.
     let localDevelopmentOwnerID = UUID(
         uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
     )
 
-    init(inMemory: Bool = false) throws {
+    init(
+        inMemory: Bool = false,
+        accountRepository injectedAccountRepository: (any AccountRepository)? = nil
+    ) throws {
         let schema = Schema([
             MedicationRecord.self,
             PenRecord.self,
@@ -39,5 +43,28 @@ final class AppContainer {
             ownerID: localDevelopmentOwnerID,
             catalog: try MedicationCatalog.bundled()
         )
+
+        let resolvedAccountRepository: any AccountRepository
+        if let injectedAccountRepository {
+            resolvedAccountRepository = injectedAccountRepository
+        } else {
+            #if DEBUG
+            if ProcessInfo.processInfo.arguments.contains("-ui-test-authentication") {
+                resolvedAccountRepository = UITestAccountRepository()
+            } else if let configuration = SupabaseConfiguration.load() {
+                resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
+            } else {
+                resolvedAccountRepository = UnavailableAccountRepository()
+            }
+            #else
+            if let configuration = SupabaseConfiguration.load() {
+                resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
+            } else {
+                resolvedAccountRepository = UnavailableAccountRepository()
+            }
+            #endif
+        }
+        accountRepository = resolvedAccountRepository
+        accountStore = AccountStore(repository: resolvedAccountRepository)
     }
 }

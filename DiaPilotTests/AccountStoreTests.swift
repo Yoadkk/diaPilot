@@ -1,0 +1,350 @@
+import SwiftData
+import XCTest
+@testable import DiaPilot
+
+@MainActor
+final class AccountStoreTests: XCTestCase {
+    private let profile = UserProfile(
+        id: UUID(uuidString: "A11CE000-0000-0000-0000-000000000001")!,
+        email: "pilot@example.com",
+        displayName: "Pilot",
+        isEmailVerified: true
+    )
+
+    func testSessionRestorationResolvesSignedInAndSignedOutStates() async {
+        let signedInRepository = FakeAccountRepository()
+        signedInRepository.restoredProfile = profile
+        let signedInStore = AccountStore(repository: signedInRepository)
+        XCTAssertEqual(signedInStore.state, .resolving)
+        await signedInStore.start()
+        XCTAssertEqual(signedInStore.state, .signedIn(profile))
+
+        let signedOutStore = AccountStore(repository: FakeAccountRepository())
+        await signedOutStore.start()
+        XCTAssertEqual(signedOutStore.state, .signedOut)
+    }
+
+    func testSessionRestorationFailureResolvesSignedOutWithSafeError() async {
+        let repository = FakeAccountRepository()
+        repository.restoreError = .sessionExpired
+        let store = AccountStore(repository: repository)
+
+        await store.start()
+
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertEqual(store.notice?.title, "Session expired")
+        XCTAssertFalse(store.notice?.message.contains("token") ?? true)
+    }
+
+    func testSignInNormalizesEmailAndTransitionsToSignedIn() async {
+        let repository = FakeAccountRepository()
+        repository.signInProfile = profile
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didSignIn = await store.signIn(email: " PILOT@EXAMPLE.COM ", password: "secret")
+        XCTAssertTrue(didSignIn)
+
+        XCTAssertEqual(repository.lastSignInEmail, "pilot@example.com")
+        XCTAssertEqual(store.state, .signedIn(profile))
+        XCTAssertNil(store.notice)
+    }
+
+    func testDuplicateSubmissionIsRejectedWhileRequestIsInFlight() async {
+        let repository = FakeAccountRepository()
+        repository.signInProfile = profile
+        repository.signInDelay = .milliseconds(80)
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let firstRequest = Task {
+            await store.signIn(email: "pilot@example.com", password: "secret")
+        }
+        while !store.isSubmitting { await Task.yield() }
+        let duplicateResult = await store.signIn(email: "pilot@example.com", password: "secret")
+        let firstResult = await firstRequest.value
+
+        XCTAssertFalse(duplicateResult)
+        XCTAssertTrue(firstResult)
+        XCTAssertEqual(repository.signInCallCount, 1)
+    }
+
+    func testSignInFailureMapsExpectedErrorsToFriendlyMessages() async {
+        let expectations: [(AccountRepositoryError, String)] = [
+            (.invalidCredentials, "Unable to sign in"),
+            (.emailNotConfirmed, "Verify your email"),
+            (.offline, "You appear to be offline"),
+            (.timeout, "Request timed out"),
+            (.rateLimited, "Please wait a moment"),
+            (.sessionExpired, "Session expired"),
+            (.serverFailure, "Account request failed"),
+            (.unknown, "Account request failed")
+        ]
+
+        for (error, title) in expectations {
+            let repository = FakeAccountRepository()
+            repository.signInError = error
+            let store = AccountStore(repository: repository)
+            await store.start()
+
+            let didSignIn = await store.signIn(email: "pilot@example.com", password: "secret")
+            XCTAssertFalse(didSignIn)
+            XCTAssertEqual(store.notice?.title, title)
+            XCTAssertFalse(store.notice?.message.contains("Supabase") ?? true)
+        }
+    }
+
+    func testSignUpValidatesConfirmationBeforeCallingRepository() async {
+        let repository = FakeAccountRepository()
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didSignUp = await store.signUp(
+            email: "pilot@example.com",
+            password: "DiaPilot1",
+            confirmation: "DiaPilot2",
+            displayName: "Pilot"
+        )
+        XCTAssertFalse(didSignUp)
+
+        XCTAssertEqual(store.notice?.title, "Passwords don’t match")
+        XCTAssertEqual(repository.signUpCallCount, 0)
+    }
+
+    func testSignUpHandlesImmediateSessionAndEmailVerification() async {
+        let immediateRepository = FakeAccountRepository()
+        immediateRepository.signUpResult = .signedIn(profile)
+        let immediateStore = AccountStore(repository: immediateRepository)
+        await immediateStore.start()
+        let didSignUpImmediately = await immediateStore.signUp(
+            email: "pilot@example.com",
+            password: "DiaPilot1",
+            confirmation: "DiaPilot1",
+            displayName: " Pilot "
+        )
+        XCTAssertTrue(didSignUpImmediately)
+        XCTAssertEqual(immediateStore.state, .signedIn(profile))
+        XCTAssertEqual(immediateRepository.lastDisplayName, "Pilot")
+
+        let verificationRepository = FakeAccountRepository()
+        verificationRepository.signUpResult = .emailVerificationRequired(email: "pilot@example.com")
+        let verificationStore = AccountStore(repository: verificationRepository)
+        await verificationStore.start()
+        let didRequestVerification = await verificationStore.signUp(
+            email: "pilot@example.com",
+            password: "DiaPilot1",
+            confirmation: "DiaPilot1",
+            displayName: nil
+        )
+        XCTAssertTrue(didRequestVerification)
+        XCTAssertEqual(verificationStore.state, .signedOut)
+        XCTAssertEqual(verificationStore.notice?.title, "Check your email")
+    }
+
+    func testPasswordResetUsesAccountEnumerationSafeSuccessMessage() async {
+        let repository = FakeAccountRepository()
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didRequestReset = await store.requestPasswordReset(email: "pilot@example.com")
+        XCTAssertTrue(didRequestReset)
+
+        XCTAssertEqual(repository.lastPasswordResetEmail, "pilot@example.com")
+        XCTAssertEqual(
+            store.notice?.message,
+            "If an account exists for that address, you’ll receive a password reset link."
+        )
+    }
+
+    func testProfileUpdateAndSignOutTransitions() async {
+        var editedProfile = profile
+        editedProfile.displayName = "Updated Pilot"
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = profile
+        repository.updatedProfile = editedProfile
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didUpdateName = await store.updateDisplayName("  Updated Pilot ")
+        XCTAssertTrue(didUpdateName)
+        XCTAssertEqual(repository.lastDisplayName, "Updated Pilot")
+        XCTAssertEqual(store.state, .signedIn(editedProfile))
+
+        let didSignOut = await store.signOut()
+        XCTAssertTrue(didSignOut)
+        XCTAssertEqual(repository.signOutCallCount, 1)
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertNil(store.notice)
+    }
+
+    func testSessionExpirationEventSignsOutWithoutTouchingLocalState() async {
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = profile
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        repository.send(.sessionExpired)
+        await allowEventDelivery()
+
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertEqual(store.notice?.title, "Session expired")
+    }
+
+    func testRecoveryEventPresentsSecurePasswordCompletion() async {
+        let repository = FakeAccountRepository()
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        repository.send(.passwordRecovery(profile))
+        await allowEventDelivery()
+
+        XCTAssertEqual(store.state, .signedIn(profile))
+        XCTAssertTrue(store.isPasswordRecoveryPresented)
+        let didUpdatePassword = await store.updateRecoveredPassword(
+            "NewPilot1",
+            confirmation: "NewPilot1"
+        )
+        XCTAssertTrue(didUpdatePassword)
+        XCTAssertEqual(repository.updatedPasswordCallCount, 1)
+        XCTAssertFalse(store.isPasswordRecoveryPresented)
+    }
+
+    func testLoginProfileUpdateAndLogoutPreserveLocalMedicationAndLogRecords() async throws {
+        let repository = FakeAccountRepository()
+        repository.signInProfile = profile
+        let container = try AppContainer(inMemory: true, accountRepository: repository)
+        let medicationID = UUID()
+        let logID = UUID()
+        let date = Date(timeIntervalSince1970: 1_788_000_000)
+        let medication = Medication(
+            id: medicationID,
+            ownerID: container.localDevelopmentOwnerID,
+            name: "Local medication",
+            usageType: .asNeeded,
+            deliveryMethod: .oral,
+            defaultDose: 1,
+            doseUnit: .tablets,
+            schedule: nil,
+            createdAt: date,
+            updatedAt: date
+        )
+        container.modelContainer.mainContext.insert(MedicationRecord(medication: medication))
+        container.modelContainer.mainContext.insert(
+            DoseLogRecord(
+                log: DoseLog(
+                    id: logID,
+                    ownerID: container.localDevelopmentOwnerID,
+                    medicationID: medicationID,
+                    medicationName: medication.name,
+                    penID: nil,
+                    timestamp: date,
+                    amount: 1,
+                    unit: .tablets,
+                    notes: nil,
+                    createdAt: date,
+                    updatedAt: date
+                )
+            )
+        )
+        try container.modelContainer.mainContext.save()
+        await container.accountStore.start()
+
+        let didSignIn = await container.accountStore.signIn(email: profile.email, password: "secret")
+        let didUpdateName = await container.accountStore.updateDisplayName("Updated Pilot")
+        let didSignOut = await container.accountStore.signOut()
+        XCTAssertTrue(didSignIn)
+        XCTAssertTrue(didUpdateName)
+        XCTAssertTrue(didSignOut)
+
+        let medications = try container.modelContainer.mainContext.fetch(FetchDescriptor<MedicationRecord>())
+        let logs = try container.modelContainer.mainContext.fetch(FetchDescriptor<DoseLogRecord>())
+        XCTAssertEqual(medications.map(\.id), [medicationID])
+        XCTAssertEqual(logs.map(\.id), [logID])
+        XCTAssertEqual(medications.first?.ownerID, container.localDevelopmentOwnerID)
+        XCTAssertEqual(logs.first?.ownerID, container.localDevelopmentOwnerID)
+    }
+
+    private func allowEventDelivery() async {
+        for _ in 0..<20 { await Task.yield() }
+    }
+}
+
+private final class FakeAccountRepository: AccountRepository, @unchecked Sendable {
+    var restoredProfile: UserProfile?
+    var restoreError: AccountRepositoryError?
+    var signInProfile: UserProfile?
+    var signInError: AccountRepositoryError?
+    var signInDelay: Duration?
+    var signUpResult: AccountSignUpResult?
+    var updatedProfile: UserProfile?
+    private(set) var lastSignInEmail: String?
+    private(set) var lastDisplayName: String?
+    private(set) var lastPasswordResetEmail: String?
+    private(set) var signUpCallCount = 0
+    private(set) var signInCallCount = 0
+    private(set) var signOutCallCount = 0
+    private(set) var updatedPasswordCallCount = 0
+    private var eventContinuation: AsyncStream<AccountEvent>.Continuation?
+
+    func restoreSession() async throws -> UserProfile? {
+        if let restoreError { throw restoreError }
+        return restoredProfile
+    }
+
+    func authStateChanges() async -> AsyncStream<AccountEvent> {
+        AsyncStream { continuation in
+            eventContinuation = continuation
+        }
+    }
+
+    func signIn(email: String, password: String) async throws -> UserProfile {
+        signInCallCount += 1
+        lastSignInEmail = email
+        if let signInDelay { try await Task.sleep(for: signInDelay) }
+        if let signInError { throw signInError }
+        return signInProfile ?? UserProfile(
+            id: UUID(),
+            email: email,
+            displayName: nil,
+            isEmailVerified: true
+        )
+    }
+
+    func signUp(
+        email: String,
+        password: String,
+        displayName: String?
+    ) async throws -> AccountSignUpResult {
+        signUpCallCount += 1
+        lastDisplayName = displayName
+        return signUpResult ?? .emailVerificationRequired(email: email)
+    }
+
+    func signOut() async throws {
+        signOutCallCount += 1
+    }
+
+    func requestPasswordReset(email: String) async throws {
+        lastPasswordResetEmail = email
+    }
+
+    func updateDisplayName(_ displayName: String) async throws -> UserProfile {
+        lastDisplayName = displayName
+        if let updatedProfile { return updatedProfile }
+        guard var profile = restoredProfile ?? signInProfile else {
+            throw AccountRepositoryError.sessionExpired
+        }
+        profile.displayName = displayName
+        return profile
+    }
+
+    func updatePassword(_ password: String) async throws {
+        updatedPasswordCallCount += 1
+    }
+
+    func handleIncomingURL(_ url: URL) { }
+
+    func send(_ event: AccountEvent) {
+        eventContinuation?.yield(event)
+    }
+}

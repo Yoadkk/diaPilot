@@ -1,6 +1,6 @@
 # Dia Pilot
 
-Dia Pilot is an iPhone-first medication and diabetes-device tracking app. The runnable V1 includes exact-presentation catalog selection, category-aware setup, local SwiftData persistence, per-instance dose logging, derived expiration, safe configuration editing, finish/replacement lifecycle flows, retained history, and native SwiftUI screens. Cloud/sync boundaries and Supabase schema groundwork remain available for a later authenticated sync milestone.
+Dia Pilot is an iPhone-first medication and diabetes-device tracking app. The runnable V1 includes exact-presentation catalog selection, category-aware setup, local SwiftData persistence, per-instance dose logging, derived expiration, safe configuration editing, finish/replacement lifecycle flows, retained history, email/password accounts, and a native Profile experience. Cloud synchronization remains a later milestone.
 
 The app records user-entered medication activity. It does not prescribe doses or provide medical recommendations.
 
@@ -11,6 +11,6 @@ The app records user-entered medication activity. It does not prescribe doses or
 3. Build and run the `DiaPilot` scheme.
 4. Run the `DiaPilot` scheme tests to execute both unit/integration and end-to-end UI coverage.
 
-The current app runs entirely against its local SwiftData store. Supabase credentials and the Supabase Swift SDK are intentionally not wired yet; the database contract and client-facing protocols are in place for the authentication/sync task.
+Medication tracking remains local-first and works without an account. Supabase Auth is integrated through the pinned Swift SDK, but a checkout with no local public client configuration intentionally presents account access as unavailable while preserving the rest of the app. See `Documentation/SUPABASE_AUTH_SETUP.md` for safe client configuration and redirect setup.
 
 See `Documentation/ARCHITECTURE.md` for the architecture and product invariants.

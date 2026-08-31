@@ -1,0 +1,4 @@
+// Copy this file to Supabase.xcconfig in the same directory. That file is ignored by Git.
+// In xcconfig syntax, $() preserves the second slash in an HTTPS URL.
+SUPABASE_URL = https:/$()/YOUR_PROJECT_REF.supabase.co
+SUPABASE_PUBLISHABLE_KEY = sb_publishable_REPLACE_ME

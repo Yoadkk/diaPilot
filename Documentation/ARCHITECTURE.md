@@ -2,9 +2,9 @@
 
 ## Foundation status and scope
 
-This document describes the approved Dia Pilot foundation and the Phase 5 medication-management implementation. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
+This document describes the approved Dia Pilot foundation, the Phase 5 medication-management implementation, and the Phase 6 account/profile implementation. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
 
-The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, cloud/auth/sync contracts, Supabase schema groundwork, and tests. Authentication and cloud synchronization remain later milestones.
+The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, Supabase email/password authentication, editable non-clinical profiles, schema groundwork, and tests. Medication cloud synchronization remains a later milestone.
 
 ## Architectural shape
 
@@ -20,7 +20,8 @@ Domain models, repository protocols, pure policies
       |
 Infrastructure adapters
   - SwiftData local store
-  - future Supabase cloud adapter
+  - Supabase Auth account adapter
+  - unavailable/local-only account adapter
   - future synchronization coordinator
 ```
 
@@ -32,7 +33,7 @@ Dependencies point inward. Domain code imports Foundation only. SwiftUI does not
 - `DiaPilot/Domain`: plain models, repository contracts, and pure policies.
 - `DiaPilot/Application`: use cases and observable feature models.
 - `DiaPilot/Infrastructure/Local`: SwiftData records, mapping, and repository implementation.
-- `DiaPilot/Infrastructure/Cloud`: authentication and cloud contracts; no SDK adapter yet.
+- `DiaPilot/Infrastructure/Cloud`: replaceable Supabase Auth, unavailable-build, and deterministic UI-test account adapters.
 - `DiaPilot/Infrastructure/Sync`: synchronization contract; no sync engine yet.
 - `DiaPilot/Features`: small SwiftUI views.
 - `DiaPilotTests`: deterministic domain and in-memory repository tests.
@@ -147,9 +148,21 @@ SwiftData is the responsive on-device source used by the UI. It persists medicat
 
 Local sync metadata (`syncStatus`, `deletedAt`, and server timestamps) stays outside the pure domain. Deletion tombstones prevent an offline deletion from being resurrected by another device.
 
+## Account and profile
+
+`AccountRepository` is the domain-facing identity boundary. `AccountStore` owns explicit `resolving`, `signedOut`, and `signedIn` presentation state, validation, duplicate-submission protection, and user-safe error translation. SwiftUI views depend on that store and never import or call Supabase.
+
+`SupabaseAccountRepository` implements email/password sign-up, sign-in, secure session restoration/refresh, sign-out, reset-email initiation, reset-link completion, display-name update, and auth-state events. The SDK uses its supported Apple Keychain session storage, PKCE redirects, and automatic token refresh. The pinned SDK version and transitive revisions are recorded in `Package.resolved`.
+
+Profile email and stable user ID come from the authenticated Supabase user. The editable display name is non-authoritative user metadata: it is for presentation only and must never be used for authorization or medication ownership. Additional non-clinical profile fields can be added behind the account boundary without introducing Supabase types into medication models.
+
+Account UI is optional and local-first. If public Supabase client configuration is absent, the app resolves to signed out and medication tracking remains available. The account screen explains future sync/integration value without claiming those services exist today.
+
 ## Supabase, ownership, and future doctors
 
-Supabase Auth will provide the patient `user_id`. Every cloud record has a non-null owner ID. Cross-owner-safe foreign keys prevent a pen or dose log from referencing another patient's data. Medication and pen schedules store one or more bounded local minutes; as-needed rows cannot carry an expected schedule. Pen and dose-log rows retain medication-name/unit/schedule snapshots where relevant. Exposed tables have explicit authenticated grants, RLS, and separate owner-scoped select/insert/update/delete policies. Current owner-only RLS must not be weakened for future features.
+Supabase Auth provides the future cloud patient `user_id`. Every cloud record has a non-null owner ID. Cross-owner-safe foreign keys prevent a pen or dose log from referencing another patient's data. Medication and pen schedules store one or more bounded local minutes; as-needed rows cannot carry an expected schedule. Pen and dose-log rows retain medication-name/unit/schedule snapshots where relevant. Exposed tables have explicit authenticated grants, RLS, and separate owner-scoped select/insert/update/delete policies. Current owner-only RLS must not be weakened for future features.
+
+Phase 6 deliberately does not assign the authenticated user ID to existing SwiftData rows. Device-local medication ownership remains a fixed local identity that is independent of login state. Sign-in, sign-out, session expiration, profile changes, and app relaunch therefore do not upload, merge, relabel, overwrite, or delete medication or log history. A later synchronization design must explicitly define account association and account-switching semantics before crossing this boundary.
 
 Future doctor access will use explicit doctor-patient relationship or grant records. It will not rely on user-editable metadata or broad role access. Doctor accounts and dashboards are not part of this foundation.
 
@@ -166,9 +179,11 @@ The approved V1 direction is:
 
 Both phones synchronize expiration inputs, not an expired mutation. Given the same opening date, lifetime, printed expiration, and explicit lifecycle, each phone independently derives the same expiration result for its local evaluation date. The full sync engine, conflict handling, retries, account switching, and background execution remain for a later task.
 
-## Frozen authentication direction
+## Authentication scope
 
-V1 authentication will support Sign in with Apple and email/password. Magic link is not the primary authentication method. Authentication is not implemented in this foundation.
+Phase 6 V1 authentication supports email/password accounts. Email verification follows the Supabase project setting: sign-up either establishes a session immediately or presents verification instructions. Password recovery always uses an account-enumeration-safe confirmation and returns through `diapilot://auth/reset-password` to complete the verified password update in-app. Sign out clears the account session without deleting device-local medication data.
+
+Sign in with Apple, magic-link primary sign-in, multifactor authentication, account deletion, and account-to-local-data association are not implemented in this phase.
 
 ## V1 medication application behavior
 
@@ -185,4 +200,4 @@ V1 authentication will support Sign in with Apple and email/password. Magic link
 - Devices: pumps, CGMs, and other delivery methods receive separate user-instance and catalog models later; their concepts are not added to `Pen`.
 - Widgets and notifications: later consumers of the same domain/repository interfaces; neither drives expiration correctness.
 
-Supabase connectivity, authentication, multi-device synchronization, pumps, CGM integrations, widgets, notifications, medical recommendations, and other Phase 6 work are intentionally outside the V1 medication-management implementation.
+Medication cloud synchronization, account-to-local-data association, multi-device conflict handling, pumps, CGM integrations, widgets, notifications, and medical recommendations remain outside Phase 6.

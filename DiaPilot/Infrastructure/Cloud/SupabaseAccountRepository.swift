@@ -1,0 +1,175 @@
+import Foundation
+import OSLog
+import Supabase
+
+final class SupabaseAccountRepository: AccountRepository, Sendable {
+    private let client: SupabaseClient
+    private let configuration: SupabaseConfiguration
+    private let logger = Logger(subsystem: "com.diapilot.app", category: "Account")
+
+    init(configuration: SupabaseConfiguration) {
+        self.configuration = configuration
+        client = SupabaseClient(
+            supabaseURL: configuration.projectURL,
+            supabaseKey: configuration.publishableKey,
+            options: SupabaseClientOptions(
+                auth: .init(
+                    redirectToURL: configuration.callbackURL,
+                    flowType: .pkce,
+                    autoRefreshToken: true,
+                    emitLocalSessionAsInitialSession: false
+                )
+            )
+        )
+    }
+
+    func restoreSession() async throws -> UserProfile? {
+        do {
+            return profile(from: try await client.auth.session.user)
+        } catch let error as AuthError where error.errorCode == .sessionNotFound {
+            return nil
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func authStateChanges() async -> AsyncStream<AccountEvent> {
+        let changes = client.auth.authStateChanges
+        return AsyncStream { continuation in
+            let task = Task {
+                for await change in changes {
+                    guard !Task.isCancelled else { return }
+                    switch (change.event, change.session) {
+                    case (.signedIn, let session?), (.tokenRefreshed, let session?):
+                        continuation.yield(.signedIn(profile(from: session.user)))
+                    case (.userUpdated, let session?):
+                        continuation.yield(.profileUpdated(profile(from: session.user)))
+                    case (.passwordRecovery, let session?):
+                        continuation.yield(.passwordRecovery(profile(from: session.user)))
+                    case (.signedOut, _), (.userDeleted, _):
+                        continuation.yield(.signedOut)
+                    case (.initialSession, _), (.mfaChallengeVerified, _), (_, nil):
+                        break
+                    }
+                }
+                continuation.finish()
+            }
+            continuation.onTermination = { _ in task.cancel() }
+        }
+    }
+
+    func signIn(email: String, password: String) async throws -> UserProfile {
+        do {
+            let session = try await client.auth.signIn(email: email, password: password)
+            return profile(from: session.user)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func signUp(
+        email: String,
+        password: String,
+        displayName: String?
+    ) async throws -> AccountSignUpResult {
+        do {
+            let metadata = displayName.map { ["display_name": AnyJSON.string($0)] }
+            let response = try await client.auth.signUp(
+                email: email,
+                password: password,
+                data: metadata,
+                redirectTo: configuration.callbackURL
+            )
+            if let session = response.session {
+                return .signedIn(profile(from: session.user))
+            }
+            return .emailVerificationRequired(email: response.user.email ?? email)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func signOut() async throws {
+        do {
+            try await client.auth.signOut(scope: .local)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func requestPasswordReset(email: String) async throws {
+        do {
+            try await client.auth.resetPasswordForEmail(
+                email,
+                redirectTo: configuration.passwordResetURL
+            )
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func updateDisplayName(_ displayName: String) async throws -> UserProfile {
+        do {
+            let user = try await client.auth.update(
+                user: UserAttributes(data: ["display_name": .string(displayName)])
+            )
+            return profile(from: user)
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func updatePassword(_ password: String) async throws {
+        do {
+            try await client.auth.update(user: UserAttributes(password: password))
+        } catch {
+            throw map(error)
+        }
+    }
+
+    func handleIncomingURL(_ url: URL) {
+        client.handle(url)
+    }
+
+    private func profile(from user: User) -> UserProfile {
+        UserProfile(
+            id: user.id,
+            email: user.email ?? "",
+            displayName: user.userMetadata["display_name"]?.stringValue,
+            isEmailVerified: user.emailConfirmedAt != nil
+        )
+    }
+
+    private func map(_ error: any Error) -> AccountRepositoryError {
+        let mapped: AccountRepositoryError
+        if let authError = error as? AuthError {
+            mapped = switch authError.errorCode {
+            case .invalidCredentials: .invalidCredentials
+            case .emailNotConfirmed: .emailNotConfirmed
+            case .weakPassword: .weakPassword
+            case .userAlreadyExists: .accountExists
+            case .overRequestRateLimit, .overEmailSendRateLimit: .rateLimited
+            case .requestTimeout: .timeout
+            case .sessionNotFound, .invalidJWT: .sessionExpired
+            default:
+                if case let .api(_, _, _, response) = authError, response.statusCode >= 500 {
+                    .serverFailure
+                } else {
+                    .unknown
+                }
+            }
+        } else if let urlError = error as? URLError {
+            mapped = switch urlError.code {
+            case .notConnectedToInternet, .networkConnectionLost, .cannotFindHost, .cannotConnectToHost:
+                .offline
+            case .timedOut: .timeout
+            default: .unknown
+            }
+        } else {
+            mapped = .unknown
+        }
+
+        logger.error("Account request failed with category: \(String(describing: mapped), privacy: .public)")
+        return mapped
+    }
+}
