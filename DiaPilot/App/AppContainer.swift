@@ -9,12 +9,6 @@ final class AppContainer {
     let accountRepository: any AccountRepository
     let accountStore: AccountStore
 
-    /// Device-local ownership is intentionally independent from authentication.
-    /// Login and logout never migrate, merge, upload, or delete these SwiftData records.
-    let localDevelopmentOwnerID = UUID(
-        uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
-    )
-
     init(
         inMemory: Bool = false,
         accountRepository injectedAccountRepository: (any AccountRepository)? = nil
@@ -40,7 +34,6 @@ final class AppContainer {
         medicationRepository = repository
         medicationStore = MedicationStore(
             repository: repository,
-            ownerID: localDevelopmentOwnerID,
             catalog: try MedicationCatalog.bundled()
         )
 
@@ -55,6 +48,9 @@ final class AppContainer {
             }
         }
         accountRepository = resolvedAccountRepository
-        accountStore = AccountStore(repository: resolvedAccountRepository)
+        accountStore = AccountStore(
+            repository: resolvedAccountRepository,
+            userDataSession: medicationStore
+        )
     }
 }

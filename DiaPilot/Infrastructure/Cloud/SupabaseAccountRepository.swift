@@ -26,7 +26,7 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
 
     func restoreSession() async throws -> UserProfile? {
         do {
-            return profile(from: try await client.auth.session.user)
+            return try await resolveProfile(for: client.auth.session.user)
         } catch let error as AuthError where error.errorCode == .sessionNotFound {
             return nil
         } catch {
@@ -40,17 +40,21 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
             let task = Task {
                 for await change in changes {
                     guard !Task.isCancelled else { return }
-                    switch (change.event, change.session) {
-                    case (.signedIn, let session?), (.tokenRefreshed, let session?):
-                        continuation.yield(.signedIn(profile(from: session.user)))
-                    case (.userUpdated, let session?):
-                        continuation.yield(.profileUpdated(profile(from: session.user)))
-                    case (.passwordRecovery, let session?):
-                        continuation.yield(.passwordRecovery(profile(from: session.user)))
-                    case (.signedOut, _), (.userDeleted, _):
-                        continuation.yield(.signedOut)
-                    case (.initialSession, _), (.mfaChallengeVerified, _), (_, nil):
-                        break
+                    do {
+                        switch (change.event, change.session) {
+                        case (.signedIn, let session?):
+                            continuation.yield(.signedIn(try await self.resolveProfile(for: session.user)))
+                        case (.tokenRefreshed, let session?), (.userUpdated, let session?):
+                            continuation.yield(.profileUpdated(try await self.resolveProfile(for: session.user)))
+                        case (.passwordRecovery, let session?):
+                            continuation.yield(.passwordRecovery(try await self.resolveProfile(for: session.user)))
+                        case (.signedOut, _), (.userDeleted, _):
+                            continuation.yield(.signedOut)
+                        case (.initialSession, _), (.mfaChallengeVerified, _), (_, nil):
+                            break
+                        }
+                    } catch {
+                        continuation.yield(.profileResolutionFailed)
                     }
                 }
                 continuation.finish()
@@ -62,7 +66,7 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
     func signIn(email: String, password: String) async throws -> UserProfile {
         do {
             let session = try await client.auth.signIn(email: email, password: password)
-            return profile(from: session.user)
+            return try await resolveProfile(for: session.user)
         } catch {
             throw map(error)
         }
@@ -77,7 +81,7 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
                     nonce: nonce
                 )
             )
-            return profile(from: session.user)
+            return try await resolveProfile(for: session.user)
         } catch {
             throw map(error)
         }
@@ -89,7 +93,7 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
                 provider: .google,
                 redirectTo: configuration.callbackURL
             )
-            return profile(from: session.user)
+            return try await resolveProfile(for: session.user)
         } catch {
             throw map(error)
         }
@@ -109,7 +113,7 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
                 redirectTo: configuration.callbackURL
             )
             if let session = response.session {
-                return .signedIn(profile(from: session.user))
+                return .signedIn(try await resolveProfile(for: session.user))
             }
             return .emailVerificationRequired(email: response.user.email ?? email)
         } catch {
@@ -138,10 +142,16 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
 
     func updateDisplayName(_ displayName: String) async throws -> UserProfile {
         do {
-            let user = try await client.auth.update(
-                user: UserAttributes(data: ["display_name": .string(displayName)])
-            )
-            return profile(from: user)
+            let user = try await client.auth.session.user
+            let row: ProfileRow = try await client
+                .from("profiles")
+                .update(ProfileUpdate(displayName: displayName, updatedAt: .now))
+                .eq("id", value: user.id)
+                .select("id, display_name")
+                .single()
+                .execute()
+                .value
+            return profile(from: user, databaseProfile: row)
         } catch {
             throw map(error)
         }
@@ -159,11 +169,38 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
         client.handle(url)
     }
 
-    private func profile(from user: User) -> UserProfile {
+    private func resolveProfile(for user: User) async throws -> UserProfile {
+        try await client
+            .from("profiles")
+            .upsert(
+                NewProfile(
+                    id: user.id,
+                    displayName: user.userMetadata["display_name"]?.stringValue
+                ),
+                onConflict: "id",
+                returning: .minimal,
+                ignoreDuplicates: true
+            )
+            .execute()
+
+        let row: ProfileRow = try await client
+            .from("profiles")
+            .select("id, display_name")
+            .eq("id", value: user.id)
+            .single()
+            .execute()
+            .value
+        guard row.id == user.id else {
+            throw AccountRepositoryError.unknown
+        }
+        return profile(from: user, databaseProfile: row)
+    }
+
+    private func profile(from user: User, databaseProfile: ProfileRow) -> UserProfile {
         UserProfile(
             id: user.id,
             email: user.email ?? "",
-            displayName: user.userMetadata["display_name"]?.stringValue,
+            displayName: databaseProfile.displayName,
             isEmailVerified: user.emailConfirmedAt != nil
         )
     }
@@ -202,5 +239,35 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
 
         logger.error("Account request failed with category: \(String(describing: mapped), privacy: .public)")
         return mapped
+    }
+}
+
+private struct ProfileRow: Decodable, Sendable {
+    let id: UUID
+    let displayName: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case displayName = "display_name"
+    }
+}
+
+private struct NewProfile: Encodable, Sendable {
+    let id: UUID
+    let displayName: String?
+
+    enum CodingKeys: String, CodingKey {
+        case id
+        case displayName = "display_name"
+    }
+}
+
+private struct ProfileUpdate: Encodable, Sendable {
+    let displayName: String
+    let updatedAt: Date
+
+    enum CodingKeys: String, CodingKey {
+        case displayName = "display_name"
+        case updatedAt = "updated_at"
     }
 }

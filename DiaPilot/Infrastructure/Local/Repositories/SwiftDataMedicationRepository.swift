@@ -152,16 +152,23 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         return results.sorted { $0.medicationName.localizedCaseInsensitiveCompare($1.medicationName) == .orderedAscending }
     }
 
-    func createMedication(_ medication: Medication) throws {
+    func createMedication(_ medication: Medication, ownerID: UUID) throws {
+        guard medication.ownerID == ownerID else {
+            throw RepositoryError.ownerMismatch
+        }
         try validateSchedule(medication.schedule, usageType: medication.usageType)
         modelContext.insert(MedicationRecord(medication: medication))
         try modelContext.save()
     }
 
-    func createMedicationWithFirstPen(medication: Medication, pen: Pen) throws {
+    func createMedicationWithFirstPen(
+        medication: Medication,
+        pen: Pen,
+        ownerID: UUID
+    ) throws {
         try validateSchedule(medication.schedule, usageType: medication.usageType)
         try validateSchedule(pen.schedule, usageType: pen.usageType)
-        guard medication.ownerID == pen.ownerID else {
+        guard medication.ownerID == ownerID, pen.ownerID == ownerID else {
             throw RepositoryError.ownerMismatch
         }
         guard medication.id == pen.medicationID else {
@@ -275,13 +282,15 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         try modelContext.save()
     }
 
-    func createDoseLog(_ log: DoseLog) throws {
+    func createDoseLog(_ log: DoseLog, ownerID: UUID) throws {
+        guard log.ownerID == ownerID else {
+            throw RepositoryError.ownerMismatch
+        }
         guard log.amount.isFinite, log.amount > 0 else {
             throw RepositoryError.invalidAmount
         }
 
         let medicationID = log.medicationID
-        let ownerID = log.ownerID
         let medicationDescriptor = FetchDescriptor<MedicationRecord>(
             predicate: #Predicate {
                 $0.id == medicationID && $0.ownerID == ownerID && $0.deletedAt == nil
@@ -337,11 +346,14 @@ actor SwiftDataMedicationRepository: MedicationRepository {
 
     func updateMedicationConfiguration(
         medication: Medication,
-        currentInstance: Pen?
+        currentInstance: Pen?,
+        ownerID: UUID
     ) throws {
+        guard medication.ownerID == ownerID else {
+            throw RepositoryError.ownerMismatch
+        }
         try validateSchedule(medication.schedule, usageType: medication.usageType)
         let medicationID = medication.id
-        let ownerID = medication.ownerID
         let descriptor = FetchDescriptor<MedicationRecord>(
             predicate: #Predicate {
                 $0.id == medicationID && $0.ownerID == ownerID && $0.deletedAt == nil

@@ -17,6 +17,7 @@ enum AuthenticationState: Equatable, Sendable {
     case resolving
     case signedOut
     case signedIn(UserProfile)
+    case error
 }
 
 enum AccountSignUpResult: Equatable, Sendable {
@@ -30,6 +31,7 @@ enum AccountEvent: Equatable, Sendable {
     case sessionExpired
     case profileUpdated(UserProfile)
     case passwordRecovery(UserProfile)
+    case profileResolutionFailed
 }
 
 enum AccountRepositoryError: Error, Equatable, Sendable {

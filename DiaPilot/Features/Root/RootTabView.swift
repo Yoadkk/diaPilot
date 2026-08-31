@@ -15,6 +15,8 @@ struct RootTabView: View {
                 AuthenticationGateView(accountStore: accountStore)
             case .signedIn:
                 protectedContent
+            case .error:
+                AuthenticationSessionErrorView(accountStore: accountStore)
             }
         }
         .tint(DiaPilotStyle.teal)
@@ -49,6 +51,33 @@ struct RootTabView: View {
             get: { accountStore.notice != nil },
             set: { if !$0 { accountStore.dismissNotice() } }
         )
+    }
+}
+
+private struct AuthenticationSessionErrorView: View {
+    let accountStore: AccountStore
+
+    var body: some View {
+        VStack(spacing: 18) {
+            DiaPilotBrandMark()
+            Text("Unable to prepare your account")
+                .font(.title2.bold())
+                .multilineTextAlignment(.center)
+            Text("Your medication data remains hidden. Retry the secure account setup or sign out.")
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
+            Button("Retry") {
+                Task { await accountStore.retrySessionPreparation() }
+            }
+            .buttonStyle(.borderedProminent)
+            Button("Sign Out", role: .destructive) {
+                Task { await accountStore.signOut() }
+            }
+        }
+        .padding(24)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .background(DiaPilotStyle.canvas)
+        .accessibilityIdentifier("auth-session-error")
     }
 }
 

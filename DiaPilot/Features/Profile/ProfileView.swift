@@ -11,7 +11,7 @@ struct ProfileView: View {
         NavigationStack {
             Group {
                 switch accountStore.state {
-                case .resolving, .signedOut:
+                case .resolving, .signedOut, .error:
                     ProgressView("Checking your account")
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .accessibilityIdentifier("profile-resolving")

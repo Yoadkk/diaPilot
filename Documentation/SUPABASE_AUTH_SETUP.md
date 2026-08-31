@@ -17,12 +17,14 @@ Never use a service-role, secret, or other privileged key in this iOS applicatio
 
 The repository is configured locally for the existing `diaPilot` Supabase project (`elnmouxnfkzqjltnvvho`). The local URL and enabled public publishable key live only in the ignored `Configurations/Supabase.xcconfig` file.
 
-The hosted project was inspected on 2026-09-01:
+The hosted project was inspected and migrated on 2026-09-01:
 
 - Auth and email/password sign-up are enabled.
 - Email confirmation is required.
 - Apple and Google providers are currently disabled.
-- No Auth users, public profile table, or other public application tables currently exist.
+- No Auth users or public application rows existed before migration.
+- `profiles`, `medications`, `pens`, and `dose_logs` now exist with RLS enabled. `profiles.id` and every medication-table `user_id` reference `auth.users.id`.
+- A deployed transaction-level security probe passed all 15 cross-account SELECT, INSERT, UPDATE, DELETE, and ownership-transfer checks and rolled its test data back.
 - The connector cannot inspect the redirect allow list, so the two redirects below must still be verified in the Dashboard.
 
 ## Supabase Dashboard configuration
@@ -70,6 +72,7 @@ The repository's local Supabase config sets an eight-character minimum with lett
 - Relaunch the app and verify the session restores without flashing the wrong Profile state.
 - Complete native Apple sign-in on a physical device, cancel once, and verify cancellation remains on the authentication screen.
 - Complete Google sign-in and verify the system authentication session returns to DiaPilot.
-- Sign out and confirm local medication and log history remains unchanged.
+- Sign out and confirm persisted medication and log history remains unchanged while all medication UI state clears immediately.
+- Perform the A → B → A account-switch scenario and confirm each account sees only its own local medication, pen, and log rows.
 
 These hosted email/deep-link checks require a configured Supabase project and cannot be proven by the offline unit suite alone.

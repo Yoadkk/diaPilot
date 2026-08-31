@@ -22,7 +22,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 medicationID: medicationID,
                 openedAt: openedAt,
                 defaultDose: 10
-            )
+            ),
+            ownerID: ownerID
         )
         container.mainContext.insert(
             DoseLogRecord(
@@ -94,7 +95,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
 
         try await repository.createMedicationWithFirstPen(
             medication: makeMedication(id: medicationID, ownerID: ownerID, date: openedAt),
-            pen: firstPen
+            pen: firstPen,
+            ownerID: ownerID
         )
 
         let homePens = try await repository.homePens(ownerID: ownerID, asOf: evaluationDate)
@@ -152,7 +154,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             updatedAt: timestamp
         )
 
-        try await repository.createMedication(medication)
+        try await repository.createMedication(medication, ownerID: medication.ownerID)
 
         let medicationRecords = try container.mainContext.fetch(FetchDescriptor<MedicationRecord>())
         XCTAssertEqual(medicationRecords.count, 1)
@@ -203,7 +205,11 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             updatedAt: timestamp
         )
 
-        try await repository.createMedicationWithFirstPen(medication: medication, pen: pen)
+        try await repository.createMedicationWithFirstPen(
+            medication: medication,
+            pen: pen,
+            ownerID: ownerID
+        )
         container.mainContext.insert(
             DoseLogRecord(
                 log: DoseLog(
@@ -265,7 +271,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         )
 
         do {
-            try await repository.createMedication(medication)
+            try await repository.createMedication(medication, ownerID: medication.ownerID)
             XCTFail("Expected the repository to reject an expected schedule for as-needed use")
         } catch {
             XCTAssertEqual(error as? RepositoryError, .invalidSchedule)
@@ -278,7 +284,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         let timestamp = Date(timeIntervalSince1970: 1_800_000_000)
         let medication = makeMedication(id: UUID(), ownerID: ownerID, date: timestamp)
 
-        try await repository.createMedication(medication)
+        try await repository.createMedication(medication, ownerID: medication.ownerID)
 
         let overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
         XCTAssertEqual(overviews.count, 1)
@@ -304,7 +310,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         pen.remainingQuantity = 20
         try await repository.createMedicationWithFirstPen(
             medication: makeMedication(id: medicationID, ownerID: ownerID, date: timestamp),
-            pen: pen
+            pen: pen,
+            ownerID: ownerID
         )
 
         let log = DoseLog(
@@ -320,7 +327,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: timestamp,
             updatedAt: timestamp
         )
-        try await repository.createDoseLog(log)
+        try await repository.createDoseLog(log, ownerID: ownerID)
 
         let loaded = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
         let overview = try XCTUnwrap(loaded.first)
@@ -345,7 +352,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: timestamp,
             updatedAt: timestamp
         )
-        try await repository.createMedication(medication)
+        try await repository.createMedication(medication, ownerID: medication.ownerID)
         let invalidLog = DoseLog(
             id: UUID(),
             ownerID: ownerID,
@@ -361,7 +368,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         )
 
         do {
-            try await repository.createDoseLog(invalidLog)
+            try await repository.createDoseLog(invalidLog, ownerID: ownerID)
             XCTFail("Expected unit validation")
         } catch {
             XCTAssertEqual(error as? RepositoryError, .incorrectDoseUnit)
@@ -386,7 +393,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         pen.remainingQuantity = 5
         try await repository.createMedicationWithFirstPen(
             medication: makeMedication(id: medicationID, ownerID: ownerID, date: timestamp),
-            pen: pen
+            pen: pen,
+            ownerID: ownerID
         )
 
         for (amount, expectedError) in [(-1.0, RepositoryError.invalidAmount), (6.0, .insufficientRemainingQuantity)] {
@@ -404,7 +412,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 updatedAt: timestamp
             )
             do {
-                try await repository.createDoseLog(invalidLog)
+                try await repository.createDoseLog(invalidLog, ownerID: ownerID)
                 XCTFail("Expected quantity validation")
             } catch {
                 XCTAssertEqual(error as? RepositoryError, expectedError)
@@ -431,7 +439,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 medicationID: medicationID,
                 openedAt: timestamp,
                 defaultDose: 2
-            )
+            ),
+            ownerID: ownerID
         )
         let log = DoseLog(
             id: UUID(),
@@ -446,7 +455,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: timestamp,
             updatedAt: timestamp
         )
-        try await repository.createDoseLog(log)
+        try await repository.createDoseLog(log, ownerID: ownerID)
 
         try await repository.finishMedication(id: medicationID, ownerID: ownerID, at: finishDate)
 
@@ -479,7 +488,11 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         instance.catalogID = medication.catalogID
         instance.presentationID = medication.presentationID
         instance.presentationName = medication.presentationName
-        try await repository.createMedicationWithFirstPen(medication: medication, pen: instance)
+        try await repository.createMedicationWithFirstPen(
+            medication: medication,
+            pen: instance,
+            ownerID: ownerID
+        )
 
         let oneOffLog = DoseLog(
             id: UUID(),
@@ -494,7 +507,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: timestamp,
             updatedAt: timestamp
         )
-        try await repository.createDoseLog(oneOffLog)
+        try await repository.createDoseLog(oneOffLog, ownerID: ownerID)
 
         let loadedOverviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
         let overview = try XCTUnwrap(loadedOverviews.first)
@@ -528,7 +541,11 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         oldInstance.presentationID = medication.presentationID
         oldInstance.presentationName = medication.presentationName
         oldInstance.strength = medication.strength
-        try await repository.createMedicationWithFirstPen(medication: medication, pen: oldInstance)
+        try await repository.createMedicationWithFirstPen(
+            medication: medication,
+            pen: oldInstance,
+            ownerID: ownerID
+        )
         let historicalLog = DoseLog(
             id: UUID(),
             ownerID: ownerID,
@@ -542,7 +559,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: openedAt,
             updatedAt: openedAt
         )
-        try await repository.createDoseLog(historicalLog)
+        try await repository.createDoseLog(historicalLog, ownerID: ownerID)
         try await repository.markPenFinished(id: oldInstanceID, ownerID: ownerID, at: replacementDate)
 
         var replacement = makePen(
@@ -593,7 +610,11 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         instance.catalogID = medication.catalogID
         instance.presentationID = medication.presentationID
         instance.presentationName = medication.presentationName
-        try await repository.createMedicationWithFirstPen(medication: medication, pen: instance)
+        try await repository.createMedicationWithFirstPen(
+            medication: medication,
+            pen: instance,
+            ownerID: ownerID
+        )
 
         medication.defaultDose = 14
         medication.notes = "Keep refrigerated before opening"
@@ -603,7 +624,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         instance.updatedAt = medication.updatedAt
         try await repository.updateMedicationConfiguration(
             medication: medication,
-            currentInstance: instance
+            currentInstance: instance,
+            ownerID: ownerID
         )
 
         let loadedOverviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
@@ -619,7 +641,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         do {
             try await repository.updateMedicationConfiguration(
                 medication: invalidIdentity,
-                currentInstance: instance
+                currentInstance: instance,
+                ownerID: ownerID
             )
             XCTFail("Expected catalog identity mutation to be rejected")
         } catch {
@@ -642,7 +665,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 medicationID: medicationID,
                 openedAt: openedAt,
                 defaultDose: 10
-            )
+            ),
+            ownerID: ownerID
         )
         let log = DoseLog(
             id: UUID(),
@@ -657,7 +681,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             createdAt: openedAt,
             updatedAt: openedAt
         )
-        try await repository.createDoseLog(log)
+        try await repository.createDoseLog(log, ownerID: ownerID)
         try await repository.markPenFinished(id: archivedPenID, ownerID: ownerID, at: replacementDate)
         try await repository.startReplacement(
             makePen(
@@ -715,7 +739,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 medicationID: medicationID,
                 openedAt: openedAt,
                 defaultDose: 10
-            )
+            ),
+            ownerID: ownerID
         )
 
         do {
@@ -726,6 +751,23 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         }
 
         XCTAssertEqual(try container.mainContext.fetch(FetchDescriptor<PenRecord>()).map(\.id), [activePenID])
+    }
+
+    func testCreateAPIsRejectRecordsClaimingAnotherOwner() async throws {
+        let (container, repository) = try makeStore()
+        let ownerA = UUID()
+        let ownerB = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_810_000_000)
+        let medication = makeMedication(id: UUID(), ownerID: ownerB, date: timestamp)
+
+        do {
+            try await repository.createMedication(medication, ownerID: ownerA)
+            XCTFail("Expected owner spoofing to be rejected")
+        } catch {
+            XCTAssertEqual(error as? RepositoryError, .ownerMismatch)
+        }
+
+        XCTAssertTrue(try container.mainContext.fetch(FetchDescriptor<MedicationRecord>()).isEmpty)
     }
 
     private func makeStore() throws -> (ModelContainer, SwiftDataMedicationRepository) {

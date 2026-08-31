@@ -280,16 +280,19 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertFalse(store.isPasswordRecoveryPresented)
     }
 
-    func testLoginProfileUpdateAndLogoutPreserveLocalMedicationAndLogRecords() async throws {
+    func testLegacyDevelopmentRecordsRemainPreservedAndUnclaimed() async throws {
         let repository = FakeAccountRepository()
         repository.signInProfile = profile
         let container = try AppContainer(inMemory: true, accountRepository: repository)
+        let legacyOwnerID = UUID(
+            uuid: (0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1)
+        )
         let medicationID = UUID()
         let logID = UUID()
         let date = Date(timeIntervalSince1970: 1_788_000_000)
         let medication = Medication(
             id: medicationID,
-            ownerID: container.localDevelopmentOwnerID,
+            ownerID: legacyOwnerID,
             name: "Local medication",
             usageType: .asNeeded,
             deliveryMethod: .oral,
@@ -304,7 +307,7 @@ final class AccountStoreTests: XCTestCase {
             DoseLogRecord(
                 log: DoseLog(
                     id: logID,
-                    ownerID: container.localDevelopmentOwnerID,
+                    ownerID: legacyOwnerID,
                     medicationID: medicationID,
                     medicationName: medication.name,
                     penID: nil,
@@ -321,6 +324,8 @@ final class AccountStoreTests: XCTestCase {
         await container.accountStore.start()
 
         let didSignIn = await container.accountStore.signIn(email: profile.email, password: "secret")
+        XCTAssertTrue(container.medicationStore.activeMedications.isEmpty)
+        XCTAssertTrue(container.medicationStore.recentLogs.isEmpty)
         let didUpdateName = await container.accountStore.updateDisplayName("Updated Pilot")
         let didSignOut = await container.accountStore.signOut()
         XCTAssertTrue(didSignIn)
@@ -331,8 +336,98 @@ final class AccountStoreTests: XCTestCase {
         let logs = try container.modelContainer.mainContext.fetch(FetchDescriptor<DoseLogRecord>())
         XCTAssertEqual(medications.map(\.id), [medicationID])
         XCTAssertEqual(logs.map(\.id), [logID])
-        XCTAssertEqual(medications.first?.ownerID, container.localDevelopmentOwnerID)
-        XCTAssertEqual(logs.first?.ownerID, container.localDevelopmentOwnerID)
+        XCTAssertEqual(medications.first?.ownerID, legacyOwnerID)
+        XCTAssertEqual(logs.first?.ownerID, legacyOwnerID)
+    }
+
+    func testAccountSwitchingIsolatesMedicationPensAndLogs() async throws {
+        let userA = profile
+        let userB = UserProfile(
+            id: UUID(uuidString: "B00B0000-0000-0000-0000-000000000002")!,
+            email: "other@example.com",
+            displayName: "Other",
+            isEmailVerified: true
+        )
+        let repository = FakeAccountRepository()
+        let container = try AppContainer(inMemory: true, accountRepository: repository)
+        await container.accountStore.start()
+
+        repository.signInProfile = userA
+        let userASignedIn = await container.accountStore.signIn(email: userA.email, password: "secret")
+        XCTAssertTrue(userASignedIn)
+        let productA = try XCTUnwrap(
+            container.medicationStore.catalogResults(matching: "Lantus").first
+        )
+        try await container.medicationStore.addMedication(
+            AddMedicationInput(
+                product: productA,
+                deliveryMethod: .pen,
+                defaultAmount: 1,
+                usageType: .asNeeded,
+                openedAt: .now,
+                printedExpirationDate: nil,
+                afterOpeningLifetimeDays: 28,
+                initialQuantity: 10,
+                schedule: nil,
+                notes: nil
+            )
+        )
+        let userAMedicationID = try XCTUnwrap(container.medicationStore.activeMedications.first?.id)
+        try await container.medicationStore.logUse(
+            medicationID: userAMedicationID,
+            amount: 1,
+            timestamp: .now,
+            notes: nil
+        )
+        XCTAssertEqual(container.medicationStore.activeMedications.count, 1)
+        XCTAssertEqual(container.medicationStore.recentLogs.count, 1)
+
+        let userASignedOut = await container.accountStore.signOut()
+        XCTAssertTrue(userASignedOut)
+        XCTAssertTrue(container.medicationStore.activeMedications.isEmpty)
+        XCTAssertTrue(container.medicationStore.medicationInstances.isEmpty)
+        XCTAssertTrue(container.medicationStore.recentLogs.isEmpty)
+
+        repository.signInProfile = userB
+        let userBSignedIn = await container.accountStore.signIn(email: userB.email, password: "secret")
+        XCTAssertTrue(userBSignedIn)
+        XCTAssertTrue(container.medicationStore.activeMedications.isEmpty)
+        XCTAssertTrue(container.medicationStore.medicationInstances.isEmpty)
+        XCTAssertTrue(container.medicationStore.recentLogs.isEmpty)
+
+        let productB = try XCTUnwrap(
+            container.medicationStore.catalogResults(matching: "Toujeo").first
+        )
+        try await container.medicationStore.addMedication(
+            AddMedicationInput(
+                product: productB,
+                deliveryMethod: .pen,
+                defaultAmount: 2,
+                usageType: .asNeeded,
+                openedAt: .now,
+                printedExpirationDate: nil,
+                afterOpeningLifetimeDays: 42,
+                initialQuantity: 20,
+                schedule: nil,
+                notes: nil
+            )
+        )
+        let userBMedicationID = try XCTUnwrap(container.medicationStore.activeMedications.first?.id)
+        XCTAssertNotEqual(userBMedicationID, userAMedicationID)
+
+        let userBSignedOut = await container.accountStore.signOut()
+        XCTAssertTrue(userBSignedOut)
+        repository.signInProfile = userA
+        let userASignedBackIn = await container.accountStore.signIn(email: userA.email, password: "secret")
+        XCTAssertTrue(userASignedBackIn)
+        XCTAssertEqual(container.medicationStore.activeMedications.map(\.id), [userAMedicationID])
+        XCTAssertEqual(container.medicationStore.recentLogs.count, 1)
+        XCTAssertFalse(container.medicationStore.activeMedications.contains { $0.id == userBMedicationID })
+
+        let records = try container.modelContainer.mainContext.fetch(
+            FetchDescriptor<MedicationRecord>()
+        )
+        XCTAssertEqual(Set(records.map(\.ownerID)), Set([userA.id, userB.id]))
     }
 
     private func allowEventDelivery() async {

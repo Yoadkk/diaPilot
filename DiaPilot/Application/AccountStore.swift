@@ -1,6 +1,12 @@
 import Foundation
 import Observation
 
+@MainActor
+protocol AuthenticatedUserDataSession: AnyObject {
+    func activate(userID: UUID) async throws
+    func deactivate()
+}
+
 struct AccountNotice: Identifiable, Equatable, Sendable {
     let id = UUID()
     let title: String
@@ -11,6 +17,7 @@ struct AccountNotice: Identifiable, Equatable, Sendable {
 @Observable
 final class AccountStore {
     private let repository: any AccountRepository
+    private let userDataSession: (any AuthenticatedUserDataSession)?
 
     private(set) var state: AuthenticationState = .resolving
     private(set) var isSubmitting = false
@@ -21,8 +28,12 @@ final class AccountStore {
     @ObservationIgnored private var hasStarted = false
     @ObservationIgnored private var isExplicitlySigningOut = false
 
-    init(repository: any AccountRepository) {
+    init(
+        repository: any AccountRepository,
+        userDataSession: (any AuthenticatedUserDataSession)? = nil
+    ) {
         self.repository = repository
+        self.userDataSession = userDataSession
     }
 
     deinit {
@@ -37,18 +48,20 @@ final class AccountStore {
         eventTask = Task { [weak self] in
             for await event in events {
                 guard !Task.isCancelled else { return }
-                self?.apply(event)
+                await self?.apply(event)
             }
         }
 
         do {
             if let profile = try await repository.restoreSession() {
-                state = .signedIn(profile)
+                try await establishAuthenticatedSession(profile)
             } else {
+                userDataSession?.deactivate()
                 state = .signedOut
             }
         } catch {
-            state = .signedOut
+            userDataSession?.deactivate()
+            state = error is AccountRepositoryError ? .signedOut : .error
             if AccountErrorPresentation.map(error) != .configurationMissing {
                 present(error)
             }
@@ -63,7 +76,8 @@ final class AccountStore {
         do {
             let normalizedEmail = try AccountInputValidator.normalizedEmail(email)
             try AccountInputValidator.validateSignInPassword(password)
-            state = .signedIn(try await repository.signIn(email: normalizedEmail, password: password))
+            let profile = try await repository.signIn(email: normalizedEmail, password: password)
+            try await establishAuthenticatedSession(profile)
             notice = nil
             return true
         } catch {
@@ -113,8 +127,9 @@ final class AccountStore {
                 displayName: normalizedName
             ) {
             case let .signedIn(profile):
-                state = .signedIn(profile)
+                try await establishAuthenticatedSession(profile)
             case let .emailVerificationRequired(email):
+                userDataSession?.deactivate()
                 state = .signedOut
                 notice = AccountNotice(
                     title: "Check your email",
@@ -186,6 +201,7 @@ final class AccountStore {
     func signOut() async -> Bool {
         guard beginSubmission() else { return false }
         isExplicitlySigningOut = true
+        userDataSession?.deactivate()
         state = .signedOut
         defer {
             isExplicitlySigningOut = false
@@ -210,6 +226,25 @@ final class AccountStore {
         notice = nil
     }
 
+    func retrySessionPreparation() async {
+        guard beginSubmission() else { return }
+        state = .resolving
+        defer { isSubmitting = false }
+
+        do {
+            if let profile = try await repository.restoreSession() {
+                try await establishAuthenticatedSession(profile)
+            } else {
+                userDataSession?.deactivate()
+                state = .signedOut
+            }
+        } catch {
+            userDataSession?.deactivate()
+            state = error is AccountRepositoryError ? .signedOut : .error
+            present(error)
+        }
+    }
+
     private func beginSubmission() -> Bool {
         guard !isSubmitting else { return false }
         isSubmitting = true
@@ -224,7 +259,7 @@ final class AccountStore {
         defer { isSubmitting = false }
 
         do {
-            state = .signedIn(try await operation())
+            try await establishAuthenticatedSession(try await operation())
             notice = nil
             return true
         } catch AccountRepositoryError.cancelled {
@@ -236,22 +271,58 @@ final class AccountStore {
         }
     }
 
-    private func apply(_ event: AccountEvent) {
+    private func apply(_ event: AccountEvent) async {
         switch event {
-        case let .signedIn(profile), let .profileUpdated(profile):
-            state = .signedIn(profile)
+        case let .signedIn(profile):
+            do {
+                try await establishAuthenticatedSession(profile)
+            } catch {
+                present(error)
+            }
+        case let .profileUpdated(profile):
+            if case let .signedIn(currentProfile) = state, currentProfile.id == profile.id {
+                state = .signedIn(profile)
+            } else {
+                do {
+                    try await establishAuthenticatedSession(profile)
+                } catch {
+                    present(error)
+                }
+            }
         case .signedOut:
             let wasSignedIn = if case .signedIn = state { true } else { false }
+            userDataSession?.deactivate()
             state = .signedOut
             if wasSignedIn && !isExplicitlySigningOut {
                 present(AccountRepositoryError.sessionExpired)
             }
         case .sessionExpired:
+            userDataSession?.deactivate()
             state = .signedOut
             if !isExplicitlySigningOut { present(AccountRepositoryError.sessionExpired) }
         case let .passwordRecovery(profile):
+            do {
+                try await establishAuthenticatedSession(profile)
+                isPasswordRecoveryPresented = true
+            } catch {
+                present(error)
+            }
+        case .profileResolutionFailed:
+            userDataSession?.deactivate()
+            state = .error
+            present(AccountRepositoryError.serverFailure)
+        }
+    }
+
+    private func establishAuthenticatedSession(_ profile: UserProfile) async throws {
+        state = .resolving
+        do {
+            try await userDataSession?.activate(userID: profile.id)
             state = .signedIn(profile)
-            isPasswordRecoveryPresented = true
+        } catch {
+            userDataSession?.deactivate()
+            state = .error
+            throw error
         }
     }
 

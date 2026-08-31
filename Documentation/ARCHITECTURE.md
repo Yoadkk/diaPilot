@@ -150,19 +150,21 @@ Local sync metadata (`syncStatus`, `deletedAt`, and server timestamps) stays out
 
 ## Account and profile
 
-`AccountRepository` is the domain-facing identity boundary. `AccountStore` owns explicit `resolving`, `signedOut`, and `signedIn` presentation state, validation, duplicate-submission protection, and user-safe error translation. SwiftUI views depend on that store and never import or call Supabase.
+`AccountRepository` is the domain-facing identity boundary. `AccountStore` owns explicit `resolving`, `signedOut`, `signedIn`, and secure error presentation state, validation, duplicate-submission protection, and user-safe error translation. SwiftUI views depend on that store and never import or call Supabase.
 
 `SupabaseAccountRepository` implements email/password sign-up and sign-in, native Sign in with Apple token exchange, Google OAuth through an `ASWebAuthenticationSession`, secure session restoration/refresh, sign-out, reset-email initiation, reset-link completion, display-name update, and auth-state events. The SDK uses its supported Apple Keychain session storage, PKCE redirects, and automatic token refresh. The pinned SDK version and transitive revisions are recorded in `Package.resolved`.
 
-Profile email and stable user ID come from the authenticated Supabase user. The editable display name is non-authoritative user metadata: it is for presentation only and must never be used for authorization or medication ownership. Additional non-clinical profile fields can be added behind the account boundary without introducing Supabase types into medication models.
+Profile email and the stable user ID come from the authenticated Supabase user. `profiles.id` is both the profile primary key and a foreign key to `auth.users.id`, so a profile cannot introduce a second identity. The editable display name is non-authoritative presentation data and is never used for authorization or medication ownership. Additional non-clinical profile fields can be added behind the account boundary without introducing Supabase types into medication models.
+
+After Supabase authentication, the account repository idempotently creates or resolves that user's profile. `AccountStore` then activates the medication data session with the same UUID and waits for the owner-scoped SwiftData load before exposing the protected tab hierarchy. A profile or medication-load failure remains behind the authentication gate. Signing out, session expiry, or profile-resolution failure immediately removes the in-memory owner and clears visible medication state without deleting persisted rows.
 
 Authentication is a root application gate. While state is `resolving`, only a neutral branded loading view exists; the protected tab hierarchy is not constructed. A signed-out or expired session presents authentication, and only `signedIn` constructs Home, Log, History, Profile, medication details, and setup workflows. If public Supabase client configuration is absent, the app remains signed out and reports that account access is unavailable.
 
 ## Supabase, ownership, and future doctors
 
-Supabase Auth provides the future cloud patient `user_id`. Every cloud record has a non-null owner ID. Cross-owner-safe foreign keys prevent a pen or dose log from referencing another patient's data. Medication and pen schedules store one or more bounded local minutes; as-needed rows cannot carry an expected schedule. Pen and dose-log rows retain medication-name/unit/schedule snapshots where relevant. Exposed tables have explicit authenticated grants, RLS, and separate owner-scoped select/insert/update/delete policies. Current owner-only RLS must not be weakened for future features.
+Supabase Auth `user.id` is the authoritative patient identity everywhere. `profiles.id` equals that Auth UUID, every SwiftData medication record stores it as `ownerID`, and every cloud medication record stores it as non-null `user_id`. Repository reads and writes require the owner explicitly. Cross-owner-safe foreign keys prevent a pen or dose log from referencing another patient's data. Medication and pen schedules store one or more bounded local minutes; as-needed rows cannot carry an expected schedule. Pen and dose-log rows retain medication-name/unit/schedule snapshots where relevant. Exposed tables have explicit authenticated grants, RLS, and separate owner-scoped select/insert/update/delete policies using `auth.uid() = user_id`. Current owner-only RLS must not be weakened for future features.
 
-Phase 6 deliberately does not assign the authenticated user ID to existing SwiftData rows. Device-local medication ownership remains a fixed local identity that is independent of login state. Sign-in, sign-out, session expiration, profile changes, and app relaunch therefore do not upload, merge, relabel, overwrite, or delete medication or log history. A later synchronization design must explicitly define account association and account-switching semantics before crossing this boundary.
+The pre-release ownership migration is intentionally non-destructive. Existing development SwiftData rows that used the former fixed sentinel owner remain persisted under that sentinel and are quarantined from all authenticated accounts. They are never silently claimed by the next person who signs in. The hosted project contained no public application tables or rows before these migrations, so the server schema was created without reassigning or deleting server data. A developer who wants to recover legacy sentinel data must perform an explicit, reviewed one-owner migration; automatic reassignment is forbidden.
 
 Future doctor access will use explicit doctor-patient relationship or grant records. It will not rely on user-editable metadata or broad role access. Doctor accounts and dashboards are not part of this foundation.
 
@@ -177,13 +179,13 @@ The approved V1 direction is:
 - deletion tombstones;
 - foreground synchronization triggers initially.
 
-Both phones synchronize expiration inputs, not an expired mutation. Given the same opening date, lifetime, printed expiration, and explicit lifecycle, each phone independently derives the same expiration result for its local evaluation date. The full sync engine, conflict handling, retries, account switching, and background execution remain for a later task.
+Both phones synchronize expiration inputs, not an expired mutation. Given the same opening date, lifetime, printed expiration, and explicit lifecycle, each phone independently derives the same expiration result for its local evaluation date. Local account switching is owner-scoped now; the full sync engine, multi-device conflict handling, retries, and background execution remain for a later task.
 
 ## Authentication scope
 
 Authentication supports native Sign in with Apple, Google OAuth, and the existing email/password account flows. Email verification follows the Supabase project setting: sign-up either establishes a session immediately or presents verification instructions. Password recovery always uses an account-enumeration-safe confirmation and returns through `diapilot://auth/reset-password` to complete the verified password update in-app. Sign out clears the account session without deleting device-local medication data.
 
-Magic-link primary sign-in, multifactor authentication, account deletion, and account-to-local-data association are not implemented in this phase.
+Magic-link primary sign-in, multifactor authentication, and account deletion are not implemented in this phase.
 
 ## V1 medication application behavior
 
@@ -201,4 +203,4 @@ Magic-link primary sign-in, multifactor authentication, account deletion, and ac
 - Devices: pumps, CGMs, and other delivery methods receive separate user-instance and catalog models later; their concepts are not added to `Pen`.
 - Widgets and notifications: later consumers of the same domain/repository interfaces; neither drives expiration correctness.
 
-Medication cloud synchronization, account-to-local-data association, multi-device conflict handling, pumps, CGM integrations, widgets, notifications, and medical recommendations remain outside Phase 6.
+Medication cloud synchronization, multi-device conflict handling, pumps, CGM integrations, widgets, notifications, and medical recommendations remain outside Phase 6. Account-to-local-data association is implemented and is a prerequisite for any future synchronization work.

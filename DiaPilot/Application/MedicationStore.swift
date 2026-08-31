@@ -31,6 +31,7 @@ struct StartReplacementInput: Sendable {
 }
 
 enum MedicationActionError: LocalizedError, Equatable {
+    case notAuthenticated
     case invalidAmount
     case invalidLifetime
     case invalidQuantity
@@ -41,6 +42,7 @@ enum MedicationActionError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
+        case .notAuthenticated: "Sign in to access medication data."
         case .invalidAmount: "Enter an amount greater than zero."
         case .invalidLifetime: "In-use lifetime must be zero days or more."
         case .invalidQuantity: "Starting quantity must be greater than zero."
@@ -54,10 +56,11 @@ enum MedicationActionError: LocalizedError, Equatable {
 
 @MainActor
 @Observable
-final class MedicationStore {
+final class MedicationStore: AuthenticatedUserDataSession {
     private let repository: any MedicationRepository
-    private let ownerID: UUID
     private let catalog: MedicationCatalog
+    private var ownerID: UUID?
+    private var sessionRevision = 0
 
     private(set) var activeMedications: [MedicationOverview] = []
     private(set) var previousMedications: [MedicationOverview] = []
@@ -68,12 +71,36 @@ final class MedicationStore {
 
     init(
         repository: any MedicationRepository,
-        ownerID: UUID,
         catalog: MedicationCatalog
     ) {
         self.repository = repository
-        self.ownerID = ownerID
         self.catalog = catalog
+    }
+
+    func activate(userID: UUID) async throws {
+        sessionRevision += 1
+        let revision = sessionRevision
+        ownerID = userID
+        clearVisibleData()
+        isLoading = true
+        defer {
+            if sessionRevision == revision { isLoading = false }
+        }
+
+        do {
+            try await reload(ownerID: userID, revision: revision)
+        } catch {
+            guard sessionRevision == revision, ownerID == userID else { return }
+            errorMessage = "Your medication data could not be loaded."
+            throw error
+        }
+    }
+
+    func deactivate() {
+        sessionRevision += 1
+        ownerID = nil
+        isLoading = false
+        clearVisibleData()
     }
 
     func catalogResults(matching query: String) -> [CatalogMedicationPresentation] {
@@ -90,19 +117,19 @@ final class MedicationStore {
     }
 
     func load() async {
+        guard let ownerID else {
+            clearVisibleData()
+            return
+        }
+        let revision = sessionRevision
         isLoading = true
-        defer { isLoading = false }
+        defer {
+            if sessionRevision == revision { isLoading = false }
+        }
         do {
-            let overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: .now)
-            let instances = try await repository.medicationInstanceOverviews(ownerID: ownerID, asOf: .now)
-            activeMedications = overviews.filter { $0.medication.lifecycleState == .active }
-            previousMedications = overviews.filter { $0.medication.lifecycleState != .active }
-            medicationInstances = instances
-            recentLogs = overviews
-                .flatMap(\.logs)
-                .sorted { $0.timestamp > $1.timestamp }
-            errorMessage = nil
+            try await reload(ownerID: ownerID, revision: revision)
         } catch {
+            guard sessionRevision == revision, self.ownerID == ownerID else { return }
             errorMessage = "Your medication data could not be loaded."
         }
     }
@@ -137,6 +164,7 @@ final class MedicationStore {
     }
 
     func addMedication(_ input: AddMedicationInput, now: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard input.defaultAmount.isFinite, input.defaultAmount > 0 else {
             throw MedicationActionError.invalidAmount
         }
@@ -196,9 +224,13 @@ final class MedicationStore {
                 strength: medication.strength,
                 deliveryMethod: medication.deliveryMethod
             )
-            try await repository.createMedicationWithFirstPen(medication: medication, pen: pen)
+            try await repository.createMedicationWithFirstPen(
+                medication: medication,
+                pen: pen,
+                ownerID: ownerID
+            )
         } else {
-            try await repository.createMedication(medication)
+            try await repository.createMedication(medication, ownerID: ownerID)
         }
         await load()
     }
@@ -209,6 +241,7 @@ final class MedicationStore {
         timestamp: Date,
         notes: String?
     ) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard amount.isFinite, amount > 0 else {
             throw MedicationActionError.invalidAmount
         }
@@ -230,7 +263,7 @@ final class MedicationStore {
             updatedAt: now
         )
         do {
-            try await repository.createDoseLog(log)
+            try await repository.createDoseLog(log, ownerID: ownerID)
         } catch RepositoryError.insufficientRemainingQuantity {
             throw MedicationActionError.insufficientRemainingQuantity
         } catch RepositoryError.medicationNotActive {
@@ -240,11 +273,13 @@ final class MedicationStore {
     }
 
     func finishMedication(id: UUID, at date: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
         try await repository.finishMedication(id: id, ownerID: ownerID, at: date)
         await load()
     }
 
     func finishCurrentInstance(medicationID: UUID, at date: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard let overview = activeMedications.first(where: { $0.id == medicationID }) else {
             throw MedicationActionError.medicationNotActive
         }
@@ -257,6 +292,7 @@ final class MedicationStore {
     }
 
     func deleteArchivedInstance(id: UUID, at date: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard instance(id: id)?.instance.lifecycleState == .archived else {
             throw RepositoryError.penNotArchived
         }
@@ -269,6 +305,7 @@ final class MedicationStore {
         input: MedicationConfigurationInput,
         now: Date = .now
     ) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard input.defaultAmount.isFinite, input.defaultAmount > 0 else {
             throw MedicationActionError.invalidAmount
         }
@@ -303,7 +340,8 @@ final class MedicationStore {
         }
         try await repository.updateMedicationConfiguration(
             medication: medication,
-            currentInstance: instance
+            currentInstance: instance,
+            ownerID: ownerID
         )
         await load()
     }
@@ -313,6 +351,7 @@ final class MedicationStore {
         input: StartReplacementInput,
         now: Date = .now
     ) async throws {
+        let ownerID = try authenticatedOwnerID()
         guard input.openedAt <= now else { throw MedicationActionError.futureStartDate }
         guard input.afterOpeningLifetimeDays.map({ $0 >= 0 }) != false else {
             throw MedicationActionError.invalidLifetime
@@ -354,6 +393,32 @@ final class MedicationStore {
         )
         try await repository.startReplacement(replacement, ownerID: ownerID, at: now)
         await load()
+    }
+
+    private func authenticatedOwnerID() throws -> UUID {
+        guard let ownerID else { throw MedicationActionError.notAuthenticated }
+        return ownerID
+    }
+
+    private func reload(ownerID: UUID, revision: Int) async throws {
+        let overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: .now)
+        let instances = try await repository.medicationInstanceOverviews(ownerID: ownerID, asOf: .now)
+        guard sessionRevision == revision, self.ownerID == ownerID else { return }
+        activeMedications = overviews.filter { $0.medication.lifecycleState == .active }
+        previousMedications = overviews.filter { $0.medication.lifecycleState != .active }
+        medicationInstances = instances
+        recentLogs = overviews
+            .flatMap(\.logs)
+            .sorted { $0.timestamp > $1.timestamp }
+        errorMessage = nil
+    }
+
+    private func clearVisibleData() {
+        activeMedications = []
+        previousMedications = []
+        medicationInstances = []
+        recentLogs = []
+        errorMessage = nil
     }
 }
 
