@@ -14,7 +14,7 @@ struct RootTabView: View {
             case .signedOut:
                 AuthenticationGateView(accountStore: accountStore)
             case .signedIn:
-                ProtectedTabView(store: store, accountStore: accountStore)
+                protectedContent
             }
         }
         .tint(DiaPilotStyle.teal)
@@ -27,6 +27,21 @@ struct RootTabView: View {
         } message: {
             Text(accountStore.notice?.message ?? "Please try again.")
         }
+    }
+
+    @ViewBuilder
+    private var protectedContent: some View {
+        #if DEBUG
+        if ProcessInfo.processInfo.arguments.contains(where: {
+            $0 == "-device-visual-validation" || $0 == "-device-visual-validation-dark"
+        }) {
+            DeviceVisualValidationView(store: store)
+        } else {
+            ProtectedTabView(store: store, accountStore: accountStore)
+        }
+        #else
+        ProtectedTabView(store: store, accountStore: accountStore)
+        #endif
     }
 
     private var noticeIsPresented: Binding<Bool> {

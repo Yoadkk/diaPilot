@@ -21,7 +21,7 @@ Domain models, repository protocols, pure policies
 Infrastructure adapters
   - SwiftData local store
   - Supabase Auth account adapter
-  - unavailable/local-only account adapter
+  - unavailable-configuration account adapter
   - future synchronization coordinator
 ```
 
@@ -33,7 +33,7 @@ Dependencies point inward. Domain code imports Foundation only. SwiftUI does not
 - `DiaPilot/Domain`: plain models, repository contracts, and pure policies.
 - `DiaPilot/Application`: use cases and observable feature models.
 - `DiaPilot/Infrastructure/Local`: SwiftData records, mapping, and repository implementation.
-- `DiaPilot/Infrastructure/Cloud`: replaceable Supabase Auth, unavailable-build, and deterministic UI-test account adapters.
+- `DiaPilot/Infrastructure/Cloud`: Supabase Auth and unavailable-configuration adapters.
 - `DiaPilot/Infrastructure/Sync`: synchronization contract; no sync engine yet.
 - `DiaPilot/Features`: small SwiftUI views.
 - `DiaPilotTests`: deterministic domain and in-memory repository tests.

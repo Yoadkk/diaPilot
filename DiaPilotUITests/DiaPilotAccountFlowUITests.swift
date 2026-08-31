@@ -5,11 +5,6 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     func testSignedOutLaunchIsGatedWithoutProtectedContentFlash() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = [
-            "-ui-test-authentication",
-            "-reset-ui-test-auth-session",
-            "-ui-test-auth-resolution-delay"
-        ]
         app.launch()
 
         XCTAssertTrue(app.buttons["auth-continue-apple"].waitForExistence(timeout: 5))
@@ -18,90 +13,39 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
-    func testCreateRestoreEditSignOutAndSignInAccountFlow() {
+    func testInvalidEmailAuthenticationNeverUnlocksProtectedContent() {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = [
-            "-ui-test-authentication",
-            "-ui-test-prefill-authentication",
-            "-ui-test-prefill-profile-edit",
-            "-reset-ui-test-auth-session",
-            "-reset-ui-test-store"
+            "-ui-test-prefill-authentication"
         ]
         app.launch()
 
-        XCTAssertTrue(app.buttons["auth-email-sign-up"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
-        app.buttons["auth-email-sign-up"].tap()
-
-        let displayName = app.textFields["account-display-name-field"]
-        let email = app.textFields["account-email-field"]
-        let password = app.secureTextFields["account-password-field"]
-        let confirmation = app.secureTextFields["account-confirm-password-field"]
-        XCTAssertTrue(displayName.waitForExistence(timeout: 5))
-        XCTAssertEqual(displayName.value as? String, "Pilot Person")
-        XCTAssertEqual(email.value as? String, "pilot@example.com")
-        XCTAssertTrue(password.exists)
-        XCTAssertTrue(confirmation.exists)
-        attachScreenshot(named: "account-01-create", to: self)
-        app.buttons["account-create-account-button"].tap()
-
-        openProfile(in: app)
-        XCTAssertTrue(app.staticTexts["pilot@example.com"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.buttons["profile-edit-button"].exists)
-        XCTAssertTrue(app.buttons["profile-sign-out-button"].exists)
-        attachScreenshot(named: "account-02-profile", to: self)
-
-        app.terminate()
-        app.launchArguments = [
-            "-ui-test-authentication",
-            "-ui-test-prefill-authentication",
-            "-ui-test-prefill-profile-edit"
-        ]
-        app.launch()
-        openProfile(in: app)
-        XCTAssertTrue(app.staticTexts["pilot@example.com"].waitForExistence(timeout: 5))
-        XCTAssertTrue(app.staticTexts["Pilot Person"].exists)
-
-        app.buttons["profile-edit-button"].tap()
-        let profileName = app.textFields["profile-display-name-field"]
-        XCTAssertTrue(profileName.waitForExistence(timeout: 5))
-        XCTAssertEqual(profileName.value as? String, "Updated Pilot")
-        app.buttons["profile-save-button"].tap()
-        XCTAssertTrue(app.staticTexts["Updated Pilot"].waitForExistence(timeout: 5))
-
-        app.buttons["profile-sign-out-button"].tap()
-        let destructiveSignOut = app.sheets.buttons["Sign Out"]
-        XCTAssertTrue(destructiveSignOut.waitForExistence(timeout: 5))
-        XCTAssertTrue(app.sheets.staticTexts["Your medication and log history will remain on this device."].exists)
-        destructiveSignOut.tap()
         XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.tabBars.buttons["Home"].exists)
-
         app.buttons["auth-email-sign-in"].tap()
-        let signInEmail = app.textFields["account-email-field"]
-        let signInPassword = app.secureTextFields["account-password-field"]
-        XCTAssertTrue(signInEmail.waitForExistence(timeout: 5))
-        XCTAssertEqual(signInEmail.value as? String, "pilot@example.com")
-        XCTAssertTrue(signInPassword.exists)
+
+        let email = app.textFields["account-email-field"]
+        let password = app.secureTextFields["account-password-field"]
+        XCTAssertTrue(email.waitForExistence(timeout: 5))
+        XCTAssertEqual(email.value as? String, "pilot@example.com")
+        XCTAssertTrue(password.exists)
         app.buttons["account-sign-in-button"].tap()
-        openProfile(in: app)
-        XCTAssertTrue(app.staticTexts["pilot@example.com"].waitForExistence(timeout: 5))
+
+        XCTAssertTrue(app.alerts["Unable to sign in"].waitForExistence(timeout: 10))
+        app.alerts.buttons["OK"].tap()
+        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
     }
 
     @MainActor
-    func testSuccessfulGoogleAuthenticationEntersApplication() {
+    func testSocialAuthenticationButtonsDoNotLocallyUnlockApplication() {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = ["-ui-test-authentication", "-reset-ui-test-auth-session"]
         app.launch()
 
-        let google = app.buttons["auth-continue-google"]
-        XCTAssertTrue(google.waitForExistence(timeout: 5))
-        google.tap()
-
-        XCTAssertTrue(app.tabBars.buttons["Home"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.otherElements["authentication-gate"].exists)
+        XCTAssertTrue(app.buttons["auth-continue-google"].waitForExistence(timeout: 5))
+        XCTAssertTrue(app.buttons["auth-continue-apple"].exists)
+        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
     }
 
     @MainActor
@@ -109,9 +53,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = [
-            "-ui-test-authentication",
             "-ui-test-prefill-authentication",
-            "-reset-ui-test-auth-session",
             "-ui-test-dark-mode",
             "-AppleInterfaceStyle", "Dark",
             "-UIPreferredContentSizeCategoryName",
@@ -139,13 +81,6 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         scrollToHittable(reset, in: app)
         XCTAssertTrue(reset.isEnabled)
         attachScreenshot(named: "account-04-recovery-dark-accessibility", to: self)
-    }
-
-    @MainActor
-    private func openProfile(in app: XCUIApplication) {
-        let profile = app.tabBars.buttons["Profile"]
-        XCTAssertTrue(profile.waitForExistence(timeout: 5))
-        profile.tap()
     }
 
     @MainActor

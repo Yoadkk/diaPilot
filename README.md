@@ -11,6 +11,6 @@ The app records user-entered medication activity. It does not prescribe doses or
 3. Build and run the `DiaPilot` scheme.
 4. Run the `DiaPilot` scheme tests to execute both unit/integration and end-to-end UI coverage.
 
-Medication tracking remains local-first and works without an account. Supabase Auth is integrated through the pinned Swift SDK, but a checkout with no local public client configuration intentionally presents account access as unavailable while preserving the rest of the app. See `Documentation/SUPABASE_AUTH_SETUP.md` for safe client configuration and redirect setup.
+Medication data remains local-first, but access to the application requires a valid Supabase session. Supabase Auth is integrated through the pinned Swift SDK, and a checkout with no local public client configuration remains at the authentication gate. See `Documentation/SUPABASE_AUTH_SETUP.md` for safe client configuration and redirect setup.
 
 See `Documentation/ARCHITECTURE.md` for the architecture and product invariants.

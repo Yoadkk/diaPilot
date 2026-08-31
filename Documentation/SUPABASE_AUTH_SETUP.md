@@ -13,6 +13,18 @@ The checked-in `Base.xcconfig` loads the local file when present. CI may instead
 
 Never use a service-role, secret, or other privileged key in this iOS application. Rotate and remove it immediately if one is ever exposed.
 
+## Connected Dia Pilot project
+
+The repository is configured locally for the existing `diaPilot` Supabase project (`elnmouxnfkzqjltnvvho`). The local URL and enabled public publishable key live only in the ignored `Configurations/Supabase.xcconfig` file.
+
+The hosted project was inspected on 2026-09-01:
+
+- Auth and email/password sign-up are enabled.
+- Email confirmation is required.
+- Apple and Google providers are currently disabled.
+- No Auth users, public profile table, or other public application tables currently exist.
+- The connector cannot inspect the redirect allow list, so the two redirects below must still be verified in the Dashboard.
+
 ## Supabase Dashboard configuration
 
 In Authentication URL Configuration, allow both redirect URLs:
@@ -36,7 +48,7 @@ Test native Apple authentication on a signed physical device. The simulator can 
 DiaPilot uses Supabase's PKCE OAuth flow in the system authentication session, so no Google client secret or reversed client ID is embedded in the app.
 
 1. In Google Auth Platform, create a **Web application** OAuth client and configure its consent screen.
-2. Add `https://YOUR_PROJECT_REF.supabase.co/auth/v1/callback` as an authorized redirect URI.
+2. Add `https://elnmouxnfkzqjltnvvho.supabase.co/auth/v1/callback` as an authorized redirect URI.
 3. In Supabase Dashboard → Authentication → Providers → Google, enable Google and enter that web client ID and client secret.
 4. Keep `diapilot://auth/callback` in the Supabase redirect allow list. The app already registers the `diapilot` URL scheme and supplies this callback to the SDK.
 

@@ -2,15 +2,12 @@ import XCTest
 
 final class DiaPilotCoreFlowUITests: XCTestCase {
     @MainActor
-    func testQuickAddSheetDismissesAndContinuesToMedicationWorkflow() {
+    func testQuickAddSheetDismissesAndContinuesToMedicationWorkflow() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
-        app.launchArguments = [
-            "-ui-test-authentication",
-            "-ui-test-signed-in",
-            "-reset-ui-test-store"
-        ]
+        app.launchArguments = ["-reset-ui-test-store"]
         app.launch()
+        try requireAuthenticatedSession(in: app)
 
         let quickAdd = app.buttons["home-quick-add"]
         XCTAssertTrue(quickAdd.waitForExistence(timeout: 5))
@@ -44,6 +41,7 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         let app = XCUIApplication()
         app.launchArguments = ["-reset-ui-test-store"] + appearance.launchArguments
         app.launch()
+        try requireAuthenticatedSession(in: app)
         XCTAssertTrue(app.buttons["empty-add-medication"].waitForExistence(timeout: 5))
         attachScreenshot(named: "01-empty-home")
         app.buttons["empty-add-medication"].tap()
@@ -164,6 +162,15 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
     }
 
     @MainActor
+    private func requireAuthenticatedSession(in app: XCUIApplication) throws {
+        if app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5) {
+            throw XCTSkip(
+                "Protected product UI tests require a real Supabase session; no mock authentication bypass is available."
+            )
+        }
+    }
+
+    @MainActor
     private func scrollToHittable(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<5 where !element.isHittable {
             app.swipeUp()
@@ -188,10 +195,9 @@ private enum InterfaceAppearance {
     case dark
 
     var launchArguments: [String] {
-        let authentication = ["-ui-test-authentication", "-ui-test-signed-in"]
         return switch self {
-        case .light: authentication
-        case .dark: authentication + ["-ui-test-dark-mode", "-AppleInterfaceStyle", "Dark"]
+        case .light: []
+        case .dark: ["-ui-test-dark-mode", "-AppleInterfaceStyle", "Dark"]
         }
     }
 

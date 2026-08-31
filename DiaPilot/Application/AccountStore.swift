@@ -33,6 +33,14 @@ final class AccountStore {
         guard !hasStarted else { return }
         hasStarted = true
 
+        let events = await repository.authStateChanges()
+        eventTask = Task { [weak self] in
+            for await event in events {
+                guard !Task.isCancelled else { return }
+                self?.apply(event)
+            }
+        }
+
         do {
             if let profile = try await repository.restoreSession() {
                 state = .signedIn(profile)
@@ -43,14 +51,6 @@ final class AccountStore {
             state = .signedOut
             if AccountErrorPresentation.map(error) != .configurationMissing {
                 present(error)
-            }
-        }
-
-        let events = await repository.authStateChanges()
-        eventTask = Task { [weak self] in
-            for await event in events {
-                guard !Task.isCancelled else { return }
-                self?.apply(event)
             }
         }
     }
@@ -186,6 +186,7 @@ final class AccountStore {
     func signOut() async -> Bool {
         guard beginSubmission() else { return false }
         isExplicitlySigningOut = true
+        state = .signedOut
         defer {
             isExplicitlySigningOut = false
             isSubmitting = false
@@ -193,7 +194,6 @@ final class AccountStore {
 
         do {
             try await repository.signOut()
-            state = .signedOut
             return true
         } catch {
             present(error)

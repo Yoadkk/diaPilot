@@ -1,6 +1,7 @@
 import SwiftUI
 import AuthenticationServices
 import CryptoKit
+import Security
 
 enum AuthenticationMode: String, Identifiable {
     case signIn
@@ -251,10 +252,15 @@ struct AuthenticationGateView: View {
 
                     VStack(spacing: 12) {
                         SignInWithAppleButton(.continue) { request in
-                            let nonce = AppleAuthenticationNonce.make()
-                            appleNonce = nonce
-                            request.requestedScopes = [.email, .fullName]
-                            request.nonce = AppleAuthenticationNonce.sha256(nonce)
+                            do {
+                                let nonce = try AppleAuthenticationNonce.make()
+                                appleNonce = nonce
+                                request.requestedScopes = [.email, .fullName]
+                                request.nonce = AppleAuthenticationNonce.sha256(nonce)
+                            } catch {
+                                appleNonce = nil
+                                accountStore.reportAuthenticationFailure()
+                            }
                         } onCompletion: { result in
                             handleAppleCompletion(result)
                         }
@@ -339,6 +345,7 @@ struct AuthenticationGateView: View {
     private func handleAppleCompletion(
         _ result: Result<ASAuthorization, any Error>
     ) {
+        defer { appleNonce = nil }
         switch result {
         case let .success(authorization):
             guard
@@ -375,9 +382,19 @@ struct DiaPilotBrandMark: View {
     }
 }
 
-private enum AppleAuthenticationNonce {
-    static func make() -> String {
-        UUID().uuidString.replacingOccurrences(of: "-", with: "")
+enum AppleAuthenticationNonce {
+    static func make(byteCount: Int = 32) throws -> String {
+        guard byteCount > 0 else { throw AppleAuthenticationNonceError.invalidByteCount }
+        var bytes = [UInt8](repeating: 0, count: byteCount)
+        let status = SecRandomCopyBytes(kSecRandomDefault, bytes.count, &bytes)
+        guard status == errSecSuccess else {
+            throw AppleAuthenticationNonceError.randomGenerationFailed(status)
+        }
+        return Data(bytes)
+            .base64EncodedString()
+            .replacingOccurrences(of: "+", with: "-")
+            .replacingOccurrences(of: "/", with: "_")
+            .replacingOccurrences(of: "=", with: "")
     }
 
     static func sha256(_ input: String) -> String {
@@ -385,4 +402,9 @@ private enum AppleAuthenticationNonce {
             .map { String(format: "%02x", $0) }
             .joined()
     }
+}
+
+enum AppleAuthenticationNonceError: Error, Equatable {
+    case invalidByteCount
+    case randomGenerationFailed(OSStatus)
 }

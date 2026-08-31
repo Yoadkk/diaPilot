@@ -223,6 +223,31 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertNil(store.notice)
     }
 
+    func testSignOutFailureStillClosesProtectedApplicationState() async {
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = profile
+        repository.signOutError = .offline
+        let store = AccountStore(repository: repository)
+        await store.start()
+
+        let didCompleteSignOut = await store.signOut()
+
+        XCTAssertFalse(didCompleteSignOut)
+        XCTAssertEqual(repository.signOutCallCount, 1)
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertEqual(store.notice?.title, "You appear to be offline")
+    }
+
+    func testAppleNonceIsCryptographicallySizedAndURLSafe() throws {
+        let first = try AppleAuthenticationNonce.make()
+        let second = try AppleAuthenticationNonce.make()
+
+        XCTAssertEqual(Data(base64URLEncoded: first)?.count, 32)
+        XCTAssertEqual(Data(base64URLEncoded: second)?.count, 32)
+        XCTAssertNotEqual(first, second)
+        XCTAssertNil(first.range(of: #"[^A-Za-z0-9_-]"#, options: .regularExpression))
+    }
+
     func testSessionExpirationEventSignsOutWithoutTouchingLocalState() async {
         let repository = FakeAccountRepository()
         repository.restoredProfile = profile
@@ -325,6 +350,7 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     var signInDelay: Duration?
     var signUpResult: AccountSignUpResult?
     var updatedProfile: UserProfile?
+    var signOutError: AccountRepositoryError?
     private(set) var lastSignInEmail: String?
     private(set) var lastDisplayName: String?
     private(set) var lastPasswordResetEmail: String?
@@ -386,6 +412,7 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
 
     func signOut() async throws {
         signOutCallCount += 1
+        if let signOutError { throw signOutError }
     }
 
     func requestPasswordReset(email: String) async throws {
@@ -414,5 +441,15 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
 
     private func profile(for email: String) -> UserProfile {
         UserProfile(id: UUID(), email: email, displayName: nil, isEmailVerified: true)
+    }
+}
+
+private extension Data {
+    init?(base64URLEncoded value: String) {
+        var base64 = value
+            .replacingOccurrences(of: "-", with: "+")
+            .replacingOccurrences(of: "_", with: "/")
+        base64 += String(repeating: "=", count: (4 - base64.count % 4) % 4)
+        self.init(base64Encoded: base64)
     }
 }

@@ -48,21 +48,11 @@ final class AppContainer {
         if let injectedAccountRepository {
             resolvedAccountRepository = injectedAccountRepository
         } else {
-            #if DEBUG
-            if ProcessInfo.processInfo.arguments.contains("-ui-test-authentication") {
-                resolvedAccountRepository = UITestAccountRepository()
-            } else if let configuration = SupabaseConfiguration.load() {
-                resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
-            } else {
-                resolvedAccountRepository = UnavailableAccountRepository()
-            }
-            #else
             if let configuration = SupabaseConfiguration.load() {
                 resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
             } else {
                 resolvedAccountRepository = UnavailableAccountRepository()
             }
-            #endif
         }
         accountRepository = resolvedAccountRepository
         accountStore = AccountStore(repository: resolvedAccountRepository)
