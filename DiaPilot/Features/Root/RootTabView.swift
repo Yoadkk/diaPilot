@@ -3,6 +3,7 @@ import SwiftUI
 struct RootTabView: View {
     let store: MedicationStore
     let accountStore: AccountStore
+    let deepLinkRouter: DiaPilotDeepLinkRouter
 
     var body: some View {
         @Bindable var accountStore = accountStore
@@ -39,10 +40,18 @@ struct RootTabView: View {
         }) {
             DeviceVisualValidationView(store: store)
         } else {
-            ProtectedTabView(store: store, accountStore: accountStore)
+            ProtectedTabView(
+                store: store,
+                accountStore: accountStore,
+                deepLinkRouter: deepLinkRouter
+            )
         }
         #else
-        ProtectedTabView(store: store, accountStore: accountStore)
+        ProtectedTabView(
+            store: store,
+            accountStore: accountStore,
+            deepLinkRouter: deepLinkRouter
+        )
         #endif
     }
 
@@ -84,29 +93,73 @@ private struct AuthenticationSessionErrorView: View {
 private struct ProtectedTabView: View {
     let store: MedicationStore
     let accountStore: AccountStore
+    let deepLinkRouter: DiaPilotDeepLinkRouter
+    @State private var selectedTab = AppTab.home
+    @State private var presentedDeepLink: DiaPilotDeepLink?
 
     var body: some View {
         Group {
             if #available(iOS 18.0, *) {
-                TabView {
-                    Tab("Home", systemImage: "house.fill") { HomeView(store: store) }
-                    Tab("Log", systemImage: "list.clipboard.fill") { MedicationLogView(store: store) }
-                    Tab("Profile", systemImage: "person.crop.circle.fill") {
+                TabView(selection: $selectedTab) {
+                    Tab("Home", systemImage: "house.fill", value: .home) { HomeView(store: store) }
+                    Tab("Log", systemImage: "list.clipboard.fill", value: .log) {
+                        MedicationLogView(store: store)
+                    }
+                    Tab("Profile", systemImage: "person.crop.circle.fill", value: .profile) {
                         ProfileView(accountStore: accountStore)
                     }
                 }
             } else {
-                TabView {
+                TabView(selection: $selectedTab) {
                     HomeView(store: store)
                         .tabItem { Label("Home", systemImage: "house.fill") }
+                        .tag(AppTab.home)
                     MedicationLogView(store: store)
                         .tabItem { Label("Log", systemImage: "list.clipboard.fill") }
+                        .tag(AppTab.log)
                     ProfileView(accountStore: accountStore)
                         .tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
+                        .tag(AppTab.profile)
                 }
             }
         }
+        .onChange(of: deepLinkRouter.pendingDeepLink, initial: true) {
+            presentPendingDeepLink()
+        }
+        .sheet(item: $presentedDeepLink) { deepLink in
+            switch deepLink {
+            case .home:
+                EmptyView()
+            case let .medication(id):
+                NavigationStack {
+                    MedicationDetailView(medicationID: id, store: store)
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button("Done") { presentedDeepLink = nil }
+                            }
+                        }
+                }
+            case let .quickLog(id):
+                LogUseView(medicationID: id, store: store)
+            case .addMedication:
+                AddMedicationFlow(store: store)
+            }
+        }
     }
+
+    private func presentPendingDeepLink() {
+        guard let deepLink = deepLinkRouter.consumePendingDeepLink() else { return }
+        selectedTab = .home
+        if deepLink != .home {
+            presentedDeepLink = deepLink
+        }
+    }
+}
+
+private enum AppTab: Hashable {
+    case home
+    case log
+    case profile
 }
 
 private struct AuthenticationResolvingView: View {

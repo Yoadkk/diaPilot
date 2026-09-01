@@ -349,12 +349,19 @@ final class AccountStoreTests: XCTestCase {
             isEmailVerified: true
         )
         let repository = FakeAccountRepository()
-        let container = try AppContainer(inMemory: true, accountRepository: repository)
+        let widgetWriter = RecordingMedicationWidgetSnapshotWriter()
+        let container = try AppContainer(
+            inMemory: true,
+            accountRepository: repository,
+            widgetSnapshotWriter: widgetWriter
+        )
         await container.accountStore.start()
 
         repository.signInProfile = userA
         let userASignedIn = await container.accountStore.signIn(email: userA.email, password: "secret")
         XCTAssertTrue(userASignedIn)
+        XCTAssertEqual(widgetWriter.snapshot?.ownerID, userA.id)
+        XCTAssertTrue(widgetWriter.snapshot?.medications.isEmpty == true)
         let productA = try XCTUnwrap(
             container.medicationStore.catalogResults(matching: "Lantus").first
         )
@@ -381,12 +388,15 @@ final class AccountStoreTests: XCTestCase {
         )
         XCTAssertEqual(container.medicationStore.activeMedications.count, 1)
         XCTAssertEqual(container.medicationStore.recentLogs.count, 1)
+        XCTAssertEqual(widgetWriter.snapshot?.ownerID, userA.id)
+        XCTAssertEqual(widgetWriter.snapshot?.medications.map(\.medicationID), [userAMedicationID])
 
         let userASignedOut = await container.accountStore.signOut()
         XCTAssertTrue(userASignedOut)
         XCTAssertTrue(container.medicationStore.activeMedications.isEmpty)
         XCTAssertTrue(container.medicationStore.medicationInstances.isEmpty)
         XCTAssertTrue(container.medicationStore.recentLogs.isEmpty)
+        XCTAssertNil(widgetWriter.snapshot)
 
         repository.signInProfile = userB
         let userBSignedIn = await container.accountStore.signIn(email: userB.email, password: "secret")
@@ -394,6 +404,8 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertTrue(container.medicationStore.activeMedications.isEmpty)
         XCTAssertTrue(container.medicationStore.medicationInstances.isEmpty)
         XCTAssertTrue(container.medicationStore.recentLogs.isEmpty)
+        XCTAssertEqual(widgetWriter.snapshot?.ownerID, userB.id)
+        XCTAssertTrue(widgetWriter.snapshot?.medications.isEmpty == true)
 
         let productB = try XCTUnwrap(
             container.medicationStore.catalogResults(matching: "Toujeo").first
@@ -414,6 +426,9 @@ final class AccountStoreTests: XCTestCase {
         )
         let userBMedicationID = try XCTUnwrap(container.medicationStore.activeMedications.first?.id)
         XCTAssertNotEqual(userBMedicationID, userAMedicationID)
+        XCTAssertEqual(widgetWriter.snapshot?.ownerID, userB.id)
+        XCTAssertEqual(widgetWriter.snapshot?.medications.map(\.medicationID), [userBMedicationID])
+        XCTAssertFalse(widgetWriter.snapshot?.medications.contains { $0.medicationID == userAMedicationID } ?? true)
 
         let userBSignedOut = await container.accountStore.signOut()
         XCTAssertTrue(userBSignedOut)
@@ -423,6 +438,9 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertEqual(container.medicationStore.activeMedications.map(\.id), [userAMedicationID])
         XCTAssertEqual(container.medicationStore.recentLogs.count, 1)
         XCTAssertFalse(container.medicationStore.activeMedications.contains { $0.id == userBMedicationID })
+        XCTAssertEqual(widgetWriter.snapshot?.ownerID, userA.id)
+        XCTAssertEqual(widgetWriter.snapshot?.medications.map(\.medicationID), [userAMedicationID])
+        XCTAssertFalse(widgetWriter.snapshot?.medications.contains { $0.medicationID == userBMedicationID } ?? true)
 
         let records = try container.modelContainer.mainContext.fetch(
             FetchDescriptor<MedicationRecord>()
@@ -432,6 +450,19 @@ final class AccountStoreTests: XCTestCase {
 
     private func allowEventDelivery() async {
         for _ in 0..<20 { await Task.yield() }
+    }
+}
+
+@MainActor
+private final class RecordingMedicationWidgetSnapshotWriter: MedicationWidgetSnapshotWriting {
+    private(set) var snapshot: MedicationWidgetSnapshot?
+
+    func publish(_ snapshot: MedicationWidgetSnapshot) {
+        self.snapshot = snapshot
+    }
+
+    func clear() {
+        snapshot = nil
     }
 }
 

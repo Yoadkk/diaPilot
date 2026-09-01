@@ -8,10 +8,12 @@ final class AppContainer {
     let medicationStore: MedicationStore
     let accountRepository: any AccountRepository
     let accountStore: AccountStore
+    let deepLinkRouter: DiaPilotDeepLinkRouter
 
     init(
         inMemory: Bool = false,
-        accountRepository injectedAccountRepository: (any AccountRepository)? = nil
+        accountRepository injectedAccountRepository: (any AccountRepository)? = nil,
+        widgetSnapshotWriter injectedWidgetSnapshotWriter: (any MedicationWidgetSnapshotWriting)? = nil
     ) throws {
         let schema = Schema([
             MedicationRecord.self,
@@ -32,10 +34,16 @@ final class AppContainer {
         modelContainer = container
         let repository = SwiftDataMedicationRepository(modelContainer: container)
         medicationRepository = repository
+        let widgetSnapshotWriter = injectedWidgetSnapshotWriter
+            ?? (inMemory
+                ? NoopMedicationWidgetSnapshotWriter()
+                : SharedMedicationWidgetSnapshotWriter())
         medicationStore = MedicationStore(
             repository: repository,
-            catalog: try MedicationCatalog.bundled()
+            catalog: try MedicationCatalog.bundled(),
+            widgetSnapshotWriter: widgetSnapshotWriter
         )
+        deepLinkRouter = DiaPilotDeepLinkRouter()
 
         let resolvedAccountRepository: any AccountRepository
         if let injectedAccountRepository {

@@ -59,6 +59,7 @@ enum MedicationActionError: LocalizedError, Equatable {
 final class MedicationStore: AuthenticatedUserDataSession {
     private let repository: any MedicationRepository
     private let catalog: MedicationCatalog
+    private let widgetSnapshotWriter: any MedicationWidgetSnapshotWriting
     private var ownerID: UUID?
     private var sessionRevision = 0
 
@@ -71,15 +72,18 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     init(
         repository: any MedicationRepository,
-        catalog: MedicationCatalog
+        catalog: MedicationCatalog,
+        widgetSnapshotWriter: any MedicationWidgetSnapshotWriting = NoopMedicationWidgetSnapshotWriter()
     ) {
         self.repository = repository
         self.catalog = catalog
+        self.widgetSnapshotWriter = widgetSnapshotWriter
     }
 
     func activate(userID: UUID) async throws {
         sessionRevision += 1
         let revision = sessionRevision
+        widgetSnapshotWriter.clear()
         ownerID = userID
         clearVisibleData()
         isLoading = true
@@ -101,6 +105,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         ownerID = nil
         isLoading = false
         clearVisibleData()
+        widgetSnapshotWriter.clear()
     }
 
     func catalogResults(matching query: String) -> [CatalogMedicationPresentation] {
@@ -411,6 +416,13 @@ final class MedicationStore: AuthenticatedUserDataSession {
             .flatMap(\.logs)
             .sorted { $0.timestamp > $1.timestamp }
         errorMessage = nil
+        widgetSnapshotWriter.publish(
+            MedicationWidgetSnapshotBuilder.makeSnapshot(
+                ownerID: ownerID,
+                medications: activeMedications,
+                visualResolver: catalog.visualResolver
+            )
+        )
     }
 
     private func clearVisibleData() {

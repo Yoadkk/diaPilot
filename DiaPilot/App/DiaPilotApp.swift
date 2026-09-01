@@ -17,14 +17,19 @@ struct DiaPilotApp: App {
         WindowGroup {
             RootTabView(
                 store: container.medicationStore,
-                accountStore: container.accountStore
+                accountStore: container.accountStore,
+                deepLinkRouter: container.deepLinkRouter
             )
             #if DEBUG
             .preferredColorScheme(
                 ProcessInfo.processInfo.arguments.contains("-ui-test-dark-mode") ? .dark : nil
             )
             #endif
-            .onOpenURL { container.accountStore.handleIncomingURL($0) }
+            .onOpenURL { url in
+                if !container.deepLinkRouter.handle(url) {
+                    container.accountStore.handleIncomingURL(url)
+                }
+            }
         }
         .modelContainer(container.modelContainer)
     }

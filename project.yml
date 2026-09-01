@@ -37,6 +37,8 @@ targets:
     dependencies:
       - package: Supabase
         product: Supabase
+      - target: DiaPilotWidgets
+        embed: true
     scheme:
       testTargets:
         - DiaPilotTests
@@ -64,3 +66,27 @@ targets:
         PRODUCT_BUNDLE_IDENTIFIER: com.diapilot.uitests
         GENERATE_INFOPLIST_FILE: YES
         TEST_TARGET_NAME: DiaPilot
+  DiaPilotWidgets:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: DiaPilotWidgets
+        excludes:
+          - Info.plist
+          - DiaPilotWidgets.entitlements
+      - path: DiaPilot/WidgetSupport/MedicationWidgetSnapshot.swift
+      - path: DiaPilot/WidgetSupport/MedicationWidgetSnapshotStore.swift
+      - path: DiaPilot/WidgetSupport/DiaPilotDeepLink.swift
+      - path: DiaPilot/Resources/DeviceAssets.xcassets
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.diapilot.app.widgets
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: DiaPilotWidgets/Info.plist
+        CODE_SIGN_ENTITLEMENTS: DiaPilotWidgets/DiaPilotWidgets.entitlements
+        CODE_SIGN_STYLE: Automatic
+        DEVELOPMENT_TEAM: SL9XCT78LD
+        APPLICATION_EXTENSION_API_ONLY: YES
+        SKIP_INSTALL: YES
+        TARGETED_DEVICE_FAMILY: 1

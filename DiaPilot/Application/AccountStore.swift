@@ -44,6 +44,10 @@ final class AccountStore {
         guard !hasStarted else { return }
         hasStarted = true
 
+        // Fail closed while the persisted Supabase session is being resolved.
+        // A successful restoration immediately republishes this user's snapshot.
+        userDataSession?.deactivate()
+
         let events = await repository.authStateChanges()
         eventTask = Task { [weak self] in
             for await event in events {
