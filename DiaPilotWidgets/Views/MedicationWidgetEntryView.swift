@@ -3,11 +3,18 @@ import UIKit
 import WidgetKit
 
 enum WidgetPalette {
-    static let teal = Color(red: 0.00, green: 0.56, blue: 0.49)
+    static let appPrimary = Color(
+        light: Color(red: 0.08, green: 0.43, blue: 0.96),
+        dark: Color(red: 0.30, green: 0.56, blue: 1.00)
+    )
+    static let appPrimarySoft = Color(
+        light: Color(red: 0.89, green: 0.94, blue: 1.00),
+        dark: Color(red: 0.10, green: 0.21, blue: 0.38)
+    )
     static let orange = Color(red: 0.95, green: 0.52, blue: 0.12)
-    static let canvas = Color(
-        light: Color(red: 0.975, green: 0.968, blue: 0.946),
-        dark: Color(red: 0.055, green: 0.055, blue: 0.052)
+    static let appBackground = Color(
+        light: Color(red: 0.965, green: 0.973, blue: 0.988),
+        dark: Color(red: 0.065, green: 0.070, blue: 0.082)
     )
 }
 
@@ -40,7 +47,7 @@ struct MedicationWidgetEntryView: View {
         }
         .containerBackground(for: .widget) {
             if family == .systemSmall || family == .systemMedium {
-                WidgetPalette.canvas
+                WidgetPalette.appBackground
             } else {
                 Color.clear
             }
@@ -53,7 +60,11 @@ struct MedicationWidgetEntryView: View {
         case .systemSmall:
             SmallMedicationWidgetView(item: snapshot.medications[0], date: entry.date)
         case .systemMedium:
-            MediumMedicationWidgetView(items: Array(snapshot.medications.prefix(3)), date: entry.date)
+            MediumMedicationWidgetView(
+                items: Array(snapshot.medications.prefix(3)),
+                totalCount: snapshot.medications.count,
+                date: entry.date
+            )
         case .accessoryCircular:
             AccessoryCircularMedicationView(item: snapshot.medications[0])
         case .accessoryRectangular:
@@ -93,7 +104,7 @@ private struct SmallMedicationWidgetView: View {
                     Spacer(minLength: 0)
                 }
                 .font(.caption.weight(.semibold))
-                .foregroundStyle(WidgetPalette.teal)
+                .foregroundStyle(WidgetPalette.appPrimary)
             }
             .accessibilityLabel(item.isLoggable ? "Log \(item.displayName) dose" : "View \(item.displayName)")
         }
@@ -112,6 +123,7 @@ private struct SmallMedicationWidgetView: View {
 
 private struct MediumMedicationWidgetView: View {
     let items: [MedicationWidgetItem]
+    let totalCount: Int
     let date: Date
 
     var body: some View {
@@ -119,11 +131,17 @@ private struct MediumMedicationWidgetView: View {
             HStack {
                 BrandHeader()
                 Spacer(minLength: 8)
+                if totalCount > items.count {
+                    Text("+\(totalCount - items.count)")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.secondary)
+                        .accessibilityLabel("\(totalCount - items.count) more medications")
+                }
                 if let firstLoggable = items.first(where: \.isLoggable) {
                     Link(destination: DiaPilotDeepLink.quickLog(firstLoggable.medicationID).url) {
                         Label("Log", systemImage: "plus.circle.fill")
                             .font(.caption.weight(.semibold))
-                            .foregroundStyle(WidgetPalette.teal)
+                            .foregroundStyle(WidgetPalette.appPrimary)
                     }
                     .accessibilityLabel("Log \(firstLoggable.displayName) dose")
                 }
@@ -159,7 +177,12 @@ private struct MediumMedicationWidgetView: View {
     }
 
     private func statusText(for item: MedicationWidgetItem) -> String {
-        item.currentItemFinished ? "Current item finished" : item.expiration(at: date).fullText
+        if item.currentItemFinished { return "Current item finished" }
+        let expiration = item.expiration(at: date).conciseText
+        guard let routine = item.routine?.conciseText(on: date), !routine.isEmpty else {
+            return expiration
+        }
+        return "\(expiration) · \(routine)"
     }
 
     private func statusColor(for item: MedicationWidgetItem) -> Color {
@@ -191,10 +214,10 @@ private struct AccessoryRectangularMedicationView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label(item.displayName, systemImage: "cross.case.fill")
+            Label(item.isLoggable ? "Log Dose" : item.displayName, systemImage: "cross.case.fill")
                 .font(.headline)
                 .lineLimit(1)
-            Text(statusText)
+            Text(item.isLoggable ? "\(item.displayName) · \(scheduleOrStatus)" : statusText)
                 .font(.caption)
                 .lineLimit(1)
         }
@@ -207,6 +230,10 @@ private struct AccessoryRectangularMedicationView: View {
     private var statusText: String {
         item.currentItemFinished ? "Current item finished" : item.expiration(at: date).fullText
     }
+
+    private var scheduleOrStatus: String {
+        item.routine?.conciseText(on: date) ?? statusText
+    }
 }
 
 private struct AccessoryInlineMedicationView: View {
@@ -214,7 +241,7 @@ private struct AccessoryInlineMedicationView: View {
     let date: Date
 
     var body: some View {
-        Label("\(item.displayName) · \(statusText)", systemImage: "cross.case.fill")
+        Label(item.isLoggable ? "Log \(item.displayName)" : "\(item.displayName) · \(statusText)", systemImage: "cross.case.fill")
             .widgetURL(item.primaryDeepLink.url)
             .accessibilityLabel("\(item.displayName), \(statusText)")
     }
@@ -228,8 +255,8 @@ private struct BrandHeader: View {
     var body: some View {
         HStack(spacing: 5) {
             Image(systemName: "cross.case.fill")
-                .foregroundStyle(WidgetPalette.teal)
-            Text("DiaPilot")
+                .foregroundStyle(WidgetPalette.appPrimary)
+            Text("diaPilot")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.primary)
         }
@@ -252,20 +279,20 @@ private struct OpenDiaPilotWidgetView: View {
                 }
             case .accessoryRectangular:
                 VStack(alignment: .leading) {
-                    Text("DiaPilot").font(.headline)
+                    Text("diaPilot").font(.headline)
                     Text("Open to view medications").font(.caption)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             case .accessoryInline:
-                Label("DiaPilot · Open to view", systemImage: "cross.case.fill")
+                Label("diaPilot · Open to view", systemImage: "cross.case.fill")
             default:
                 VStack(alignment: .leading, spacing: 10) {
                     BrandHeader()
                     Spacer()
                     Image(systemName: "lock.shield.fill")
                         .font(.title)
-                        .foregroundStyle(WidgetPalette.teal)
-                    Text("Open DiaPilot")
+                        .foregroundStyle(WidgetPalette.appPrimary)
+                    Text("Open diaPilot")
                         .font(.headline)
                     Text("Sign in or refresh your medication status.")
                         .font(.caption)
@@ -276,7 +303,7 @@ private struct OpenDiaPilotWidgetView: View {
             }
         }
         .widgetURL(DiaPilotDeepLink.home.url)
-        .accessibilityLabel("Open DiaPilot to view medications")
+        .accessibilityLabel("Open diaPilot to view medications")
     }
 }
 
@@ -296,21 +323,21 @@ private struct EmptyMedicationWidgetView: View {
             case .accessoryRectangular:
                 VStack(alignment: .leading) {
                     Text("No active medications").font(.headline)
-                    Text("Open DiaPilot to add one").font(.caption)
+                    Text("Open diaPilot to add one").font(.caption)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             case .accessoryInline:
-                Label("DiaPilot · Add medication", systemImage: "plus.circle.fill")
+                Label("diaPilot · Add medication", systemImage: "plus.circle.fill")
             default:
                 VStack(alignment: .leading, spacing: 9) {
                     BrandHeader()
                     Spacer()
                     Image(systemName: "plus.circle.fill")
                         .font(.title)
-                        .foregroundStyle(WidgetPalette.teal)
+                        .foregroundStyle(WidgetPalette.appPrimary)
                     Text("No active medications")
                         .font(.headline)
-                    Text("Open DiaPilot to add one.")
+                    Text("Open diaPilot to add one.")
                         .font(.caption)
                         .foregroundStyle(.secondary)
                     Spacer()
@@ -318,7 +345,7 @@ private struct EmptyMedicationWidgetView: View {
             }
         }
         .widgetURL(DiaPilotDeepLink.addMedication.url)
-        .accessibilityLabel("No active medications. Open DiaPilot to add one.")
+        .accessibilityLabel("No active medications. Open diaPilot to add one.")
     }
 }
 
@@ -326,7 +353,7 @@ private extension MedicationWidgetExpiration {
     var statusColor: Color {
         switch kind {
         case .unknown: .secondary
-        case .daysRemaining: (daysRemaining ?? 0) <= 7 ? WidgetPalette.orange : WidgetPalette.teal
+        case .daysRemaining: (daysRemaining ?? 0) <= 7 ? WidgetPalette.orange : WidgetPalette.appPrimary
         case .expiresToday: WidgetPalette.orange
         case .expired: .red
         }

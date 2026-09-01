@@ -9,7 +9,7 @@ struct UserProfile: Equatable, Sendable {
     var preferredName: String {
         displayName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
             ?? email.split(separator: "@").first.map(String.init)
-            ?? "DiaPilot user"
+            ?? "diaPilot user"
     }
 }
 

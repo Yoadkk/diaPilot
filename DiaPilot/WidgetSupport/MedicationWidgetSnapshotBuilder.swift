@@ -26,7 +26,8 @@ enum MedicationWidgetSnapshotBuilder {
                     for: overview,
                     generatedAt: generatedAt,
                     calendar: calendar
-                )
+                ),
+                routine: overview.medication.schedule.flatMap(widgetRoutine(from:))
             )
         }
         return MedicationWidgetSnapshot(
@@ -116,5 +117,14 @@ enum MedicationWidgetSnapshotBuilder {
         case .oral: .oral
         case .medication: .medication
         }
+    }
+
+    private static func widgetRoutine(from schedule: MedicationSchedule) -> MedicationWidgetRoutine? {
+        guard let minutes = schedule.minutesOfDay.sorted().first else { return nil }
+        return MedicationWidgetRoutine(
+            frequency: schedule.frequency == .daily ? .daily : .weekly,
+            minutesOfDay: minutes,
+            weekday: schedule.weekday
+        )
     }
 }

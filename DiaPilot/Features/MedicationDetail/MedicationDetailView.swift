@@ -25,7 +25,7 @@ struct MedicationDetailView: View {
                                 presentedSheet = .replacement
                             }
                             .buttonStyle(.borderedProminent)
-                            .tint(DiaPilotStyle.teal)
+                            .tint(DiaPilotStyle.appPrimary)
                             .controlSize(.large)
                             .frame(maxWidth: .infinity)
                             .accessibilityIdentifier("start-replacement")
@@ -48,7 +48,7 @@ struct MedicationDetailView: View {
                     .padding(.top, 10)
                     .padding(.bottom, 24)
                 }
-                .background(DiaPilotStyle.canvas)
+                .background(DiaPilotStyle.appBackground)
                 .navigationTitle(item.medication.name)
                 .navigationBarTitleDisplayMode(.inline)
                 .toolbar {
@@ -67,7 +67,7 @@ struct MedicationDetailView: View {
                                 .frame(maxWidth: .infinity)
                         }
                             .buttonStyle(.borderedProminent)
-                            .tint(DiaPilotStyle.teal)
+                            .tint(DiaPilotStyle.appPrimary)
                             .controlSize(.large)
                             .frame(maxWidth: .infinity)
                             .padding(.horizontal, 18)
@@ -416,7 +416,7 @@ struct MedicationInstanceDetailView: View {
                     .padding(.horizontal, 18)
                     .padding(.vertical, 10)
                 }
-                .background(DiaPilotStyle.canvas)
+                .background(DiaPilotStyle.appBackground)
                 .navigationTitle("Medication History")
                 .navigationBarTitleDisplayMode(.inline)
                 .overlay { if isDeleting { ProgressView("Deleting archived pen") } }
@@ -490,7 +490,7 @@ private struct InstanceLifecycleLabel: View {
 
     private var color: Color {
         instance.lifecycleState == .active && instance.homePresentationState(on: .now) != .expired
-            ? DiaPilotStyle.teal
+            ? DiaPilotStyle.appPrimary
             : .secondary
     }
 }

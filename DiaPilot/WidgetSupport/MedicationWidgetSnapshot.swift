@@ -4,7 +4,7 @@ enum MedicationWidgetConstants {
     static let appGroupIdentifier = "group.com.diapilot.app"
     static let widgetKind = "MedicationStatusWidget"
     static let snapshotFilename = "medication-widget-snapshot.json"
-    static let snapshotSchemaVersion = 1
+    static let snapshotSchemaVersion = 2
 }
 
 struct MedicationWidgetSnapshot: Codable, Equatable, Sendable {
@@ -56,6 +56,7 @@ struct MedicationWidgetItem: Codable, Equatable, Identifiable, Sendable {
     let currentItemFinished: Bool
     let isLoggable: Bool
     let expirationTimeline: [MedicationWidgetExpirationPoint]
+    var routine: MedicationWidgetRoutine? = nil
 
     func expiration(at date: Date) -> MedicationWidgetExpiration {
         expirationTimeline.last(where: { $0.effectiveFrom <= date })?.presentation
@@ -72,6 +73,34 @@ struct MedicationWidgetItem: Codable, Equatable, Identifiable, Sendable {
             && zip(expirationTimeline, expirationTimeline.dropFirst()).allSatisfy {
                 $0.effectiveFrom < $1.effectiveFrom
             }
+    }
+}
+
+struct MedicationWidgetRoutine: Codable, Equatable, Sendable {
+    enum Frequency: String, Codable, Sendable {
+        case daily
+        case weekly
+    }
+
+    let frequency: Frequency
+    let minutesOfDay: Int
+    let weekday: Int?
+
+    func conciseText(on date: Date, calendar: Calendar = .current) -> String {
+        guard let time = calendar.date(
+            bySettingHour: minutesOfDay / 60,
+            minute: minutesOfDay % 60,
+            second: 0,
+            of: date
+        ) else { return "" }
+        let timeText = time.formatted(date: .omitted, time: .shortened)
+        switch frequency {
+        case .daily:
+            return "Daily · \(timeText)"
+        case .weekly:
+            guard let weekday, (1...7).contains(weekday) else { return timeText }
+            return "\(calendar.shortWeekdaySymbols[weekday - 1]) · \(timeText)"
+        }
     }
 }
 

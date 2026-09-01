@@ -8,8 +8,8 @@ struct MedicationStatusWidget: Widget {
         StaticConfiguration(kind: kind, provider: MedicationTimelineProvider()) { entry in
             MedicationWidgetEntryView(entry: entry)
         }
-        .configurationDisplayName("Medication Status")
-        .description("See active medication and expiration status, then jump straight to logging.")
+        .configurationDisplayName("diaPilot Medication")
+        .description("See up to three medications and open Quick Log for the most relevant one.")
         .supportedFamilies([
             .systemSmall,
             .systemMedium,

@@ -45,7 +45,7 @@ struct AuthenticationFlowView: View {
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationTitle(title)
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -56,7 +56,7 @@ struct AuthenticationFlowView: View {
             }
             .interactiveDismissDisabled(accountStore.isSubmitting)
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .onAppear { configureUITestFieldsIfNeeded() }
     }
 
@@ -132,7 +132,7 @@ struct AuthenticationFlowView: View {
                     if await accountStore.requestPasswordReset(email: email) { dismiss() }
                 }
             } footer: {
-                Text("The email link returns to DiaPilot so you can choose a new password.")
+                Text("The email link returns to diaPilot so you can choose a new password.")
             }
         }
     }
@@ -241,7 +241,7 @@ struct AuthenticationGateView: View {
                     VStack(spacing: 16) {
                         DiaPilotBrandMark()
                         VStack(spacing: 8) {
-                            Text("DiaPilot")
+                            Text(AppBrand.name)
                                 .font(.largeTitle.bold())
                             Text("Medication tracking that stays clear, calm, and close at hand.")
                                 .font(.body)
@@ -306,13 +306,13 @@ struct AuthenticationGateView: View {
                     VStack(spacing: 12) {
                         Button("Sign In with Email") { presentedMode = .signIn }
                             .buttonStyle(.borderedProminent)
-                            .tint(DiaPilotStyle.teal)
+                            .tint(DiaPilotStyle.appPrimary)
                             .controlSize(.large)
                             .frame(maxWidth: .infinity)
                             .accessibilityIdentifier("auth-email-sign-in")
                         Button("Create Account with Email") { presentedMode = .signUp }
                             .buttonStyle(.bordered)
-                            .tint(DiaPilotStyle.teal)
+                            .tint(DiaPilotStyle.appPrimary)
                             .controlSize(.large)
                             .frame(maxWidth: .infinity)
                             .accessibilityIdentifier("auth-email-sign-up")
@@ -334,7 +334,7 @@ struct AuthenticationGateView: View {
                 .padding(.vertical, 24)
                 .frame(maxWidth: .infinity)
             }
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .accessibilityIdentifier("authentication-gate")
         }
         .sheet(item: $presentedMode) { mode in
@@ -376,8 +376,8 @@ struct DiaPilotBrandMark: View {
             .font(.system(size: size * 0.46, weight: .semibold))
             .foregroundStyle(.white)
             .frame(width: size, height: size)
-            .background(DiaPilotStyle.teal.gradient, in: .rect(cornerRadius: size * 0.28))
-            .shadow(color: DiaPilotStyle.teal.opacity(0.22), radius: 14, y: 7)
+            .background(DiaPilotStyle.appPrimary.gradient, in: .rect(cornerRadius: size * 0.28))
+            .shadow(color: DiaPilotStyle.appPrimary.opacity(0.22), radius: 14, y: 7)
             .accessibilityHidden(true)
     }
 }

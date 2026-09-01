@@ -56,7 +56,7 @@ struct PasswordRecoveryView: View {
             .navigationBarTitleDisplayMode(.inline)
             .interactiveDismissDisabled()
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .alert(item: $accountStore.notice) { notice in
             Alert(
                 title: Text(notice.title),

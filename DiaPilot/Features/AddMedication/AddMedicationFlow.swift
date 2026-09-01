@@ -18,7 +18,7 @@ struct AddMedicationFlow: View {
                     .toolbar { setupToolbar }
             }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .interactiveDismissDisabled(model.isSaving)
         .alert("Medication wasn’t added", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
@@ -59,7 +59,17 @@ struct AddMedicationFlow: View {
         model.isSaving = true
         defer { model.isSaving = false }
         do {
-            try await store.addMedication(model.makeInput())
+            var input = try model.makeInput()
+            if input.reminderEnabled {
+                if !(await store.requestReminderAuthorization()) {
+                    model.reminderEnabled = false
+                    input = try model.makeInput()
+                }
+            } else if input.printedExpirationDate != nil || input.afterOpeningLifetimeDays != nil {
+                // Asking while the user saves expiration details keeps the system prompt contextual.
+                _ = await store.requestReminderAuthorization()
+            }
+            try await store.addMedication(input)
             dismiss()
         } catch {
             model.errorMessage = (error as? LocalizedError)?.errorDescription
@@ -95,7 +105,7 @@ private struct CatalogSearchStep: View {
         }
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
-        .background(DiaPilotStyle.canvas)
+        .background(DiaPilotStyle.appBackground)
         .searchable(text: $model.query, prompt: "Brand, ingredient, or presentation")
         .overlay {
             if results.isEmpty {
@@ -147,6 +157,7 @@ private struct MedicationSetupStep: View {
     @Bindable var model: AddMedicationFormModel
     let store: MedicationStore
     @FocusState private var focusedField: Field?
+    @State private var showsNotificationPermissionAlert = false
 
     private enum Field: Hashable { case amount, lifetime, quantity }
 
@@ -160,7 +171,7 @@ private struct MedicationSetupStep: View {
             safetySection
         }
         .scrollContentBackground(.hidden)
-        .background(DiaPilotStyle.canvas)
+        .background(DiaPilotStyle.appBackground)
         .disabled(model.isSaving)
         .overlay {
             if model.isSaving { ProgressView("Adding medication") }
@@ -204,7 +215,7 @@ private struct MedicationSetupStep: View {
         } header: {
             Text("Quick Log Default")
         } footer: {
-            Text("This is only a logging shortcut you enter. DiaPilot does not recommend a dose.")
+            Text("This is only a logging shortcut you enter. diaPilot does not recommend a dose.")
         }
     }
 
@@ -229,7 +240,7 @@ private struct MedicationSetupStep: View {
         } header: {
             Text("Current Device or Package")
         } footer: {
-            Text("Use the package or pharmacy label. When two expiration dates apply, DiaPilot displays the earlier one.")
+            Text("Use the package or pharmacy label. When two expiration dates apply, diaPilot uses the earlier one and can alert you one day before.")
         }
     }
 
@@ -244,7 +255,7 @@ private struct MedicationSetupStep: View {
                 Toggle("Add a regular time", isOn: $model.tracksIntention)
             }
             if model.tracksIntention {
-                Picker("Repeats", selection: $model.scheduleFrequency) {
+                Picker("Frequency", selection: $model.scheduleFrequency) {
                     Text("Daily").tag(ScheduleFrequency.daily)
                     Text("Weekly").tag(ScheduleFrequency.weekly)
                 }
@@ -256,16 +267,33 @@ private struct MedicationSetupStep: View {
                     }
                 }
                 DatePicker("Time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
+                Toggle("Reminder", isOn: $model.reminderEnabled)
+                    .accessibilityHint("Requests notification permission when enabled")
             }
         } header: {
-            Text("Optional Intention")
+            Text("Routine & Reminder")
         } footer: {
             Text(model.usageType == .asNeeded
                  ? "As-needed logs can vary each time and do not create a fixed schedule."
                  : "This is a plan you define for tracking. It is not inferred from catalog dosing information.")
         }
         .onChange(of: model.usageType) {
-            if model.usageType == .asNeeded { model.tracksIntention = false }
+            if model.usageType == .asNeeded {
+                model.tracksIntention = false
+                model.reminderEnabled = false
+            }
+        }
+        .onChange(of: model.tracksIntention) {
+            if !model.tracksIntention { model.reminderEnabled = false }
+        }
+        .onChange(of: model.reminderEnabled) { _, enabled in
+            guard enabled else { return }
+            Task { await requestNotificationAuthorization() }
+        }
+        .alert("Notifications are turned off", isPresented: $showsNotificationPermissionAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Allow notifications in Settings to receive diaPilot medication reminders.")
         }
     }
 
@@ -279,9 +307,17 @@ private struct MedicationSetupStep: View {
 
     private var safetySection: some View {
         Section {
-            Label("DiaPilot records what you report and does not provide dosing advice.", systemImage: "info.circle")
+            Label("diaPilot records what you report and does not provide dosing advice.", systemImage: "info.circle")
                 .font(.footnote)
                 .foregroundStyle(.secondary)
+        }
+    }
+
+    private func requestNotificationAuthorization() async {
+        guard await store.requestReminderAuthorization() else {
+            model.reminderEnabled = false
+            showsNotificationPermissionAlert = true
+            return
         }
     }
 }

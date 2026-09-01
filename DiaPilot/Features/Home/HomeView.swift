@@ -31,7 +31,7 @@ struct HomeView: View {
                 .padding(.top, 10)
                 .padding(.bottom, 32)
             }
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationDestination(for: UUID.self) { id in
                 MedicationDetailView(medicationID: id, store: store)
             }
@@ -130,7 +130,7 @@ private struct QuickAddSheet: View {
             }
             .listStyle(.insetGrouped)
             .scrollContentBackground(.hidden)
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationTitle("Quick Add")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -156,7 +156,7 @@ private struct QuickAddSheet: View {
                     .font(.title3.weight(.semibold))
                     .foregroundStyle(.white)
                     .frame(width: 42, height: 42)
-                    .background(DiaPilotStyle.teal, in: .rect(cornerRadius: 11))
+                    .background(DiaPilotStyle.appPrimary, in: .rect(cornerRadius: 11))
                     .accessibilityHidden(true)
                 VStack(alignment: .leading, spacing: 3) {
                     Text(title)
@@ -196,7 +196,7 @@ private struct HomeHeader: View {
     var body: some View {
         HStack(alignment: .center, spacing: 16) {
             VStack(alignment: .leading, spacing: 5) {
-                Text("Dia Pilot")
+                Text(AppBrand.name)
                     .font(.largeTitle.bold())
                 Text("Stay on track. Live your life.")
                     .font(.subheadline)
@@ -208,8 +208,8 @@ private struct HomeHeader: View {
                     .font(.title2.weight(.medium))
                     .foregroundStyle(.white)
                     .frame(width: 52, height: 52)
-                    .background(DiaPilotStyle.teal, in: .circle)
-                    .shadow(color: DiaPilotStyle.teal.opacity(0.24), radius: 10, y: 5)
+                    .background(DiaPilotStyle.appPrimary, in: .circle)
+                    .shadow(color: DiaPilotStyle.appPrimary.opacity(0.24), radius: 10, y: 5)
             }
             .accessibilityLabel("Quick Add")
             .accessibilityHint("Add a medication or medication log")
@@ -268,7 +268,7 @@ private struct EmptyMedicationView: View {
             }
             Button("Add Medication", systemImage: "plus", action: addAction)
                 .buttonStyle(.borderedProminent)
-                .tint(DiaPilotStyle.teal)
+                .tint(DiaPilotStyle.appPrimary)
                 .controlSize(.large)
                 .accessibilityIdentifier("empty-add-medication")
         }
@@ -329,7 +329,7 @@ private struct MedicationReadinessCard: View {
         return "\(remaining) medication plan\(remaining == 1 ? "" : "s") still in progress."
     }
     private var statusIcon: String { allComplete ? "checkmark" : "list.clipboard.fill" }
-    private var statusColor: Color { allComplete ? DiaPilotStyle.teal : DiaPilotStyle.purple }
+    private var statusColor: Color { allComplete ? DiaPilotStyle.appPrimary : DiaPilotStyle.appAccent }
 }
 
 private struct RecentActivitySection: View {

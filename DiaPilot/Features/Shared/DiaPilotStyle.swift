@@ -2,19 +2,43 @@ import SwiftUI
 import UIKit
 
 enum DiaPilotStyle {
-    static let canvas = Color(uiColor: UIColor { traits in
+    static let appPrimary = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.055, green: 0.055, blue: 0.052, alpha: 1)
-            : UIColor(red: 0.975, green: 0.968, blue: 0.946, alpha: 1)
+            ? UIColor(red: 0.30, green: 0.56, blue: 1.00, alpha: 1)
+            : UIColor(red: 0.08, green: 0.43, blue: 0.96, alpha: 1)
     })
-    static let card = Color(uiColor: UIColor { traits in
+    static let appPrimaryStrong = Color(uiColor: UIColor { traits in
         traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.115, green: 0.115, blue: 0.120, alpha: 1)
-            : UIColor(red: 0.995, green: 0.992, blue: 0.982, alpha: 1)
+            ? UIColor(red: 0.22, green: 0.49, blue: 0.96, alpha: 1)
+            : UIColor(red: 0.00, green: 0.32, blue: 0.86, alpha: 1)
     })
-    static let teal = Color(red: 0.00, green: 0.56, blue: 0.49)
-    static let tealSoft = Color(red: 0.88, green: 0.96, blue: 0.94)
-    static let purple = Color(red: 0.45, green: 0.27, blue: 0.72)
+    static let appPrimarySoft = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.10, green: 0.21, blue: 0.38, alpha: 1)
+            : UIColor(red: 0.89, green: 0.94, blue: 1.00, alpha: 1)
+    })
+    static let appBackground = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.065, green: 0.070, blue: 0.082, alpha: 1)
+            : UIColor(red: 0.965, green: 0.973, blue: 0.988, alpha: 1)
+    })
+    static let appSurface = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.115, green: 0.125, blue: 0.145, alpha: 1)
+            : UIColor.white
+    })
+    static let appSecondarySurface = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.15, green: 0.16, blue: 0.18, alpha: 1)
+            : UIColor(red: 0.92, green: 0.95, blue: 0.98, alpha: 1)
+    })
+    static let appTextPrimary = Color(uiColor: .label)
+    static let appTextSecondary = Color(uiColor: .secondaryLabel)
+    static let appAccent = Color(uiColor: UIColor { traits in
+        traits.userInterfaceStyle == .dark
+            ? UIColor(red: 0.25, green: 0.78, blue: 0.95, alpha: 1)
+            : UIColor(red: 0.00, green: 0.60, blue: 0.86, alpha: 1)
+    })
     static let orange = Color(red: 0.95, green: 0.52, blue: 0.12)
     static let border = Color.primary.opacity(0.075)
 }
@@ -24,7 +48,7 @@ struct DiaPilotCardModifier: ViewModifier {
 
     func body(content: Content) -> some View {
         content
-            .background(DiaPilotStyle.card, in: .rect(cornerRadius: cornerRadius))
+            .background(DiaPilotStyle.appSurface, in: .rect(cornerRadius: cornerRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius)
                     .stroke(DiaPilotStyle.border, lineWidth: 1)
@@ -61,7 +85,7 @@ extension ExpirationPresentation {
     var statusColor: Color {
         switch self {
         case .noKnownExpiration: .secondary
-        case let .daysRemaining(days): days <= 7 ? DiaPilotStyle.orange : DiaPilotStyle.teal
+        case let .daysRemaining(days): days <= 7 ? DiaPilotStyle.orange : DiaPilotStyle.appPrimary
         case .expiresToday: DiaPilotStyle.orange
         case .expired: .red
         }

@@ -45,6 +45,7 @@ enum LocalModelMapper {
             defaultDose: record.defaultDose,
             doseUnit: DoseUnit(rawValue: record.doseUnitRaw),
             schedule: schedule,
+            reminderEnabled: record.reminderEnabled,
             startedAt: record.startedAt,
             createdAt: record.createdAt,
             updatedAt: record.updatedAt,

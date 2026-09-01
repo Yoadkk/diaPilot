@@ -15,6 +15,7 @@ final class AddMedicationFormModel {
     var afterOpeningDaysText = ""
     var initialQuantityText = ""
     var tracksIntention = false
+    var reminderEnabled = false
     var scheduleFrequency: ScheduleFrequency = .daily
     var scheduleWeekday = Calendar.current.component(.weekday, from: .now)
     var scheduleTime = Calendar.current.date(from: DateComponents(hour: 8)) ?? .now
@@ -27,6 +28,7 @@ final class AddMedicationFormModel {
         deliveryMethod = product.availableDeliveryMethods.first ?? .other
         usageType = .other
         tracksIntention = false
+        reminderEnabled = false
         errorMessage = nil
     }
 
@@ -84,6 +86,7 @@ final class AddMedicationFormModel {
             afterOpeningLifetimeDays: deliveryMethod.supportsPhysicalInstances ? lifetime : nil,
             initialQuantity: deliveryMethod.supportsPhysicalInstances ? quantity : nil,
             schedule: schedule,
+            reminderEnabled: reminderEnabled && schedule != nil,
             notes: notes
         )
     }

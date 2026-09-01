@@ -23,7 +23,7 @@ struct ProfileView: View {
                     )
                 }
             }
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationTitle("Profile")
         }
         .sheet(item: $presentedSheet) { sheet in
@@ -33,7 +33,7 @@ struct ProfileView: View {
             }
         }
         .confirmationDialog(
-            "Sign out of DiaPilot?",
+            "Sign out of diaPilot?",
             isPresented: $confirmsSignOut,
             titleVisibility: .visible
         ) {
@@ -71,7 +71,7 @@ private struct SignedInProfileView: View {
                         .font(.title.bold())
                         .foregroundStyle(.white)
                         .frame(width: avatarSize, height: avatarSize)
-                        .background(DiaPilotStyle.teal, in: .circle)
+                        .background(DiaPilotStyle.appPrimary, in: .circle)
                         .accessibilityHidden(true)
                     VStack(alignment: .leading, spacing: 4) {
                         Text(profile.preferredName)

@@ -20,7 +20,7 @@ struct RootTabView: View {
                 AuthenticationSessionErrorView(accountStore: accountStore)
             }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .task { await accountStore.start() }
         .sheet(isPresented: $accountStore.isPasswordRecoveryPresented) {
             PasswordRecoveryView(accountStore: accountStore)
@@ -85,7 +85,7 @@ private struct AuthenticationSessionErrorView: View {
         }
         .padding(24)
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(DiaPilotStyle.canvas)
+        .background(DiaPilotStyle.appBackground)
         .accessibilityIdentifier("auth-session-error")
     }
 }
@@ -166,13 +166,13 @@ private struct AuthenticationResolvingView: View {
     var body: some View {
         VStack(spacing: 18) {
             DiaPilotBrandMark()
-            Text("DiaPilot")
+            Text(AppBrand.name)
                 .font(.largeTitle.bold())
             ProgressView("Checking your account")
                 .foregroundStyle(.secondary)
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
-        .background(DiaPilotStyle.canvas)
+        .background(DiaPilotStyle.appBackground)
         .accessibilityIdentifier("auth-resolving")
     }
 }

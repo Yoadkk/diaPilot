@@ -20,7 +20,7 @@ struct MedicationWidgetArtworkView: View {
                     .resizable()
                     .scaledToFit()
                     .symbolRenderingMode(.hierarchical)
-                    .foregroundStyle(WidgetPalette.teal)
+                    .foregroundStyle(WidgetPalette.appPrimary)
                     .padding(10)
             }
         }

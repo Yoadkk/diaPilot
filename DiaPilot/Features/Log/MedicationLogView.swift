@@ -38,9 +38,9 @@ struct MedicationLogView: View {
                         HStack(spacing: 12) {
                             Image(systemName: "clock.arrow.circlepath")
                                 .font(.title3)
-                                .foregroundStyle(DiaPilotStyle.teal)
+                                .foregroundStyle(DiaPilotStyle.appPrimary)
                                 .frame(width: 38, height: 38)
-                                .background(DiaPilotStyle.tealSoft, in: .circle)
+                                .background(DiaPilotStyle.appPrimarySoft, in: .circle)
                             VStack(alignment: .leading, spacing: 2) {
                                 Text("Previous medications")
                                     .font(.headline)
@@ -65,7 +65,7 @@ struct MedicationLogView: View {
                 .padding(.top, 10)
                 .padding(.bottom, 32)
             }
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationDestination(for: LogItemDestination.self) { destination in
                 switch destination {
                 case let .medication(id): MedicationDetailView(medicationID: id, store: store)
@@ -181,7 +181,7 @@ private struct LogTimelineRow: View {
                 .foregroundStyle(.secondary)
                 .frame(width: 54, alignment: .trailing)
             Circle()
-                .fill(DiaPilotStyle.teal)
+                .fill(DiaPilotStyle.appPrimary)
                 .frame(width: 8, height: 8)
                 .accessibilityHidden(true)
             NavigationLink(value: destination) {
@@ -262,7 +262,7 @@ private struct PreviousMedicationsList: View {
                     }
                 }
                 .scrollContentBackground(.hidden)
-                .background(DiaPilotStyle.canvas)
+                .background(DiaPilotStyle.appBackground)
             }
         }
         .navigationTitle("Previous Medications")

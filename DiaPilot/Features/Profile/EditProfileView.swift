@@ -45,7 +45,7 @@ struct EditProfileView: View {
             .interactiveDismissDisabled(accountStore.isSubmitting)
             .overlay { if accountStore.isSubmitting { ProgressView("Saving profile") } }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .alert(item: $accountStore.notice) { notice in
             Alert(
                 title: Text(notice.title),

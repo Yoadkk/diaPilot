@@ -11,6 +11,7 @@ struct AddMedicationInput: Sendable {
     let afterOpeningLifetimeDays: Int?
     let initialQuantity: Double?
     let schedule: MedicationSchedule?
+    let reminderEnabled: Bool
     let notes: String?
 }
 
@@ -18,6 +19,7 @@ struct MedicationConfigurationInput: Sendable {
     let defaultAmount: Double
     let usageType: MedicationUsageType
     let schedule: MedicationSchedule?
+    let reminderEnabled: Bool
     let printedExpirationDate: Date?
     let afterOpeningLifetimeDays: Int?
     let notes: String?
@@ -60,6 +62,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
     private let repository: any MedicationRepository
     private let catalog: MedicationCatalog
     private let widgetSnapshotWriter: any MedicationWidgetSnapshotWriting
+    private let reminderService: any MedicationReminderServicing
     private var ownerID: UUID?
     private var sessionRevision = 0
 
@@ -73,17 +76,20 @@ final class MedicationStore: AuthenticatedUserDataSession {
     init(
         repository: any MedicationRepository,
         catalog: MedicationCatalog,
-        widgetSnapshotWriter: any MedicationWidgetSnapshotWriting = NoopMedicationWidgetSnapshotWriter()
+        widgetSnapshotWriter: any MedicationWidgetSnapshotWriting = NoopMedicationWidgetSnapshotWriter(),
+        reminderService: any MedicationReminderServicing = NoopMedicationReminderService()
     ) {
         self.repository = repository
         self.catalog = catalog
         self.widgetSnapshotWriter = widgetSnapshotWriter
+        self.reminderService = reminderService
     }
 
     func activate(userID: UUID) async throws {
         sessionRevision += 1
         let revision = sessionRevision
         widgetSnapshotWriter.clear()
+        reminderService.deactivate()
         ownerID = userID
         clearVisibleData()
         isLoading = true
@@ -106,6 +112,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         isLoading = false
         clearVisibleData()
         widgetSnapshotWriter.clear()
+        reminderService.deactivate()
     }
 
     func catalogResults(matching query: String) -> [CatalogMedicationPresentation] {
@@ -141,6 +148,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     func clearError() {
         errorMessage = nil
+    }
+
+    func requestReminderAuthorization() async -> Bool {
+        await reminderService.requestAuthorization()
     }
 
     func visual(for presentation: CatalogMedicationPresentation) -> MedicationVisual {
@@ -182,6 +193,9 @@ final class MedicationStore: AuthenticatedUserDataSession {
         guard input.openedAt <= now else {
             throw MedicationActionError.futureStartDate
         }
+        guard !input.reminderEnabled || input.schedule != nil else {
+            throw MedicationActionError.invalidSchedule
+        }
 
         let medicationID = UUID()
         let medication = Medication(
@@ -193,6 +207,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
             defaultDose: input.defaultAmount,
             doseUnit: input.product.logUnit,
             schedule: input.schedule,
+            reminderEnabled: input.reminderEnabled,
             startedAt: input.openedAt,
             createdAt: now,
             updatedAt: now,
@@ -318,7 +333,8 @@ final class MedicationStore: AuthenticatedUserDataSession {
             throw MedicationActionError.invalidLifetime
         }
         guard input.schedule?.isValid != false,
-              input.usageType != .asNeeded || input.schedule == nil else {
+              input.usageType != .asNeeded || input.schedule == nil,
+              !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule
         }
         guard let overview = medication(id: medicationID) else {
@@ -329,6 +345,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         medication.defaultDose = input.defaultAmount
         medication.usageType = input.usageType
         medication.schedule = input.schedule
+        medication.reminderEnabled = input.reminderEnabled
         medication.notes = input.notes?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         medication.updatedAt = now
 
@@ -422,6 +439,11 @@ final class MedicationStore: AuthenticatedUserDataSession {
                 medications: activeMedications,
                 visualResolver: catalog.visualResolver
             )
+        )
+        await reminderService.reconcile(
+            ownerID: ownerID,
+            medications: activeMedications,
+            now: .now
         )
     }
 

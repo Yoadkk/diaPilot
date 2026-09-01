@@ -71,7 +71,7 @@ struct StartReplacementView: View {
             .disabled(isSaving)
             .overlay { if isSaving { ProgressView("Starting replacement") } }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .alert("Replacement wasn’t started", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { errorMessage = nil }
         } message: {

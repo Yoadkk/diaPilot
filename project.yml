@@ -10,7 +10,7 @@ settings:
     SWIFT_VERSION: "6.0"
     CURRENT_PROJECT_VERSION: 1
     MARKETING_VERSION: 0.1.0
-    DEVELOPMENT_TEAM: ""
+    DEVELOPMENT_TEAM: SL9XCT78LD
 packages:
   Supabase:
     url: https://github.com/supabase/supabase-swift.git
@@ -24,7 +24,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.diapilot.app
-        ASSETCATALOG_COMPILER_APPICON_NAME: ""
+        ASSETCATALOG_COMPILER_APPICON_NAME: "DiaPilot Icon"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: DiaPilot/Resources/Info.plist
         TARGETED_DEVICE_FAMILY: 1

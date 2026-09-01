@@ -149,6 +149,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
                 minutesOfDay: [8 * 60, 20 * 60],
                 weekday: nil
             ),
+            reminderEnabled: true,
             startedAt: startedAt,
             createdAt: timestamp,
             updatedAt: timestamp

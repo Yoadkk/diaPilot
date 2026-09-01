@@ -90,8 +90,8 @@ struct MedicationFallbackArtwork: View {
 
     private var accent: Color {
         switch category {
-        case .pen, .inhaled, .oral, .medication: DiaPilotStyle.teal
-        case .injectable: DiaPilotStyle.purple
+        case .pen, .inhaled, .oral, .medication: DiaPilotStyle.appPrimary
+        case .injectable: DiaPilotStyle.appAccent
         case .infusion, .pump: DiaPilotStyle.orange
         }
     }

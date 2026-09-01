@@ -9,6 +9,9 @@ struct Medication: Identifiable, Codable, Equatable, Sendable {
     var defaultDose: Double
     var doseUnit: DoseUnit
     var schedule: MedicationSchedule?
+    /// The user explicitly opted in to local notifications for this routine.
+    /// Existing scheduled medications default to off so an upgrade never enables alerts silently.
+    var reminderEnabled: Bool = false
     /// User-entered start date. Pens additionally retain their precise opening date on `Pen`.
     var startedAt: Date? = nil
     let createdAt: Date
@@ -129,6 +132,17 @@ struct MedicationSchedule: Codable, Equatable, Sendable {
         return switch frequency {
         case .daily: weekday == nil
         case .weekly: weekday.map { (1...7).contains($0) } == true
+        }
+    }
+}
+
+extension MedicationSchedule {
+    func isExpected(on date: Date, calendar: Calendar = .current) -> Bool {
+        switch frequency {
+        case .daily:
+            true
+        case .weekly:
+            weekday == calendar.component(.weekday, from: date)
         }
     }
 }

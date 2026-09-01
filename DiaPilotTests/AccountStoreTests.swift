@@ -376,6 +376,7 @@ final class AccountStoreTests: XCTestCase {
                 afterOpeningLifetimeDays: 28,
                 initialQuantity: 10,
                 schedule: nil,
+                reminderEnabled: false,
                 notes: nil
             )
         )
@@ -421,6 +422,7 @@ final class AccountStoreTests: XCTestCase {
                 afterOpeningLifetimeDays: 42,
                 initialQuantity: 20,
                 schedule: nil,
+                reminderEnabled: false,
                 notes: nil
             )
         )

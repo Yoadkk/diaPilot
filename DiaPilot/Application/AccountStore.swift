@@ -426,7 +426,7 @@ private enum AccountErrorPresentation: Equatable {
         case .rateLimited:
             "Too many requests were made. Wait briefly, then try again."
         case .sessionExpired:
-            "Sign in again to continue using DiaPilot. Your local medication data was not changed."
+            "Sign in again to continue using diaPilot. Your local medication data was not changed."
         case .serverFailure, .unknown:
             "The account service couldn’t complete the request. Please try again."
         }

@@ -55,7 +55,7 @@ struct MedicationCard: View {
                     }
                     .buttonStyle(.bordered)
                     .buttonBorderShape(.capsule)
-                    .tint(DiaPilotStyle.teal)
+                    .tint(DiaPilotStyle.appPrimary)
                     .controlSize(.small)
                     .frame(minHeight: 44)
                     .accessibilityHint("Records an amount for \(item.medication.name)")
@@ -173,7 +173,7 @@ struct ScheduleCompletionLabel: View {
                     completed >= expected ? "Planned logs complete" : "\(completed) of \(expected) planned logs",
                     systemImage: completed >= expected ? "checkmark.circle.fill" : "circle.dotted"
                 )
-                .foregroundStyle(completed >= expected ? DiaPilotStyle.teal : .secondary)
+                .foregroundStyle(completed >= expected ? DiaPilotStyle.appPrimary : .secondary)
             }
         }
         .font(.caption.weight(.medium))
@@ -208,7 +208,7 @@ struct DoseLogRow: View {
                 .font(.caption.bold())
                 .foregroundStyle(.white)
                 .frame(width: 29, height: 29)
-                .background(DiaPilotStyle.teal, in: .circle)
+                .background(DiaPilotStyle.appPrimary, in: .circle)
                 .accessibilityHidden(true)
             VStack(alignment: .leading, spacing: 2) {
                 Text(log.medicationName)

@@ -7,6 +7,7 @@ private final class EditMedicationConfigurationModel {
     var amountText: String
     var usageType: MedicationUsageType
     var tracksSchedule: Bool
+    var reminderEnabled: Bool
     var frequency: ScheduleFrequency
     var weekday: Int
     var scheduleTime: Date
@@ -21,6 +22,7 @@ private final class EditMedicationConfigurationModel {
         amountText = item.medication.defaultDose.formatted(.number.precision(.fractionLength(0...2)))
         usageType = item.medication.usageType
         tracksSchedule = item.medication.schedule != nil
+        reminderEnabled = item.medication.reminderEnabled
         frequency = item.medication.schedule?.frequency ?? .daily
         weekday = item.medication.schedule?.weekday ?? calendar.component(.weekday, from: .now)
         let minutes = item.medication.schedule?.minutesOfDay.first ?? 8 * 60
@@ -61,6 +63,7 @@ private final class EditMedicationConfigurationModel {
             defaultAmount: amount,
             usageType: schedule == nil ? usageType : .scheduled,
             schedule: schedule,
+            reminderEnabled: reminderEnabled && schedule != nil,
             printedExpirationDate: hasPrintedExpiration ? printedExpiration : nil,
             afterOpeningLifetimeDays: lifetime,
             notes: notes
@@ -73,6 +76,7 @@ struct EditMedicationConfigurationView: View {
     let medicationID: UUID
     let store: MedicationStore
     @State private var model: EditMedicationConfigurationModel
+    @State private var showsNotificationPermissionAlert = false
 
     init(item: MedicationOverview, store: MedicationStore) {
         medicationID = item.id
@@ -113,6 +117,8 @@ struct EditMedicationConfigurationView: View {
                             }
                         }
                         DatePicker("Time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
+                        Toggle("Reminder", isOn: $model.reminderEnabled)
+                            .accessibilityHint("Requests notification permission when enabled")
                     }
                 }
                 if store.medication(id: medicationID)?.currentInstance?.lifecycleState == .active {
@@ -150,14 +156,29 @@ struct EditMedicationConfigurationView: View {
             .disabled(model.isSaving)
             .overlay { if model.isSaving { ProgressView("Saving changes") } }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .alert("Changes weren’t saved", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: {
             Text(model.errorMessage ?? "Please review the configuration.")
         }
         .onChange(of: model.usageType) {
-            if model.usageType == .asNeeded { model.tracksSchedule = false }
+            if model.usageType == .asNeeded {
+                model.tracksSchedule = false
+                model.reminderEnabled = false
+            }
+        }
+        .onChange(of: model.tracksSchedule) {
+            if !model.tracksSchedule { model.reminderEnabled = false }
+        }
+        .onChange(of: model.reminderEnabled) { _, enabled in
+            guard enabled else { return }
+            Task { await requestNotificationAuthorization() }
+        }
+        .alert("Notifications are turned off", isPresented: $showsNotificationPermissionAlert) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text("Allow notifications in Settings to receive diaPilot medication reminders.")
         }
     }
 
@@ -172,10 +193,28 @@ struct EditMedicationConfigurationView: View {
         model.isSaving = true
         defer { model.isSaving = false }
         do {
-            try await store.updateConfiguration(medicationID: medicationID, input: model.input())
+            var input = try model.input()
+            if input.reminderEnabled {
+                if !(await store.requestReminderAuthorization()) {
+                    model.reminderEnabled = false
+                    input = try model.input()
+                }
+            } else if input.printedExpirationDate != nil || input.afterOpeningLifetimeDays != nil {
+                // The expiration edit is the relevant moment for its one-day-prior alert permission.
+                _ = await store.requestReminderAuthorization()
+            }
+            try await store.updateConfiguration(medicationID: medicationID, input: input)
             dismiss()
         } catch {
             model.errorMessage = (error as? LocalizedError)?.errorDescription ?? "The configuration could not be saved."
+        }
+    }
+
+    private func requestNotificationAuthorization() async {
+        guard await store.requestReminderAuthorization() else {
+            model.reminderEnabled = false
+            showsNotificationPermissionAlert = true
+            return
         }
     }
 

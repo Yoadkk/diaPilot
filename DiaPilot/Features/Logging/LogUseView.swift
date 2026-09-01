@@ -53,14 +53,14 @@ struct LogUseView: View {
                     } header: {
                         Text("What you used")
                     } footer: {
-                        Text("Record the amount you actually used. DiaPilot does not recommend an amount.")
+                        Text("Record the amount you actually used. diaPilot does not recommend an amount.")
                     }
                 } else {
                     ContentUnavailableView("Medication unavailable", systemImage: "exclamationmark.triangle")
                 }
             }
             .scrollContentBackground(.hidden)
-            .background(DiaPilotStyle.canvas)
+            .background(DiaPilotStyle.appBackground)
             .navigationTitle("Log Use")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
@@ -77,7 +77,7 @@ struct LogUseView: View {
             .disabled(isSaving)
             .overlay { if isSaving { ProgressView("Saving log") } }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
         .presentationDetents([.medium, .large])
         .alert("Log wasn’t saved", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { errorMessage = nil }

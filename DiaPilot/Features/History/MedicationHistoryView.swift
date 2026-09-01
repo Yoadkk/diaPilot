@@ -44,7 +44,7 @@ struct MedicationHistoryView: View {
                     }
                     .listStyle(.insetGrouped)
                     .scrollContentBackground(.hidden)
-                    .background(DiaPilotStyle.canvas)
+                    .background(DiaPilotStyle.appBackground)
                 }
             }
             .navigationTitle("History")

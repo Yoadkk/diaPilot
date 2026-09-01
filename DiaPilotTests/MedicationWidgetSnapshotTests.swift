@@ -169,6 +169,40 @@ final class MedicationWidgetSnapshotTests: XCTestCase {
         XCTAssertFalse(snapshot.isValid(at: generatedAt.addingTimeInterval(60)))
     }
 
+    func testSnapshotExportsMinimalRoutineAndSupportsThreeMedicationRows() throws {
+        let resolver = try MedicationCatalog.bundled().visualResolver
+        let schedule = MedicationSchedule(
+            frequency: .weekly,
+            minutesOfDay: [20 * 60],
+            weekday: 5
+        )
+        let medications = (1...4).map { index in
+            makeOverview(
+                id: UUID(),
+                ownerID: ownerID,
+                name: "Medication \(index)",
+                expirationDate: nil,
+                deliveryMethod: .oral,
+                schedule: index == 1 ? schedule : nil
+            )
+        }
+
+        let snapshot = MedicationWidgetSnapshotBuilder.makeSnapshot(
+            ownerID: ownerID,
+            medications: medications,
+            visualResolver: resolver,
+            generatedAt: generatedAt,
+            calendar: utcCalendar
+        )
+
+        XCTAssertEqual(snapshot.medications.count, 4)
+        let routine = try XCTUnwrap(snapshot.medications.first { $0.displayName == "Medication 1" }?.routine)
+        XCTAssertEqual(routine.frequency, .weekly)
+        XCTAssertEqual(routine.weekday, 5)
+        XCTAssertEqual(routine.minutesOfDay, 20 * 60)
+        XCTAssertEqual(Array(snapshot.medications.prefix(3)).count, 3)
+    }
+
     private var utcCalendar: Calendar {
         var calendar = Calendar(identifier: .gregorian)
         calendar.timeZone = TimeZone(secondsFromGMT: 0)!
@@ -193,18 +227,19 @@ final class MedicationWidgetSnapshotTests: XCTestCase {
         openedAt: Date? = nil,
         afterOpeningLifetimeDays: Int? = nil,
         presentationID: String? = nil,
-        deliveryMethod: DeliveryMethod = .pen
+        deliveryMethod: DeliveryMethod = .pen,
+        schedule: MedicationSchedule? = nil
     ) -> MedicationOverview {
         let start = openedAt ?? generatedAt.addingTimeInterval(-24 * 60 * 60)
         let medication = Medication(
             id: id,
             ownerID: ownerID,
             name: name,
-            usageType: .asNeeded,
+            usageType: schedule == nil ? .asNeeded : .scheduled,
             deliveryMethod: deliveryMethod,
             defaultDose: 1,
             doseUnit: deliveryMethod == .oral ? .tablets : .units,
-            schedule: nil,
+            schedule: schedule,
             startedAt: start,
             createdAt: start,
             updatedAt: generatedAt,
@@ -220,8 +255,8 @@ final class MedicationWidgetSnapshotTests: XCTestCase {
             afterOpeningLifetimeDays: afterOpeningLifetimeDays,
             defaultDose: 1,
             doseUnit: .units,
-            schedule: nil,
-            usageType: .asNeeded,
+            schedule: schedule,
+            usageType: schedule == nil ? .asNeeded : .scheduled,
             lifecycleState: instanceState,
             endedAt: instanceState == .finished ? generatedAt : nil,
             archivedAt: nil,

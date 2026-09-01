@@ -42,7 +42,7 @@ struct ChooseMedicationToLogView: View {
                 LogUseView(medicationID: selection.id, store: store)
             }
         }
-        .tint(DiaPilotStyle.teal)
+        .tint(DiaPilotStyle.appPrimary)
     }
 }
 
