@@ -58,12 +58,14 @@ final class AccountStoreTests: XCTestCase {
 
         let didSignInWithApple = await store.signInWithApple(
             idToken: "apple-token",
-            nonce: "raw-nonce"
+            nonce: "raw-nonce",
+            displayName: "Pilot Person"
         )
         XCTAssertTrue(didSignInWithApple)
         XCTAssertEqual(store.state, .signedIn(profile))
         XCTAssertEqual(repository.lastAppleIDToken, "apple-token")
         XCTAssertEqual(repository.lastAppleNonce, "raw-nonce")
+        XCTAssertEqual(repository.lastAppleDisplayName, "Pilot Person")
 
         repository.send(.signedOut)
         await allowEventDelivery()
@@ -90,7 +92,11 @@ final class AccountStoreTests: XCTestCase {
         let failedStore = AccountStore(repository: failedRepository)
         await failedStore.start()
 
-        let didFailApple = await failedStore.signInWithApple(idToken: "token", nonce: "nonce")
+        let didFailApple = await failedStore.signInWithApple(
+            idToken: "token",
+            nonce: "nonce",
+            displayName: nil
+        )
         XCTAssertFalse(didFailApple)
         XCTAssertEqual(failedStore.state, .signedOut)
         XCTAssertEqual(failedStore.notice?.title, "You appear to be offline")
@@ -118,6 +124,7 @@ final class AccountStoreTests: XCTestCase {
     func testSignInFailureMapsExpectedErrorsToFriendlyMessages() async {
         let expectations: [(AccountRepositoryError, String)] = [
             (.invalidCredentials, "Unable to sign in"),
+            (.providerUnavailable, "Sign-in method unavailable"),
             (.emailNotConfirmed, "Verify your email"),
             (.offline, "You appear to be offline"),
             (.timeout, "Request timed out"),
@@ -377,6 +384,7 @@ final class AccountStoreTests: XCTestCase {
                 initialQuantity: 10,
                 schedule: nil,
                 reminderEnabled: false,
+                alarm: nil,
                 notes: nil
             )
         )
@@ -423,6 +431,7 @@ final class AccountStoreTests: XCTestCase {
                 initialQuantity: 20,
                 schedule: nil,
                 reminderEnabled: false,
+                alarm: nil,
                 notes: nil
             )
         )
@@ -487,6 +496,7 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     private(set) var googleSignInCallCount = 0
     private(set) var lastAppleIDToken: String?
     private(set) var lastAppleNonce: String?
+    private(set) var lastAppleDisplayName: String?
     private(set) var signOutCallCount = 0
     private(set) var updatedPasswordCallCount = 0
     private var eventContinuation: AsyncStream<AccountEvent>.Continuation?
@@ -515,9 +525,14 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
         )
     }
 
-    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+    func signInWithApple(
+        idToken: String,
+        nonce: String,
+        displayName: String?
+    ) async throws -> UserProfile {
         lastAppleIDToken = idToken
         lastAppleNonce = nonce
+        lastAppleDisplayName = displayName
         if let socialSignInError { throw socialSignInError }
         return socialSignInProfile ?? profile(for: "apple@example.com")
     }

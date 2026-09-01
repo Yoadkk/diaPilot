@@ -254,8 +254,7 @@ private struct AccessoryInlineMedicationView: View {
 private struct BrandHeader: View {
     var body: some View {
         HStack(spacing: 5) {
-            Image(systemName: "cross.case.fill")
-                .foregroundStyle(WidgetPalette.appPrimary)
+            DiaPilotWidgetLogo(size: 18)
             Text("diaPilot")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.primary)
@@ -273,9 +272,7 @@ private struct OpenDiaPilotWidgetView: View {
             case .accessoryCircular:
                 ZStack {
                     AccessoryWidgetBackground()
-                    Image(systemName: "cross.case.fill")
-                        .font(.title2)
-                        .widgetAccentable()
+                    DiaPilotWidgetLogo(size: 28)
                 }
             case .accessoryRectangular:
                 VStack(alignment: .leading) {
@@ -284,7 +281,11 @@ private struct OpenDiaPilotWidgetView: View {
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
             case .accessoryInline:
-                Label("diaPilot · Open to view", systemImage: "cross.case.fill")
+                Label {
+                    Text("diaPilot · Open to view")
+                } icon: {
+                    DiaPilotWidgetLogo(size: 14)
+                }
             default:
                 VStack(alignment: .leading, spacing: 10) {
                     BrandHeader()
@@ -346,6 +347,20 @@ private struct EmptyMedicationWidgetView: View {
         }
         .widgetURL(DiaPilotDeepLink.addMedication.url)
         .accessibilityLabel("No active medications. Open diaPilot to add one.")
+    }
+}
+
+private struct DiaPilotWidgetLogo: View {
+    let size: CGFloat
+
+    var body: some View {
+        Image("diaPilot Icon")
+            .resizable()
+            .renderingMode(.original)
+            .scaledToFit()
+            .frame(width: size, height: size)
+            .clipShape(.rect(cornerRadius: size * 0.22))
+            .accessibilityHidden(true)
     }
 }
 

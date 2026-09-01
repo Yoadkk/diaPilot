@@ -69,6 +69,14 @@ struct AddMedicationFlow: View {
                 // Asking while the user saves expiration details keeps the system prompt contextual.
                 _ = await store.requestReminderAuthorization()
             }
+            if input.alarm?.isEnabled == true {
+                let authorization = await store.requestAlarmAuthorization()
+                if !authorization.isAuthorized {
+                    model.alarmEnabled = false
+                    model.alarmPermissionMessage = authorization.permissionDeniedMessage
+                    input = try model.makeInput()
+                }
+            }
             try await store.addMedication(input)
             dismiss()
         } catch {
@@ -167,6 +175,7 @@ private struct MedicationSetupStep: View {
             loggingSection
             if model.deliveryMethod.supportsPhysicalInstances { instanceSection }
             intentionSection
+            alarmSection
             notesSection
             safetySection
         }
@@ -297,6 +306,47 @@ private struct MedicationSetupStep: View {
         }
     }
 
+    private var alarmSection: some View {
+        Section {
+            Toggle("Medication alarm", isOn: $model.alarmEnabled)
+                .accessibilityHint("Uses a system alarm on iOS 26 or a notification fallback on earlier iOS versions")
+            if model.alarmEnabled {
+                Picker("Repeats", selection: $model.alarmFrequency) {
+                    Text("Daily").tag(ScheduleFrequency.daily)
+                    Text("Weekly").tag(ScheduleFrequency.weekly)
+                }
+                if model.alarmFrequency == .weekly {
+                    Picker("Day", selection: $model.alarmWeekday) {
+                        ForEach(WeekdayOption.all) { option in
+                            Text(option.name).tag(option.id)
+                        }
+                    }
+                }
+                DatePicker("Time", selection: $model.alarmTime, displayedComponents: .hourAndMinute)
+            }
+        } header: {
+            Text("Alarm")
+        } footer: {
+            Text(MedicationAlarmDelivery.current == .systemAlarm
+                 ? "Uses an Apple-supported diaPilot system alarm. It does not add an alarm to the Clock app."
+                 : "This iOS version uses a time-sensitive notification fallback. Regular medication notifications remain separate.")
+        }
+        .disabled(model.usageType == .asNeeded)
+        .onChange(of: model.usageType) {
+            if model.usageType == .asNeeded { model.alarmEnabled = false }
+        }
+        .onChange(of: model.alarmEnabled) { _, enabled in
+            guard enabled else { return }
+            Task { await requestAlarmAuthorization() }
+        }
+        .alert("Medication alarms are turned off", isPresented: alarmPermissionIsPresented) {
+            Button("Open Settings") { openSettings() }
+            Button("Not Now", role: .cancel) {}
+        } message: {
+            Text(model.alarmPermissionMessage ?? MedicationAlarmDelivery.current.permissionDeniedMessage)
+        }
+    }
+
     private var notesSection: some View {
         Section("Notes") {
             TextField("Optional notes", text: $model.notes, axis: .vertical)
@@ -319,6 +369,27 @@ private struct MedicationSetupStep: View {
             showsNotificationPermissionAlert = true
             return
         }
+    }
+
+    private var alarmPermissionIsPresented: Binding<Bool> {
+        Binding(
+            get: { model.alarmPermissionMessage != nil },
+            set: { if !$0 { model.alarmPermissionMessage = nil } }
+        )
+    }
+
+    private func requestAlarmAuthorization() async {
+        let result = await store.requestAlarmAuthorization()
+        guard result.isAuthorized else {
+            model.alarmEnabled = false
+            model.alarmPermissionMessage = result.permissionDeniedMessage
+            return
+        }
+    }
+
+    private func openSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
     }
 }
 

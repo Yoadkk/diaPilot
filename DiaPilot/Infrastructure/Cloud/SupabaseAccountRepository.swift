@@ -72,7 +72,11 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
         }
     }
 
-    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+    func signInWithApple(
+        idToken: String,
+        nonce: String,
+        displayName: String?
+    ) async throws -> UserProfile {
         do {
             let session = try await client.auth.signInWithIdToken(
                 credentials: OpenIDConnectCredentials(
@@ -81,7 +85,15 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
                     nonce: nonce
                 )
             )
-            return try await resolveProfile(for: session.user)
+            var user = session.user
+            if let displayName = displayName?.trimmingCharacters(in: .whitespacesAndNewlines),
+               !displayName.isEmpty,
+               let updatedUser = try? await client.auth.update(
+                   user: UserAttributes(data: ["display_name": AnyJSON.string(displayName)])
+               ) {
+                user = updatedUser
+            }
+            return try await resolveProfile(for: user)
         } catch {
             throw map(error)
         }
@@ -219,6 +231,8 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
             case .overRequestRateLimit, .overEmailSendRateLimit: .rateLimited
             case .requestTimeout: .timeout
             case .sessionNotFound, .invalidJWT: .sessionExpired
+            case .providerDisabled, .oauthProviderNotSupported, .badOAuthCallback, .badOAuthState:
+                .providerUnavailable
             default:
                 if case let .api(_, _, _, response) = authError, response.statusCode >= 500 {
                     .serverFailure

@@ -357,7 +357,16 @@ struct AuthenticationGateView: View {
                 accountStore.reportAuthenticationFailure()
                 return
             }
-            Task { await accountStore.signInWithApple(idToken: token, nonce: nonce) }
+            let displayName = credential.fullName?
+                .formatted()
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+            Task {
+                await accountStore.signInWithApple(
+                    idToken: token,
+                    nonce: nonce,
+                    displayName: displayName?.isEmpty == false ? displayName : nil
+                )
+            }
         case let .failure(error):
             if let authorizationError = error as? ASAuthorizationError,
                authorizationError.code == .canceled {
@@ -369,15 +378,15 @@ struct AuthenticationGateView: View {
 }
 
 struct DiaPilotBrandMark: View {
-    @ScaledMetric(relativeTo: .largeTitle) private var size = 72.0
+    @ScaledMetric(relativeTo: .largeTitle) private var size = 88.0
 
     var body: some View {
-        Image(systemName: "cross.case.fill")
-            .font(.system(size: size * 0.46, weight: .semibold))
-            .foregroundStyle(.white)
+        Image("diaPilot Icon")
+            .resizable()
+            .renderingMode(.original)
+            .scaledToFit()
             .frame(width: size, height: size)
-            .background(DiaPilotStyle.appPrimary.gradient, in: .rect(cornerRadius: size * 0.28))
-            .shadow(color: DiaPilotStyle.appPrimary.opacity(0.22), radius: 14, y: 7)
+            .shadow(color: .black.opacity(0.12), radius: 12, y: 6)
             .accessibilityHidden(true)
     }
 }

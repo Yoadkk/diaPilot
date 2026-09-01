@@ -12,6 +12,7 @@ struct AddMedicationInput: Sendable {
     let initialQuantity: Double?
     let schedule: MedicationSchedule?
     let reminderEnabled: Bool
+    let alarm: MedicationAlarm?
     let notes: String?
 }
 
@@ -20,6 +21,7 @@ struct MedicationConfigurationInput: Sendable {
     let usageType: MedicationUsageType
     let schedule: MedicationSchedule?
     let reminderEnabled: Bool
+    let alarm: MedicationAlarm?
     let printedExpirationDate: Date?
     let afterOpeningLifetimeDays: Int?
     let notes: String?
@@ -41,6 +43,7 @@ enum MedicationActionError: LocalizedError, Equatable {
     case insufficientRemainingQuantity
     case medicationNotActive
     case invalidSchedule
+    case invalidAlarm
 
     var errorDescription: String? {
         switch self {
@@ -52,6 +55,7 @@ enum MedicationActionError: LocalizedError, Equatable {
         case .insufficientRemainingQuantity: "That amount is greater than the remaining quantity."
         case .medicationNotActive: "This medication is no longer active."
         case .invalidSchedule: "Choose a valid schedule for this medication."
+        case .invalidAlarm: "Choose a valid daily or weekly medication alarm."
         }
     }
 }
@@ -63,6 +67,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
     private let catalog: MedicationCatalog
     private let widgetSnapshotWriter: any MedicationWidgetSnapshotWriting
     private let reminderService: any MedicationReminderServicing
+    private let alarmService: any MedicationAlarmServicing
     private var ownerID: UUID?
     private var sessionRevision = 0
 
@@ -77,12 +82,14 @@ final class MedicationStore: AuthenticatedUserDataSession {
         repository: any MedicationRepository,
         catalog: MedicationCatalog,
         widgetSnapshotWriter: any MedicationWidgetSnapshotWriting = NoopMedicationWidgetSnapshotWriter(),
-        reminderService: any MedicationReminderServicing = NoopMedicationReminderService()
+        reminderService: any MedicationReminderServicing = NoopMedicationReminderService(),
+        alarmService: any MedicationAlarmServicing = NoopMedicationAlarmService()
     ) {
         self.repository = repository
         self.catalog = catalog
         self.widgetSnapshotWriter = widgetSnapshotWriter
         self.reminderService = reminderService
+        self.alarmService = alarmService
     }
 
     func activate(userID: UUID) async throws {
@@ -90,6 +97,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         let revision = sessionRevision
         widgetSnapshotWriter.clear()
         reminderService.deactivate()
+        alarmService.deactivate()
         ownerID = userID
         clearVisibleData()
         isLoading = true
@@ -113,6 +121,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         clearVisibleData()
         widgetSnapshotWriter.clear()
         reminderService.deactivate()
+        alarmService.deactivate()
     }
 
     func catalogResults(matching query: String) -> [CatalogMedicationPresentation] {
@@ -152,6 +161,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     func requestReminderAuthorization() async -> Bool {
         await reminderService.requestAuthorization()
+    }
+
+    func requestAlarmAuthorization() async -> MedicationAlarmAuthorizationResult {
+        await alarmService.requestAuthorization()
     }
 
     func visual(for presentation: CatalogMedicationPresentation) -> MedicationVisual {
@@ -196,6 +209,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
         guard !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule
         }
+        guard input.alarm?.isValid != false,
+              input.usageType != .asNeeded || input.alarm == nil else {
+            throw MedicationActionError.invalidAlarm
+        }
 
         let medicationID = UUID()
         let medication = Medication(
@@ -208,6 +225,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
             doseUnit: input.product.logUnit,
             schedule: input.schedule,
             reminderEnabled: input.reminderEnabled,
+            alarm: input.alarm,
             startedAt: input.openedAt,
             createdAt: now,
             updatedAt: now,
@@ -337,6 +355,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
               !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule
         }
+        guard input.alarm?.isValid != false,
+              input.usageType != .asNeeded || input.alarm == nil else {
+            throw MedicationActionError.invalidAlarm
+        }
         guard let overview = medication(id: medicationID) else {
             throw MedicationActionError.medicationNotActive
         }
@@ -346,6 +368,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         medication.usageType = input.usageType
         medication.schedule = input.schedule
         medication.reminderEnabled = input.reminderEnabled
+        medication.alarm = input.alarm
         medication.notes = input.notes?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
         medication.updatedAt = now
 
@@ -445,6 +468,13 @@ final class MedicationStore: AuthenticatedUserDataSession {
             medications: activeMedications,
             now: .now
         )
+        let alarmResult = await alarmService.reconcile(
+            ownerID: ownerID,
+            medications: activeMedications
+        )
+        if !alarmResult.isSuccess {
+            errorMessage = alarmResult.message
+        }
     }
 
     private func clearVisibleData() {

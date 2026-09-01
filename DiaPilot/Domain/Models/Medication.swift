@@ -12,6 +12,8 @@ struct Medication: Identifiable, Codable, Equatable, Sendable {
     /// The user explicitly opted in to local notifications for this routine.
     /// Existing scheduled medications default to off so an upgrade never enables alerts silently.
     var reminderEnabled: Bool = false
+    /// A prominent medication alarm. This is intentionally separate from routine notifications.
+    var alarm: MedicationAlarm? = nil
     /// User-entered start date. Pens additionally retain their precise opening date on `Pen`.
     var startedAt: Date? = nil
     let createdAt: Date
@@ -134,6 +136,14 @@ struct MedicationSchedule: Codable, Equatable, Sendable {
         case .weekly: weekday.map { (1...7).contains($0) } == true
         }
     }
+}
+
+struct MedicationAlarm: Codable, Equatable, Sendable {
+    /// Disabled alarms retain their schedule so the user can turn them back on without re-entering it.
+    var isEnabled: Bool
+    var schedule: MedicationSchedule
+
+    var isValid: Bool { schedule.isValid && schedule.minutesOfDay.count == 1 }
 }
 
 extension MedicationSchedule {

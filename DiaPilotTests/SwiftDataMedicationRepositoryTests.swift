@@ -164,6 +164,80 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         XCTAssertEqual(medicationRecords.first?.startedAt, startedAt)
     }
 
+    func testMedicationAlarmPersistsEditsAndDeletionIndependentlyFromNotifications() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_778_100_000)
+        var medication = Medication(
+            id: UUID(),
+            ownerID: ownerID,
+            name: "Tresiba",
+            usageType: .scheduled,
+            deliveryMethod: .oral,
+            defaultDose: 10,
+            doseUnit: .units,
+            schedule: MedicationSchedule(
+                frequency: .daily,
+                minutesOfDay: [22 * 60],
+                weekday: nil
+            ),
+            reminderEnabled: true,
+            alarm: MedicationAlarm(
+                isEnabled: true,
+                schedule: MedicationSchedule(
+                    frequency: .daily,
+                    minutesOfDay: [22 * 60],
+                    weekday: nil
+                )
+            ),
+            createdAt: timestamp,
+            updatedAt: timestamp
+        )
+
+        try await repository.createMedication(medication, ownerID: ownerID)
+        var overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+        var loaded = try XCTUnwrap(overviews.first).medication
+        XCTAssertTrue(loaded.reminderEnabled)
+        XCTAssertEqual(loaded.alarm, medication.alarm)
+
+        medication.alarm = MedicationAlarm(
+            isEnabled: false,
+            schedule: MedicationSchedule(
+                frequency: .weekly,
+                minutesOfDay: [20 * 60],
+                weekday: 5
+            )
+        )
+        medication.updatedAt = timestamp.addingTimeInterval(60)
+        try await repository.updateMedicationConfiguration(
+            medication: medication,
+            currentInstance: nil,
+            ownerID: ownerID
+        )
+        overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+        loaded = try XCTUnwrap(overviews.first).medication
+        XCTAssertEqual(loaded.alarm, medication.alarm)
+        XCTAssertTrue(loaded.reminderEnabled)
+
+        medication.alarm = nil
+        medication.updatedAt = timestamp.addingTimeInterval(120)
+        try await repository.updateMedicationConfiguration(
+            medication: medication,
+            currentInstance: nil,
+            ownerID: ownerID
+        )
+        overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+        loaded = try XCTUnwrap(overviews.first).medication
+        XCTAssertNil(loaded.alarm)
+        XCTAssertTrue(loaded.reminderEnabled)
+
+        let record = try XCTUnwrap(container.mainContext.fetch(FetchDescriptor<MedicationRecord>()).first)
+        XCTAssertFalse(record.alarmEnabled)
+        XCTAssertNil(record.alarmFrequencyRaw)
+        XCTAssertNil(record.alarmMinuteOfDay)
+        XCTAssertNil(record.alarmWeekday)
+    }
+
     func testPenAndDoseLogKeepHistoricalMedicationSnapshotsAfterMedicationEdit() async throws {
         let (container, repository) = try makeStore()
         let ownerID = UUID()

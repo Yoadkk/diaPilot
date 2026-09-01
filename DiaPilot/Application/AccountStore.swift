@@ -91,9 +91,13 @@ final class AccountStore {
     }
 
     @discardableResult
-    func signInWithApple(idToken: String, nonce: String) async -> Bool {
+    func signInWithApple(idToken: String, nonce: String, displayName: String?) async -> Bool {
         await performSocialSignIn {
-            try await repository.signInWithApple(idToken: idToken, nonce: nonce)
+            try await repository.signInWithApple(
+                idToken: idToken,
+                nonce: nonce,
+                displayName: displayName
+            )
         }
     }
 
@@ -338,6 +342,7 @@ final class AccountStore {
 
 private enum AccountErrorPresentation: Equatable {
     case configurationMissing
+    case providerUnavailable
     case invalidEmail
     case passwordRequired
     case weakPassword
@@ -367,6 +372,7 @@ private enum AccountErrorPresentation: Equatable {
         return switch repository {
         case .cancelled: .unknown
         case .configurationMissing: .configurationMissing
+        case .providerUnavailable: .providerUnavailable
         case .invalidCredentials: .invalidCredentials
         case .emailNotConfirmed: .emailNotConfirmed
         case .weakPassword: .weakPassword
@@ -383,6 +389,7 @@ private enum AccountErrorPresentation: Equatable {
     var title: String {
         switch self {
         case .configurationMissing: "Account service unavailable"
+        case .providerUnavailable: "Sign-in method unavailable"
         case .invalidEmail: "Check your email"
         case .passwordRequired: "Enter your password"
         case .weakPassword: "Choose a stronger password"
@@ -403,6 +410,8 @@ private enum AccountErrorPresentation: Equatable {
         switch self {
         case .configurationMissing:
             "Account access hasn’t been configured in this build. Add the public Supabase configuration to sign in."
+        case .providerUnavailable:
+            "This provider is not fully configured. Choose another sign-in method or ask the app administrator to finish provider setup."
         case .invalidEmail:
             "Enter a valid email address."
         case .passwordRequired:

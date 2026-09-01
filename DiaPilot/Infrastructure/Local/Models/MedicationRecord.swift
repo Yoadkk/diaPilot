@@ -14,6 +14,10 @@ final class MedicationRecord {
     var scheduledMinutesOfDayRaw: String
     var scheduleWeekday: Int?
     var reminderEnabled: Bool = false
+    var alarmEnabled: Bool = false
+    var alarmFrequencyRaw: String?
+    var alarmMinuteOfDay: Int?
+    var alarmWeekday: Int?
     /// Optional so foundation-era SwiftData stores migrate without losing data.
     var startedAt: Date?
     var createdAt: Date
@@ -44,6 +48,10 @@ final class MedicationRecord {
             .joined(separator: ",") ?? ""
         scheduleWeekday = medication.schedule?.weekday
         reminderEnabled = medication.reminderEnabled
+        alarmEnabled = medication.alarm?.isEnabled ?? false
+        alarmFrequencyRaw = medication.alarm?.schedule.frequency.rawValue
+        alarmMinuteOfDay = medication.alarm?.schedule.minutesOfDay.first
+        alarmWeekday = medication.alarm?.schedule.weekday
         startedAt = medication.startedAt
         createdAt = medication.createdAt
         updatedAt = medication.updatedAt
@@ -67,6 +75,10 @@ final class MedicationRecord {
         scheduledMinutesOfDayRaw = medication.schedule?.minutesOfDay.map(String.init).joined(separator: ",") ?? ""
         scheduleWeekday = medication.schedule?.weekday
         reminderEnabled = medication.reminderEnabled
+        alarmEnabled = medication.alarm?.isEnabled ?? false
+        alarmFrequencyRaw = medication.alarm?.schedule.frequency.rawValue
+        alarmMinuteOfDay = medication.alarm?.schedule.minutesOfDay.first
+        alarmWeekday = medication.alarm?.schedule.weekday
         startedAt = medication.startedAt
         catalogID = medication.catalogID
         presentationID = medication.presentationID

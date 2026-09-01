@@ -320,6 +320,13 @@ private struct MedicationSecondaryFacts: View {
                 Divider()
                 DetailFactRow(label: "Schedule", value: schedule.summary)
             }
+            if let alarm = item.medication.alarm {
+                Divider()
+                DetailFactRow(
+                    label: "Alarm",
+                    value: alarm.isEnabled ? alarm.schedule.summary : "Off · \(alarm.schedule.summary)"
+                )
+            }
             if let remaining = item.currentInstance?.remainingQuantity {
                 Divider()
                 DetailFactRow(

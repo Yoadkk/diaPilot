@@ -1,14 +1,14 @@
-# Dia Pilot V1 architecture
+# diaPilot V1 architecture
 
 ## Foundation status and scope
 
-This document describes the approved Dia Pilot foundation, the Phase 5 medication-management implementation, and the Phase 6 account/profile implementation. Dia Pilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
+This document describes the approved diaPilot foundation, the Phase 5 medication-management implementation, and the Phase 6 account/profile implementation. diaPilot is an iPhone-first tracking application: it records user-entered medication information and derives objective facts such as dates and logged doses. It does not prescribe medication, recommend insulin doses, or make unsupported medical safety judgments.
 
 The V1 implementation includes domain rules, repository boundaries, SwiftData persistence, deterministic catalog visuals, exact physical-instance history, native SwiftUI medication workflows, required Supabase authentication with Apple, Google, and email/password options, editable non-clinical profiles, schema groundwork, and tests. Medication cloud synchronization remains a later milestone.
 
 ## Architectural shape
 
-Dia Pilot remains a layered monolith in one application target:
+diaPilot remains a layered monolith in one application target:
 
 ```text
 SwiftUI features
@@ -61,7 +61,7 @@ Dependencies point inward. Domain code imports Foundation only. SwiftUI does not
 
 As-needed medication has no expected schedule. The repository and PostgreSQL schema reject an expected schedule for `asNeeded`, so absence of an as-needed dose log cannot be interpreted as a missed dose.
 
-The catalog also contains prescription-specific, meal-linked, divided-dose, and formulation-dependent patterns. Dia Pilot does not convert these catalog descriptions into patient schedules; the user records the schedule they were given. Irregular intervals beyond daily/weekly remain out of V1 until a real user requirement appears.
+The catalog also contains prescription-specific, meal-linked, divided-dose, and formulation-dependent patterns. diaPilot does not convert these catalog descriptions into patient schedules; the user records the schedule they were given. Irregular intervals beyond daily/weekly remain out of V1 until a real user requirement appears.
 
 ## Medication and device catalog boundary
 
@@ -115,7 +115,7 @@ V1 supports exactly one usable/current active pen per medication. Concurrent usa
 
 The pen remains valid throughout its effective expiration date in the evaluating user's local calendar. It becomes derived-expired on the following local calendar day. Domain presentation is concrete: `daysRemaining`, `expiresToday`, `expired`, or `noKnownExpiration`. There are no qualitative good/warning/bad states.
 
-Expiration is evaluated from stored inputs and the supplied current date every time it is needed. No background task, notification, launch-time mutation, database job, synchronization event, or other device is required. If an active pen expired while Dia Pilot was closed, its first evaluation after reopening immediately returns derived-expired while the persisted lifecycle remains `active`.
+Expiration is evaluated from stored inputs and the supplied current date every time it is needed. No background task, notification, launch-time mutation, database job, synchronization event, or other device is required. If an active pen expired while diaPilot was closed, its first evaluation after reopening immediately returns derived-expired while the persisted lifecycle remains `active`.
 
 ## Home retention
 
@@ -187,6 +187,14 @@ Authentication supports native Sign in with Apple, Google OAuth, and the existin
 
 Magic-link primary sign-in, multifactor authentication, and account deletion are not implemented in this phase.
 
+## Medication alarms and notifications
+
+Medication alarms are an explicit, owner-scoped configuration on `Medication`, independent from its expected-dose schedule and notification opt-in. Each alarm supports one user-local time with either daily recurrence or one weekly weekday. A stable medication UUID is also the AlarmKit identifier, while a persisted fingerprint changes only when the owner, medication name, or alarm schedule changes. Consequently, editing or disabling an alarm reschedules or cancels it, finishing/archiving a medication removes it during reconciliation, and logging a dose leaves the recurring alarm untouched.
+
+On iOS 26 and later, `LocalMedicationAlarmService` uses Apple's public AlarmKit API to create a prominent system alarm owned by diaPilot. AlarmKit does not create or edit an entry in Apple's Clock app. On iOS 17 through iOS 25, the same configuration uses a repeating time-sensitive local notification as a clearly disclosed fallback. The AlarmKit usage description and permission flow are separate from local-notification authorization.
+
+The existing notification planner remains separate and continues to schedule routine reminders, a 23:00 not-logged fallback, and one-day-prior expiration notices. Its identifiers and persisted bookkeeping do not overlap with alarm identifiers.
+
 ## V1 medication application behavior
 
 - Home presents the current `active` instance or a just-finished instance awaiting replacement, with exact approved imagery, dates, derived expiration, configured amount, schedule context, and quick logging.
@@ -201,6 +209,6 @@ Magic-link primary sign-in, multifactor authentication, and account deletion are
 - Inventory: future unopened-pen inventory remains possible but has no V1 screens or business logic now.
 - Apple Health: HealthKit can be connected later without becoming core medication lifecycle logic; no health analysis is implemented now.
 - Devices: pumps, CGMs, and other delivery methods receive separate user-instance and catalog models later; their concepts are not added to `Pen`.
-- Widgets and notifications: later consumers of the same domain/repository interfaces; neither drives expiration correctness.
+- Widgets, alarms, and notifications consume the same domain/repository interfaces; none drives expiration correctness.
 
-Medication cloud synchronization, multi-device conflict handling, pumps, CGM integrations, widgets, notifications, and medical recommendations remain outside Phase 6. Account-to-local-data association is implemented and is a prerequisite for any future synchronization work.
+Medication cloud synchronization, multi-device conflict handling, pumps, CGM integrations, and medical recommendations remain outside Phase 6. Account-to-local-data association is implemented and is a prerequisite for any future synchronization work.

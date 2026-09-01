@@ -36,6 +36,23 @@ enum LocalModelMapper {
             schedule = nil
         }
 
+        let alarm: MedicationAlarm?
+        if let rawFrequency = record.alarmFrequencyRaw, let minute = record.alarmMinuteOfDay {
+            guard let frequency = ScheduleFrequency(rawValue: rawFrequency) else {
+                throw LocalMappingError.invalidScheduleFrequency(rawFrequency)
+            }
+            let alarmSchedule = MedicationSchedule(
+                frequency: frequency,
+                minutesOfDay: [minute],
+                weekday: record.alarmWeekday
+            )
+            let mappedAlarm = MedicationAlarm(isEnabled: record.alarmEnabled, schedule: alarmSchedule)
+            guard mappedAlarm.isValid else { throw LocalMappingError.invalidSchedule }
+            alarm = mappedAlarm
+        } else {
+            alarm = nil
+        }
+
         return Medication(
             id: record.id,
             ownerID: record.ownerID,
@@ -46,6 +63,7 @@ enum LocalModelMapper {
             doseUnit: DoseUnit(rawValue: record.doseUnitRaw),
             schedule: schedule,
             reminderEnabled: record.reminderEnabled,
+            alarm: alarm,
             startedAt: record.startedAt,
             createdAt: record.createdAt,
             updatedAt: record.updatedAt,

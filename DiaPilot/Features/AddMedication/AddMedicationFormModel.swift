@@ -19,8 +19,13 @@ final class AddMedicationFormModel {
     var scheduleFrequency: ScheduleFrequency = .daily
     var scheduleWeekday = Calendar.current.component(.weekday, from: .now)
     var scheduleTime = Calendar.current.date(from: DateComponents(hour: 8)) ?? .now
+    var alarmEnabled = false
+    var alarmFrequency: ScheduleFrequency = .daily
+    var alarmWeekday = Calendar.current.component(.weekday, from: .now)
+    var alarmTime = Calendar.current.date(from: DateComponents(hour: 8)) ?? .now
     var isSaving = false
     var errorMessage: String?
+    var alarmPermissionMessage: String?
     var notes = ""
 
     func select(_ product: CatalogMedicationPresentation) {
@@ -29,7 +34,9 @@ final class AddMedicationFormModel {
         usageType = .other
         tracksIntention = false
         reminderEnabled = false
+        alarmEnabled = false
         errorMessage = nil
+        alarmPermissionMessage = nil
     }
 
     func returnToSearch() {
@@ -76,6 +83,22 @@ final class AddMedicationFormModel {
             schedule = nil
         }
 
+        let alarm: MedicationAlarm?
+        if alarmEnabled && usageType != .asNeeded {
+            let components = calendar.dateComponents([.hour, .minute], from: alarmTime)
+            let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
+            alarm = MedicationAlarm(
+                isEnabled: true,
+                schedule: MedicationSchedule(
+                    frequency: alarmFrequency,
+                    minutesOfDay: [minutes],
+                    weekday: alarmFrequency == .weekly ? alarmWeekday : nil
+                )
+            )
+        } else {
+            alarm = nil
+        }
+
         return AddMedicationInput(
             product: product,
             deliveryMethod: deliveryMethod,
@@ -87,6 +110,7 @@ final class AddMedicationFormModel {
             initialQuantity: deliveryMethod.supportsPhysicalInstances ? quantity : nil,
             schedule: schedule,
             reminderEnabled: reminderEnabled && schedule != nil,
+            alarm: alarm,
             notes: notes
         )
     }

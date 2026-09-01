@@ -11,6 +11,11 @@ private final class EditMedicationConfigurationModel {
     var frequency: ScheduleFrequency
     var weekday: Int
     var scheduleTime: Date
+    var alarmConfigured: Bool
+    var alarmEnabled: Bool
+    var alarmFrequency: ScheduleFrequency
+    var alarmWeekday: Int
+    var alarmTime: Date
     var lifetimeText: String
     var hasPrintedExpiration: Bool
     var printedExpiration: Date
@@ -27,6 +32,14 @@ private final class EditMedicationConfigurationModel {
         weekday = item.medication.schedule?.weekday ?? calendar.component(.weekday, from: .now)
         let minutes = item.medication.schedule?.minutesOfDay.first ?? 8 * 60
         scheduleTime = calendar.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? .now
+        alarmConfigured = item.medication.alarm != nil
+        alarmEnabled = item.medication.alarm?.isEnabled ?? false
+        alarmFrequency = item.medication.alarm?.schedule.frequency ?? .daily
+        alarmWeekday = item.medication.alarm?.schedule.weekday ?? calendar.component(.weekday, from: .now)
+        let alarmMinutes = item.medication.alarm?.schedule.minutesOfDay.first ?? minutes
+        alarmTime = calendar.date(
+            from: DateComponents(hour: alarmMinutes / 60, minute: alarmMinutes % 60)
+        ) ?? .now
         lifetimeText = item.currentInstance?.afterOpeningLifetimeDays.map(String.init) ?? ""
         hasPrintedExpiration = item.currentInstance?.printedExpirationDate != nil
         printedExpiration = item.currentInstance?.printedExpirationDate
@@ -59,11 +72,27 @@ private final class EditMedicationConfigurationModel {
         } else {
             schedule = nil
         }
+        let alarm: MedicationAlarm?
+        if alarmConfigured && usageType != .asNeeded {
+            let components = calendar.dateComponents([.hour, .minute], from: alarmTime)
+            let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
+            alarm = MedicationAlarm(
+                isEnabled: alarmEnabled,
+                schedule: MedicationSchedule(
+                    frequency: alarmFrequency,
+                    minutesOfDay: [minutes],
+                    weekday: alarmFrequency == .weekly ? alarmWeekday : nil
+                )
+            )
+        } else {
+            alarm = nil
+        }
         return MedicationConfigurationInput(
             defaultAmount: amount,
             usageType: schedule == nil ? usageType : .scheduled,
             schedule: schedule,
             reminderEnabled: reminderEnabled && schedule != nil,
+            alarm: alarm,
             printedExpirationDate: hasPrintedExpiration ? printedExpiration : nil,
             afterOpeningLifetimeDays: lifetime,
             notes: notes
@@ -77,6 +106,7 @@ struct EditMedicationConfigurationView: View {
     let store: MedicationStore
     @State private var model: EditMedicationConfigurationModel
     @State private var showsNotificationPermissionAlert = false
+    @State private var alarmPermissionMessage: String?
 
     init(item: MedicationOverview, store: MedicationStore) {
         medicationID = item.id
@@ -121,6 +151,7 @@ struct EditMedicationConfigurationView: View {
                             .accessibilityHint("Requests notification permission when enabled")
                     }
                 }
+                alarmSection
                 if store.medication(id: medicationID)?.currentInstance?.lifecycleState == .active {
                     Section("Current Device or Package") {
                         TextField("In-use lifetime in days (optional)", text: $model.lifetimeText)
@@ -166,6 +197,8 @@ struct EditMedicationConfigurationView: View {
             if model.usageType == .asNeeded {
                 model.tracksSchedule = false
                 model.reminderEnabled = false
+                model.alarmConfigured = false
+                model.alarmEnabled = false
             }
         }
         .onChange(of: model.tracksSchedule) {
@@ -180,6 +213,12 @@ struct EditMedicationConfigurationView: View {
         } message: {
             Text("Allow notifications in Settings to receive diaPilot medication reminders.")
         }
+        .alert("Medication alarms are turned off", isPresented: alarmPermissionIsPresented) {
+            Button("Open Settings") { openSettings() }
+            Button("Not Now", role: .cancel) {}
+        } message: {
+            Text(alarmPermissionMessage ?? MedicationAlarmDelivery.current.permissionDeniedMessage)
+        }
     }
 
     private var errorIsPresented: Binding<Bool> {
@@ -187,6 +226,46 @@ struct EditMedicationConfigurationView: View {
             get: { model.errorMessage != nil },
             set: { if !$0 { model.errorMessage = nil } }
         )
+    }
+
+    @ViewBuilder
+    private var alarmSection: some View {
+        Section {
+            if model.alarmConfigured {
+                Toggle("Alarm enabled", isOn: $model.alarmEnabled)
+                    .accessibilityHint("Uses a system alarm on iOS 26 or a notification fallback on earlier iOS versions")
+                Picker("Repeats", selection: $model.alarmFrequency) {
+                    Text("Daily").tag(ScheduleFrequency.daily)
+                    Text("Weekly").tag(ScheduleFrequency.weekly)
+                }
+                if model.alarmFrequency == .weekly {
+                    Picker("Day", selection: $model.alarmWeekday) {
+                        ForEach(Self.weekdays) { Text($0.name).tag($0.id) }
+                    }
+                }
+                DatePicker("Time", selection: $model.alarmTime, displayedComponents: .hourAndMinute)
+                Button("Delete Alarm", role: .destructive) {
+                    model.alarmConfigured = false
+                    model.alarmEnabled = false
+                }
+            } else {
+                Button("Add Medication Alarm", systemImage: "alarm.fill") {
+                    model.alarmConfigured = true
+                    model.alarmEnabled = true
+                }
+            }
+        } header: {
+            Text("Alarm")
+        } footer: {
+            Text(MedicationAlarmDelivery.current == .systemAlarm
+                 ? "Uses an Apple-supported diaPilot system alarm. It does not add an alarm to the Clock app."
+                 : "This iOS version uses a time-sensitive notification fallback. Regular medication notifications remain separate.")
+        }
+        .disabled(model.usageType == .asNeeded)
+        .onChange(of: model.alarmEnabled) { _, enabled in
+            guard enabled else { return }
+            Task { await requestAlarmAuthorization() }
+        }
     }
 
     private func save() async {
@@ -203,6 +282,14 @@ struct EditMedicationConfigurationView: View {
                 // The expiration edit is the relevant moment for its one-day-prior alert permission.
                 _ = await store.requestReminderAuthorization()
             }
+            if input.alarm?.isEnabled == true {
+                let authorization = await store.requestAlarmAuthorization()
+                if !authorization.isAuthorized {
+                    model.alarmEnabled = false
+                    alarmPermissionMessage = authorization.permissionDeniedMessage
+                    input = try model.input()
+                }
+            }
             try await store.updateConfiguration(medicationID: medicationID, input: input)
             dismiss()
         } catch {
@@ -216,6 +303,27 @@ struct EditMedicationConfigurationView: View {
             showsNotificationPermissionAlert = true
             return
         }
+    }
+
+    private var alarmPermissionIsPresented: Binding<Bool> {
+        Binding(
+            get: { alarmPermissionMessage != nil },
+            set: { if !$0 { alarmPermissionMessage = nil } }
+        )
+    }
+
+    private func requestAlarmAuthorization() async {
+        let result = await store.requestAlarmAuthorization()
+        guard result.isAuthorized else {
+            model.alarmEnabled = false
+            alarmPermissionMessage = result.permissionDeniedMessage
+            return
+        }
+    }
+
+    private func openSettings() {
+        guard let url = URL(string: UIApplication.openSettingsURLString) else { return }
+        UIApplication.shared.open(url)
     }
 
     private struct Weekday: Identifiable {

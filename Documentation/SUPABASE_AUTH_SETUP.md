@@ -1,6 +1,6 @@
 # Supabase Auth setup
 
-Dia Pilot contains no Supabase secret. A developer or release environment must supply only the project URL and the public publishable/anon client key.
+diaPilot contains no Supabase secret. A developer or release environment must supply only the project URL and the public publishable/anon client key.
 
 ## Local Xcode configuration
 
@@ -13,7 +13,7 @@ The checked-in `Base.xcconfig` loads the local file when present. CI may instead
 
 Never use a service-role, secret, or other privileged key in this iOS application. Rotate and remove it immediately if one is ever exposed.
 
-## Connected Dia Pilot project
+## Connected diaPilot project
 
 The repository is configured locally for the existing `diaPilot` Supabase project (`elnmouxnfkzqjltnvvho`). The local URL and enabled public publishable key live only in the ignored `Configurations/Supabase.xcconfig` file.
 
@@ -58,8 +58,8 @@ Google's client secret belongs only in Google/Supabase hosted configuration. Do 
 
 Email/password sign-up respects the project's Confirm Email setting:
 
-- When confirmation is enabled, Dia Pilot remains signed out and asks the user to open the verification email.
-- When confirmation is disabled, Supabase may return a session immediately and Dia Pilot signs in.
+- When confirmation is enabled, diaPilot remains signed out and asks the user to open the verification email.
+- When confirmation is disabled, Supabase may return a session immediately and diaPilot signs in.
 
 The repository's local Supabase config sets an eight-character minimum with letters and digits. Apply equivalent production Auth password policy in the hosted project; hosted Dashboard settings remain authoritative.
 
@@ -68,7 +68,7 @@ The repository's local Supabase config sets an eight-character minimum with lett
 - Create a test account and confirm the expected email-verification behavior.
 - Follow the verification link and sign in.
 - Request a password reset for both a registered and unregistered-looking address; the app should show the same privacy-preserving confirmation.
-- Open the recovery email on the test device, verify Dia Pilot opens, choose a new password, then sign in with it.
+- Open the recovery email on the test device, verify diaPilot opens, choose a new password, then sign in with it.
 - Relaunch the app and verify the session restores without flashing the wrong Profile state.
 - Complete native Apple sign-in on a physical device, cancel once, and verify cancellation remains on the authentication screen.
 - Complete Google sign-in and verify the system authentication session returns to DiaPilot.

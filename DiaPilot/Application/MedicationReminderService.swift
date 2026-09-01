@@ -1,4 +1,6 @@
 import Foundation
+@preconcurrency import AlarmKit
+import SwiftUI
 import UserNotifications
 
 enum MedicationNotificationKind: String, Equatable, Sendable {
@@ -309,5 +311,377 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
 final class NoopMedicationReminderService: MedicationReminderServicing {
     func requestAuthorization() async -> Bool { true }
     func reconcile(ownerID: UUID, medications: [MedicationOverview], now: Date) async {}
+    func deactivate() {}
+}
+
+enum MedicationAlarmDelivery: Equatable, Sendable {
+    case systemAlarm
+    case notificationFallback
+
+    static var current: Self {
+        if #available(iOS 26.0, *) { .systemAlarm } else { .notificationFallback }
+    }
+
+    var permissionDeniedMessage: String {
+        switch self {
+        case .systemAlarm:
+            "Medication alarms are turned off. Enable Alarms for diaPilot in Settings."
+        case .notificationFallback:
+            "Notifications are turned off. Enable notifications for diaPilot in Settings to receive alarm fallbacks."
+        }
+    }
+}
+
+struct MedicationAlarmAuthorizationResult: Equatable, Sendable {
+    let isAuthorized: Bool
+    let delivery: MedicationAlarmDelivery
+
+    var permissionDeniedMessage: String { delivery.permissionDeniedMessage }
+}
+
+struct MedicationAlarmReconcileResult: Equatable, Sendable {
+    let failedCount: Int
+    let delivery: MedicationAlarmDelivery
+
+    static func success(delivery: MedicationAlarmDelivery) -> Self {
+        Self(failedCount: 0, delivery: delivery)
+    }
+
+    var isSuccess: Bool { failedCount == 0 }
+
+    var message: String {
+        switch delivery {
+        case .systemAlarm:
+            "Your medication was saved, but its system alarm could not be scheduled. Check diaPilot’s alarm permission in Settings."
+        case .notificationFallback:
+            "Your medication was saved, but its alarm notification could not be scheduled. Check diaPilot’s notification permission in Settings."
+        }
+    }
+}
+
+struct MedicationAlarmRequest: Equatable, Sendable {
+    let id: UUID
+    let ownerID: UUID
+    let medicationID: UUID
+    let medicationName: String
+    let schedule: MedicationSchedule
+
+    var fingerprint: String {
+        [
+            ownerID.uuidString.lowercased(),
+            medicationID.uuidString.lowercased(),
+            medicationName,
+            schedule.frequency.rawValue,
+            schedule.minutesOfDay.map(String.init).joined(separator: ","),
+            schedule.weekday.map(String.init) ?? "-"
+        ].joined(separator: "|")
+    }
+}
+
+enum MedicationAlarmPlanner {
+    static func requests(ownerID: UUID, medications: [MedicationOverview]) -> [MedicationAlarmRequest] {
+        medications.compactMap { overview in
+            let medication = overview.medication
+            guard
+                medication.ownerID == ownerID,
+                medication.lifecycleState == .active,
+                overview.currentInstance?.lifecycleState != .finished,
+                let alarm = medication.alarm,
+                alarm.isEnabled,
+                alarm.isValid
+            else { return nil }
+
+            return MedicationAlarmRequest(
+                id: medication.id,
+                ownerID: ownerID,
+                medicationID: medication.id,
+                medicationName: medication.name,
+                schedule: alarm.schedule
+            )
+        }
+        .sorted { $0.id.uuidString < $1.id.uuidString }
+    }
+}
+
+@MainActor
+protocol MedicationAlarmServicing: AnyObject {
+    func requestAuthorization() async -> MedicationAlarmAuthorizationResult
+    func reconcile(ownerID: UUID, medications: [MedicationOverview]) async -> MedicationAlarmReconcileResult
+    func deactivate()
+}
+
+@MainActor
+final class LocalMedicationAlarmService: MedicationAlarmServicing {
+    private let center: UNUserNotificationCenter
+    private let defaults: UserDefaults
+    private let systemAlarmFingerprintsKey = "diaPilot.managedSystemAlarmFingerprints"
+    private let fallbackFingerprintsKey = "diaPilot.managedAlarmNotificationFingerprints"
+    private let fallbackIdentifierPrefix = "diaPilot.medicationAlarms."
+
+    init(
+        center: UNUserNotificationCenter = .current(),
+        defaults: UserDefaults = .standard
+    ) {
+        self.center = center
+        self.defaults = defaults
+    }
+
+    func requestAuthorization() async -> MedicationAlarmAuthorizationResult {
+        if #available(iOS 26.0, *) {
+            do {
+                let state = try await AlarmManager.shared.requestAuthorization()
+                return MedicationAlarmAuthorizationResult(
+                    isAuthorized: state == .authorized,
+                    delivery: .systemAlarm
+                )
+            } catch {
+                return MedicationAlarmAuthorizationResult(isAuthorized: false, delivery: .systemAlarm)
+            }
+        }
+
+        do {
+            let authorized = try await center.requestAuthorization(options: [.alert, .sound])
+            return MedicationAlarmAuthorizationResult(
+                isAuthorized: authorized,
+                delivery: .notificationFallback
+            )
+        } catch {
+            return MedicationAlarmAuthorizationResult(
+                isAuthorized: false,
+                delivery: .notificationFallback
+            )
+        }
+    }
+
+    func reconcile(
+        ownerID: UUID,
+        medications: [MedicationOverview]
+    ) async -> MedicationAlarmReconcileResult {
+        let requests = MedicationAlarmPlanner.requests(ownerID: ownerID, medications: medications)
+        if #available(iOS 26.0, *) {
+            removeFallbackNotifications()
+            return await reconcileSystemAlarms(requests)
+        }
+        return await reconcileFallbackNotifications(requests)
+    }
+
+    func deactivate() {
+        if #available(iOS 26.0, *) {
+            cancelAllSystemAlarms()
+        }
+        removeFallbackNotifications()
+    }
+
+    private func fallbackIdentifier(for id: UUID) -> String {
+        "\(fallbackIdentifierPrefix)\(id.uuidString.lowercased())"
+    }
+
+    private func storedFingerprints(forKey key: String) -> [String: String] {
+        defaults.dictionary(forKey: key) as? [String: String] ?? [:]
+    }
+
+    private func removeFallbackNotifications() {
+        let stored = storedFingerprints(forKey: fallbackFingerprintsKey)
+        let identifiers = stored.keys.compactMap(UUID.init(uuidString:)).map(fallbackIdentifier(for:))
+        guard !identifiers.isEmpty else { return }
+        center.removePendingNotificationRequests(withIdentifiers: identifiers)
+        center.removeDeliveredNotifications(withIdentifiers: identifiers)
+        defaults.removeObject(forKey: fallbackFingerprintsKey)
+    }
+
+    private func reconcileFallbackNotifications(
+        _ requests: [MedicationAlarmRequest]
+    ) async -> MedicationAlarmReconcileResult {
+        let delivery = MedicationAlarmDelivery.notificationFallback
+        let settings = await center.notificationSettings()
+        let isAuthorized = settings.authorizationStatus == .authorized
+            || settings.authorizationStatus == .provisional
+            || settings.authorizationStatus == .ephemeral
+        var stored = storedFingerprints(forKey: fallbackFingerprintsKey)
+        let desired = Dictionary(uniqueKeysWithValues: requests.map { ($0.id.uuidString, $0) })
+        let pendingIDs = Set(await center.pendingNotificationRequests().map(\.identifier))
+
+        for (idString, fingerprint) in Array(stored) {
+            guard let id = UUID(uuidString: idString) else {
+                stored.removeValue(forKey: idString)
+                continue
+            }
+            let identifier = fallbackIdentifier(for: id)
+            if desired[idString]?.fingerprint != fingerprint {
+                center.removePendingNotificationRequests(withIdentifiers: [identifier])
+                center.removeDeliveredNotifications(withIdentifiers: [identifier])
+                stored.removeValue(forKey: idString)
+            }
+        }
+
+        var failedCount = 0
+        for request in requests {
+            let idString = request.id.uuidString
+            let identifier = fallbackIdentifier(for: request.id)
+            guard stored[idString] != request.fingerprint || !pendingIDs.contains(identifier) else { continue }
+            guard isAuthorized else {
+                failedCount += 1
+                continue
+            }
+
+            let content = UNMutableNotificationContent()
+            content.title = "Time for \(request.medicationName)"
+            content.body = "Your medication alarm is due."
+            content.sound = .default
+            content.interruptionLevel = .timeSensitive
+            content.userInfo = [
+                "ownerID": request.ownerID.uuidString,
+                "medicationID": request.medicationID.uuidString,
+                "kind": "medicationAlarmFallback"
+            ]
+            let minutes = request.schedule.minutesOfDay[0]
+            var components = DateComponents()
+            components.hour = minutes / 60
+            components.minute = minutes % 60
+            if request.schedule.frequency == .weekly {
+                components.weekday = request.schedule.weekday
+            }
+            do {
+                try await center.add(
+                    UNNotificationRequest(
+                        identifier: identifier,
+                        content: content,
+                        trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
+                    )
+                )
+                stored[idString] = request.fingerprint
+            } catch {
+                failedCount += 1
+                stored.removeValue(forKey: idString)
+            }
+        }
+
+        defaults.set(stored, forKey: fallbackFingerprintsKey)
+        return MedicationAlarmReconcileResult(failedCount: failedCount, delivery: delivery)
+    }
+
+    @available(iOS 26.0, *)
+    private func reconcileSystemAlarms(
+        _ requests: [MedicationAlarmRequest]
+    ) async -> MedicationAlarmReconcileResult {
+        let manager = AlarmManager.shared
+        var stored = storedFingerprints(forKey: systemAlarmFingerprintsKey)
+        let desired = Dictionary(uniqueKeysWithValues: requests.map { ($0.id.uuidString, $0) })
+        let scheduledIDs = Set((try? manager.alarms.map(\.id)) ?? [])
+
+        for (idString, fingerprint) in Array(stored) {
+            guard let id = UUID(uuidString: idString) else {
+                stored.removeValue(forKey: idString)
+                continue
+            }
+            if desired[idString]?.fingerprint != fingerprint {
+                try? manager.cancel(id: id)
+                stored.removeValue(forKey: idString)
+            }
+        }
+
+        var failedCount = 0
+        for request in requests {
+            let idString = request.id.uuidString
+            guard stored[idString] != request.fingerprint || !scheduledIDs.contains(request.id) else { continue }
+            guard manager.authorizationState == .authorized else {
+                failedCount += 1
+                continue
+            }
+
+            do {
+                _ = try await manager.schedule(
+                    id: request.id,
+                    configuration: alarmConfiguration(for: request)
+                )
+                stored[idString] = request.fingerprint
+            } catch {
+                failedCount += 1
+                stored.removeValue(forKey: idString)
+            }
+        }
+
+        defaults.set(stored, forKey: systemAlarmFingerprintsKey)
+        return MedicationAlarmReconcileResult(failedCount: failedCount, delivery: .systemAlarm)
+    }
+
+    @available(iOS 26.0, *)
+    private func alarmConfiguration(
+        for request: MedicationAlarmRequest
+    ) -> AlarmManager.AlarmConfiguration<MedicationAlarmMetadata> {
+        let minutes = request.schedule.minutesOfDay[0]
+        let time = Alarm.Schedule.Relative.Time(hour: minutes / 60, minute: minutes % 60)
+        let recurrence: Alarm.Schedule.Relative.Recurrence = switch request.schedule.frequency {
+        case .daily:
+            .weekly([.sunday, .monday, .tuesday, .wednesday, .thursday, .friday, .saturday])
+        case .weekly:
+            .weekly([localeWeekday(request.schedule.weekday ?? 1)])
+        }
+        let schedule = Alarm.Schedule.relative(.init(time: time, repeats: recurrence))
+        let title = LocalizedStringResource(stringLiteral: "Time for \(request.medicationName)")
+        let alert: AlarmPresentation.Alert
+        if #available(iOS 26.1, *) {
+            alert = AlarmPresentation.Alert(title: title)
+        } else {
+            alert = AlarmPresentation.Alert(
+                title: title,
+                stopButton: AlarmButton(text: "Stop", textColor: .white, systemImageName: "stop.fill")
+            )
+        }
+        let attributes = AlarmAttributes(
+            presentation: AlarmPresentation(alert: alert),
+            metadata: MedicationAlarmMetadata(
+                ownerID: request.ownerID,
+                medicationID: request.medicationID,
+                medicationName: request.medicationName
+            ),
+            tintColor: DiaPilotStyle.appPrimary
+        )
+        return .alarm(schedule: schedule, attributes: attributes)
+    }
+
+    @available(iOS 26.0, *)
+    private func localeWeekday(_ calendarWeekday: Int) -> Locale.Weekday {
+        switch calendarWeekday {
+        case 2: .monday
+        case 3: .tuesday
+        case 4: .wednesday
+        case 5: .thursday
+        case 6: .friday
+        case 7: .saturday
+        default: .sunday
+        }
+    }
+
+    @available(iOS 26.0, *)
+    private func cancelAllSystemAlarms() {
+        let stored = storedFingerprints(forKey: systemAlarmFingerprintsKey)
+        for id in stored.keys.compactMap(UUID.init(uuidString:)) {
+            try? AlarmManager.shared.cancel(id: id)
+        }
+        defaults.removeObject(forKey: systemAlarmFingerprintsKey)
+    }
+}
+
+@available(iOS 26.0, *)
+private struct MedicationAlarmMetadata: AlarmMetadata {
+    let ownerID: UUID
+    let medicationID: UUID
+    let medicationName: String
+}
+
+@MainActor
+final class NoopMedicationAlarmService: MedicationAlarmServicing {
+    func requestAuthorization() async -> MedicationAlarmAuthorizationResult {
+        MedicationAlarmAuthorizationResult(isAuthorized: true, delivery: .current)
+    }
+
+    func reconcile(
+        ownerID: UUID,
+        medications: [MedicationOverview]
+    ) async -> MedicationAlarmReconcileResult {
+        .success(delivery: .current)
+    }
+
     func deactivate() {}
 }

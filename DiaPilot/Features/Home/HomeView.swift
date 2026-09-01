@@ -68,7 +68,7 @@ struct HomeView: View {
                 .presentationDetents([.medium])
                 .presentationDragIndicator(.visible)
             }
-            .alert("Unable to load medications", isPresented: loadErrorIsPresented) {
+            .alert("Medication attention needed", isPresented: loadErrorIsPresented) {
                 Button("Try Again") { Task { await store.load() } }
                 Button("Dismiss", role: .cancel) { store.clearError() }
             } message: {

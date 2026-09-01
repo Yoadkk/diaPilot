@@ -1,4 +1,5 @@
 import XCTest
+import UIKit
 @testable import DiaPilot
 
 final class BrandingTests: XCTestCase {
@@ -12,6 +13,11 @@ final class BrandingTests: XCTestCase {
 
         XCTAssertEqual(appInfo["CFBundleDisplayName"] as? String, "diaPilot")
         XCTAssertEqual(widgetInfo["CFBundleDisplayName"] as? String, "diaPilot Widgets")
+    }
+
+    func testBrandLogoResolvesAsAnOriginalImageAsset() {
+        let image = UIImage(named: "diaPilot Icon")
+        XCTAssertNotNil(image)
     }
 
     private func propertyList(at url: URL) throws -> [String: Any] {

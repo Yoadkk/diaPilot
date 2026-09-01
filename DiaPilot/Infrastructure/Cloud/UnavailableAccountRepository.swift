@@ -11,7 +11,7 @@ struct UnavailableAccountRepository: AccountRepository {
         throw AccountRepositoryError.configurationMissing
     }
 
-    func signInWithApple(idToken: String, nonce: String) async throws -> UserProfile {
+    func signInWithApple(idToken: String, nonce: String, displayName: String?) async throws -> UserProfile {
         throw AccountRepositoryError.configurationMissing
     }
 

@@ -14,7 +14,8 @@ final class AppContainer {
         inMemory: Bool = false,
         accountRepository injectedAccountRepository: (any AccountRepository)? = nil,
         widgetSnapshotWriter injectedWidgetSnapshotWriter: (any MedicationWidgetSnapshotWriting)? = nil,
-        reminderService injectedReminderService: (any MedicationReminderServicing)? = nil
+        reminderService injectedReminderService: (any MedicationReminderServicing)? = nil,
+        alarmService injectedAlarmService: (any MedicationAlarmServicing)? = nil
     ) throws {
         let schema = Schema([
             MedicationRecord.self,
@@ -44,7 +45,9 @@ final class AppContainer {
             catalog: try MedicationCatalog.bundled(),
             widgetSnapshotWriter: widgetSnapshotWriter,
             reminderService: injectedReminderService
-                ?? (inMemory ? NoopMedicationReminderService() : LocalMedicationReminderService())
+                ?? (inMemory ? NoopMedicationReminderService() : LocalMedicationReminderService()),
+            alarmService: injectedAlarmService
+                ?? (inMemory ? NoopMedicationAlarmService() : LocalMedicationAlarmService())
         )
         deepLinkRouter = DiaPilotDeepLinkRouter()
 

@@ -170,14 +170,105 @@ final class MedicationNotificationPlannerTests: XCTestCase {
         XCTAssertNotEqual(dates[1].timeIntervalSince(dates[0]), 24 * 60 * 60)
     }
 
+    func testMedicationAlarmPlannerSupportsDailyAndWeeklySchedules() throws {
+        let dailyAlarm = MedicationAlarm(
+            isEnabled: true,
+            schedule: MedicationSchedule(frequency: .daily, minutesOfDay: [22 * 60], weekday: nil)
+        )
+        let weeklyAlarm = MedicationAlarm(
+            isEnabled: true,
+            schedule: MedicationSchedule(frequency: .weekly, minutesOfDay: [20 * 60], weekday: 5)
+        )
+        let requests = MedicationAlarmPlanner.requests(
+            ownerID: ownerA,
+            medications: [
+                makeOverview(ownerID: ownerA, schedule: nil, name: "Tresiba", alarm: dailyAlarm),
+                makeOverview(ownerID: ownerA, schedule: nil, name: "Ozempic", alarm: weeklyAlarm)
+            ]
+        )
+
+        let tresiba = try XCTUnwrap(requests.first { $0.medicationName == "Tresiba" })
+        XCTAssertEqual(tresiba.schedule.frequency, .daily)
+        XCTAssertEqual(tresiba.schedule.minutesOfDay, [22 * 60])
+        XCTAssertNil(tresiba.schedule.weekday)
+
+        let ozempic = try XCTUnwrap(requests.first { $0.medicationName == "Ozempic" })
+        XCTAssertEqual(ozempic.schedule.frequency, .weekly)
+        XCTAssertEqual(ozempic.schedule.minutesOfDay, [20 * 60])
+        XCTAssertEqual(ozempic.schedule.weekday, 5)
+    }
+
+    func testDisabledFinishedAndOtherOwnerAlarmsAreNotScheduled() {
+        let enabled = MedicationAlarm(
+            isEnabled: true,
+            schedule: MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        )
+        let disabled = MedicationAlarm(isEnabled: false, schedule: enabled.schedule)
+        let requests = MedicationAlarmPlanner.requests(
+            ownerID: ownerA,
+            medications: [
+                makeOverview(ownerID: ownerA, schedule: nil, alarm: disabled),
+                makeOverview(ownerID: ownerA, schedule: nil, lifecycleState: .finished, alarm: enabled),
+                makeOverview(ownerID: ownerB, schedule: nil, alarm: enabled)
+            ]
+        )
+
+        XCTAssertTrue(requests.isEmpty)
+    }
+
+    func testAlarmFingerprintChangesWhenEditedButNotWhenDoseIsLogged() throws {
+        let medicationID = UUID()
+        let alarm = MedicationAlarm(
+            isEnabled: true,
+            schedule: MedicationSchedule(frequency: .weekly, minutesOfDay: [20 * 60], weekday: 5)
+        )
+        let original = makeOverview(id: medicationID, ownerID: ownerA, schedule: nil, alarm: alarm)
+        let logged = makeOverview(
+            id: medicationID,
+            ownerID: ownerA,
+            schedule: nil,
+            logs: [makeLog(ownerID: ownerA, medicationID: medicationID, timestamp: date(2026, 9, 1, 20))],
+            alarm: alarm
+        )
+        var editedAlarm = alarm
+        editedAlarm.schedule.minutesOfDay = [21 * 60]
+
+        let originalRequest = try XCTUnwrap(
+            MedicationAlarmPlanner.requests(ownerID: ownerA, medications: [original]).first
+        )
+        let loggedRequest = try XCTUnwrap(
+            MedicationAlarmPlanner.requests(ownerID: ownerA, medications: [logged]).first
+        )
+        let editedRequest = try XCTUnwrap(
+            MedicationAlarmPlanner.requests(
+                ownerID: ownerA,
+                medications: [makeOverview(
+                    id: medicationID,
+                    ownerID: ownerA,
+                    schedule: nil,
+                    alarm: editedAlarm
+                )]
+            ).first
+        )
+
+        XCTAssertEqual(originalRequest.fingerprint, loggedRequest.fingerprint)
+        XCTAssertNotEqual(originalRequest.fingerprint, editedRequest.fingerprint)
+    }
+
     @MainActor
     func testMedicationSessionDeactivationCancelsReminderSession() throws {
         let reminder = ReminderServiceSpy()
-        let container = try AppContainer(inMemory: true, reminderService: reminder)
+        let alarm = AlarmServiceSpy()
+        let container = try AppContainer(
+            inMemory: true,
+            reminderService: reminder,
+            alarmService: alarm
+        )
 
         container.medicationStore.deactivate()
 
         XCTAssertEqual(reminder.deactivateCount, 1)
+        XCTAssertEqual(alarm.deactivateCount, 1)
     }
 
     private func plan(
@@ -238,7 +329,8 @@ final class MedicationNotificationPlannerTests: XCTestCase {
         logs: [DoseLog] = [],
         openedAt: Date? = nil,
         printedExpiration: Date? = nil,
-        afterOpeningDays: Int? = nil
+        afterOpeningDays: Int? = nil,
+        alarm: MedicationAlarm? = nil
     ) -> MedicationOverview {
         let start = openedAt ?? date(2026, 8, 1)
         let medication = Medication(
@@ -251,6 +343,7 @@ final class MedicationNotificationPlannerTests: XCTestCase {
             doseUnit: .units,
             schedule: schedule,
             reminderEnabled: reminderEnabled,
+            alarm: alarm,
             startedAt: start,
             createdAt: start,
             updatedAt: start,
@@ -312,5 +405,23 @@ private final class ReminderServiceSpy: MedicationReminderServicing {
 
     func requestAuthorization() async -> Bool { true }
     func reconcile(ownerID: UUID, medications: [MedicationOverview], now: Date) async {}
+    func deactivate() { deactivateCount += 1 }
+}
+
+@MainActor
+private final class AlarmServiceSpy: MedicationAlarmServicing {
+    private(set) var deactivateCount = 0
+
+    func requestAuthorization() async -> MedicationAlarmAuthorizationResult {
+        MedicationAlarmAuthorizationResult(isAuthorized: true, delivery: .current)
+    }
+
+    func reconcile(
+        ownerID: UUID,
+        medications: [MedicationOverview]
+    ) async -> MedicationAlarmReconcileResult {
+        .success(delivery: .current)
+    }
+
     func deactivate() { deactivateCount += 1 }
 }

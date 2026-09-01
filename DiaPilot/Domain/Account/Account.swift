@@ -37,6 +37,7 @@ enum AccountEvent: Equatable, Sendable {
 enum AccountRepositoryError: Error, Equatable, Sendable {
     case cancelled
     case configurationMissing
+    case providerUnavailable
     case invalidCredentials
     case emailNotConfirmed
     case weakPassword
