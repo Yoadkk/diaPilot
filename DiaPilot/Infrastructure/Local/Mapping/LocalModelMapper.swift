@@ -10,15 +10,18 @@ enum LocalMappingError: Error {
 
 enum LocalModelMapper {
     static func medication(from record: MedicationRecord) throws -> Medication {
-        guard let usageType = MedicationUsageType(rawValue: record.usageTypeRaw) else {
+        guard let storedUsageType = MedicationUsageType(rawValue: record.usageTypeRaw) else {
             throw LocalMappingError.invalidUsageType(record.usageTypeRaw)
         }
+        let usageType = storedUsageType.migratedTrackingMode(
+            hasSchedule: record.scheduleFrequencyRaw != nil
+        )
         guard let deliveryMethod = DeliveryMethod(rawValue: record.deliveryMethodRaw) else {
             throw LocalMappingError.invalidDeliveryMethod(record.deliveryMethodRaw)
         }
 
         let schedule: MedicationSchedule?
-        if let rawFrequency = record.scheduleFrequencyRaw {
+        if usageType != .asNeeded, let rawFrequency = record.scheduleFrequencyRaw {
             guard let frequency = ScheduleFrequency(rawValue: rawFrequency) else {
                 throw LocalMappingError.invalidScheduleFrequency(rawFrequency)
             }
@@ -37,7 +40,9 @@ enum LocalModelMapper {
         }
 
         let alarm: MedicationAlarm?
-        if let rawFrequency = record.alarmFrequencyRaw, let minute = record.alarmMinuteOfDay {
+        if usageType == .scheduled,
+           let rawFrequency = record.alarmFrequencyRaw,
+           let minute = record.alarmMinuteOfDay {
             guard let frequency = ScheduleFrequency(rawValue: rawFrequency) else {
                 throw LocalMappingError.invalidScheduleFrequency(rawFrequency)
             }
@@ -62,7 +67,7 @@ enum LocalModelMapper {
             defaultDose: record.defaultDose,
             doseUnit: DoseUnit(rawValue: record.doseUnitRaw),
             schedule: schedule,
-            reminderEnabled: record.reminderEnabled,
+            reminderEnabled: usageType == .scheduled && record.reminderEnabled,
             alarm: alarm,
             startedAt: record.startedAt,
             createdAt: record.createdAt,
@@ -78,15 +83,18 @@ enum LocalModelMapper {
     }
 
     static func pen(from record: PenRecord) throws -> Pen {
-        guard let usageType = MedicationUsageType(rawValue: record.usageTypeRaw) else {
+        guard let storedUsageType = MedicationUsageType(rawValue: record.usageTypeRaw) else {
             throw LocalMappingError.invalidUsageType(record.usageTypeRaw)
         }
+        let usageType = storedUsageType.migratedTrackingMode(
+            hasSchedule: record.scheduleFrequencyRaw != nil
+        )
         guard let state = PenLifecycleState(rawValue: record.lifecycleStateRaw) else {
             throw LocalMappingError.invalidLifecycleState(record.lifecycleStateRaw)
         }
 
         let schedule: MedicationSchedule?
-        if let rawFrequency = record.scheduleFrequencyRaw {
+        if usageType != .asNeeded, let rawFrequency = record.scheduleFrequencyRaw {
             guard let frequency = ScheduleFrequency(rawValue: rawFrequency) else {
                 throw LocalMappingError.invalidScheduleFrequency(rawFrequency)
             }

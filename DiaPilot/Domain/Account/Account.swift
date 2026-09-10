@@ -1,10 +1,32 @@
 import Foundation
 
+enum AccountAuthenticationProvider: String, Equatable, Sendable {
+    case email
+    case apple
+    case google
+    case other
+}
+
 struct UserProfile: Equatable, Sendable {
     let id: UUID
     let email: String
     var displayName: String?
     let isEmailVerified: Bool
+    let authenticationProvider: AccountAuthenticationProvider
+
+    init(
+        id: UUID,
+        email: String,
+        displayName: String?,
+        isEmailVerified: Bool,
+        authenticationProvider: AccountAuthenticationProvider = .email
+    ) {
+        self.id = id
+        self.email = email
+        self.displayName = displayName
+        self.isEmailVerified = isEmailVerified
+        self.authenticationProvider = authenticationProvider
+    }
 
     var preferredName: String {
         displayName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty

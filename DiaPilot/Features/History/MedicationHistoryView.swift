@@ -103,9 +103,14 @@ struct MedicationInstanceHistoryRow: View {
 
     private var lifecycleTitle: String {
         switch item.instance.lifecycleState {
-        case .active: item.instance.homePresentationState(on: .now) == .expired ? "Active · Expired" : "Active"
-        case .finished: "Finished"
-        case .archived: "Archived"
+        case .active:
+            if item.instance.homePresentationState(on: .now) == .expired {
+                String(localized: "Active · Expired", locale: AppPreferences.localizationLocale)
+            } else {
+                String(localized: "Active", locale: AppPreferences.localizationLocale)
+            }
+        case .finished: String(localized: "Finished", locale: AppPreferences.localizationLocale)
+        case .archived: String(localized: "Archived", locale: AppPreferences.localizationLocale)
         }
     }
 }

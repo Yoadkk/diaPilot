@@ -87,19 +87,26 @@ struct MedicationWidgetRoutine: Codable, Equatable, Sendable {
     let weekday: Int?
 
     func conciseText(on date: Date, calendar: Calendar = .current) -> String {
-        guard let time = calendar.date(
+        var localizedCalendar = calendar
+        localizedCalendar.locale = AppPreferences.localizationLocale
+        guard let time = localizedCalendar.date(
             bySettingHour: minutesOfDay / 60,
             minute: minutesOfDay % 60,
             second: 0,
             of: date
         ) else { return "" }
-        let timeText = time.formatted(date: .omitted, time: .shortened)
+        let timeText = time.formatted(
+            .dateTime.hour().minute().locale(AppPreferences.localizationLocale)
+        )
         switch frequency {
         case .daily:
-            return "Daily · \(timeText)"
+            return String(
+                localized: "Daily · \(timeText)",
+                locale: AppPreferences.localizationLocale
+            )
         case .weekly:
             guard let weekday, (1...7).contains(weekday) else { return timeText }
-            return "\(calendar.shortWeekdaySymbols[weekday - 1]) · \(timeText)"
+            return "\(localizedCalendar.shortWeekdaySymbols[weekday - 1]) · \(timeText)"
         }
     }
 }
@@ -131,26 +138,32 @@ struct MedicationWidgetExpiration: Codable, Equatable, Hashable, Sendable {
     var fullText: String {
         switch kind {
         case .unknown:
-            "Expiration unknown"
+            String(localized: "Expiration unknown", locale: AppPreferences.localizationLocale)
         case .daysRemaining:
             if let daysRemaining {
-                "\(daysRemaining) day\(daysRemaining == 1 ? "" : "s") left"
+                String(
+                    localized: "\(daysRemaining) days left",
+                    locale: AppPreferences.localizationLocale
+                )
             } else {
-                "Expiration unknown"
+                String(localized: "Expiration unknown", locale: AppPreferences.localizationLocale)
             }
         case .expiresToday:
-            "Expires today"
+            String(localized: "Expires today", locale: AppPreferences.localizationLocale)
         case .expired:
-            "Expired"
+            String(localized: "Expired", locale: AppPreferences.localizationLocale)
         }
     }
 
     var conciseText: String {
         switch kind {
-        case .unknown: "Unknown"
-        case .daysRemaining: daysRemaining.map { "\($0) days" } ?? "Unknown"
-        case .expiresToday: "Today"
-        case .expired: "Expired"
+        case .unknown: String(localized: "Unknown", locale: AppPreferences.localizationLocale)
+        case .daysRemaining:
+            daysRemaining.map {
+                String(localized: "\($0) days", locale: AppPreferences.localizationLocale)
+            } ?? String(localized: "Unknown", locale: AppPreferences.localizationLocale)
+        case .expiresToday: String(localized: "Today", locale: AppPreferences.localizationLocale)
+        case .expired: String(localized: "Expired", locale: AppPreferences.localizationLocale)
         }
     }
 }

@@ -25,10 +25,17 @@ struct RootTabView: View {
         .sheet(isPresented: $accountStore.isPasswordRecoveryPresented) {
             PasswordRecoveryView(accountStore: accountStore)
         }
-        .alert(accountStore.notice?.title ?? "Account request failed", isPresented: noticeIsPresented) {
+        .alert(
+            accountStore.notice?.title
+                ?? String(localized: "Account request failed", locale: AppPreferences.localizationLocale),
+            isPresented: noticeIsPresented
+        ) {
             Button("OK", role: .cancel) { accountStore.dismissNotice() }
         } message: {
-            Text(accountStore.notice?.message ?? "Please try again.")
+            Text(
+                accountStore.notice?.message
+                    ?? String(localized: "Please try again.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -105,8 +112,8 @@ private struct ProtectedTabView: View {
                     Tab("Log", systemImage: "list.clipboard.fill", value: .log) {
                         MedicationLogView(store: store)
                     }
-                    Tab("Profile", systemImage: "person.crop.circle.fill", value: .profile) {
-                        ProfileView(accountStore: accountStore)
+                    Tab("Settings", systemImage: "gearshape.fill", value: .settings) {
+                        SettingsView(accountStore: accountStore, store: store)
                     }
                 }
             } else {
@@ -117,9 +124,9 @@ private struct ProtectedTabView: View {
                     MedicationLogView(store: store)
                         .tabItem { Label("Log", systemImage: "list.clipboard.fill") }
                         .tag(AppTab.log)
-                    ProfileView(accountStore: accountStore)
-                        .tabItem { Label("Profile", systemImage: "person.crop.circle.fill") }
-                        .tag(AppTab.profile)
+                    SettingsView(accountStore: accountStore, store: store)
+                        .tabItem { Label("Settings", systemImage: "gearshape.fill") }
+                        .tag(AppTab.settings)
                 }
             }
         }
@@ -156,10 +163,10 @@ private struct ProtectedTabView: View {
     }
 }
 
-private enum AppTab: Hashable {
+enum AppTab: Hashable, CaseIterable {
     case home
     case log
-    case profile
+    case settings
 }
 
 private struct AuthenticationResolvingView: View {

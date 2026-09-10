@@ -37,10 +37,22 @@
 	<string>$(SUPABASE_PUBLISHABLE_KEY)</string>
 	<key>DiaPilotSupabaseURL</key>
 	<string>$(SUPABASE_URL)</string>
+	<key>DiaPilotPrivacyPolicyURL</key>
+	<string>$(DIAPILOT_PRIVACY_POLICY_URL)</string>
+	<key>DiaPilotTermsOfUseURL</key>
+	<string>$(DIAPILOT_TERMS_OF_USE_URL)</string>
+	<key>DiaPilotSupportURL</key>
+	<string>$(DIAPILOT_SUPPORT_URL)</string>
+	<key>DiaPilotFeedbackURL</key>
+	<string>$(DIAPILOT_FEEDBACK_URL)</string>
+	<key>DiaPilotSupportEmail</key>
+	<string>$(DIAPILOT_SUPPORT_EMAIL)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSAlarmKitUsageDescription</key>
-	<string>diaPilot uses alarms to alert you when a scheduled medication is due.</string>
+	<string>diaPilot uses priority reminders to alert you when a planned medication is due.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

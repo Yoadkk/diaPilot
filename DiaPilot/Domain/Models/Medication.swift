@@ -12,7 +12,7 @@ struct Medication: Identifiable, Codable, Equatable, Sendable {
     /// The user explicitly opted in to local notifications for this routine.
     /// Existing scheduled medications default to off so an upgrade never enables alerts silently.
     var reminderEnabled: Bool = false
-    /// A prominent medication alarm. This is intentionally separate from routine notifications.
+    /// Optional high-priority delivery for a medication reminder. The UI presents this under Notifications.
     var alarm: MedicationAlarm? = nil
     /// User-entered start date. Pens additionally retain their precise opening date on `Pen`.
     var startedAt: Date? = nil
@@ -41,15 +41,23 @@ enum MedicationLifecycleState: String, Codable, CaseIterable, Sendable {
 enum MedicationUsageType: String, Codable, CaseIterable, Sendable {
     case scheduled
     case asNeeded
+    /// Retained only so stores created before Tracking Mode can be migrated safely.
     case other
 }
 
 extension MedicationUsageType {
+    static let trackingModeCases: [Self] = [.scheduled, .asNeeded]
+
+    func migratedTrackingMode(hasSchedule: Bool) -> Self {
+        guard self == .other else { return self }
+        return hasSchedule ? .scheduled : .asNeeded
+    }
+
     var displayName: String {
         switch self {
-        case .scheduled: "Planned"
-        case .asNeeded: "As needed"
-        case .other: "Other"
+        case .scheduled: String(localized: "Planned", locale: AppPreferences.localizationLocale)
+        case .asNeeded: String(localized: "As Needed", locale: AppPreferences.localizationLocale)
+        case .other: String(localized: "As Needed", locale: AppPreferences.localizationLocale)
         }
     }
 }
@@ -76,12 +84,12 @@ extension DeliveryMethod {
 
     var displayName: String {
         switch self {
-        case .pen: "Pen"
-        case .injection: "Injection"
-        case .oral: "Oral"
-        case .inhaled: "Inhaled"
-        case .pump: "Pump"
-        case .other: "Other"
+        case .pen: String(localized: "Pen", locale: AppPreferences.localizationLocale)
+        case .injection: String(localized: "Injection", locale: AppPreferences.localizationLocale)
+        case .oral: String(localized: "Oral", locale: AppPreferences.localizationLocale)
+        case .inhaled: String(localized: "Inhaled", locale: AppPreferences.localizationLocale)
+        case .pump: String(localized: "Pump", locale: AppPreferences.localizationLocale)
+        case .other: String(localized: "Other", locale: AppPreferences.localizationLocale)
         }
     }
 
@@ -111,7 +119,15 @@ struct DoseUnit: RawRepresentable, Codable, Hashable, Sendable {
     static let doseSteps = Self(rawValue: "dose steps")
     static let inhaledUnits = Self(rawValue: "inhaled units")
 
-    var displayName: String { rawValue }
+    var displayName: String {
+        switch self {
+        case .units: String(localized: "units", locale: AppPreferences.localizationLocale)
+        case .tablets: String(localized: "tablets", locale: AppPreferences.localizationLocale)
+        case .doseSteps: String(localized: "dose steps", locale: AppPreferences.localizationLocale)
+        case .inhaledUnits: String(localized: "inhaled units", locale: AppPreferences.localizationLocale)
+        default: rawValue
+        }
+    }
 }
 
 struct MedicationSchedule: Codable, Equatable, Sendable {

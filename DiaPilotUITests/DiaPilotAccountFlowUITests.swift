@@ -84,6 +84,28 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
+    func testHebrewAuthenticationUsesLocalizedRTLNavigation() {
+        continueAfterFailure = false
+        let app = XCUIApplication()
+        app.launchArguments = ["-ui-test-hebrew"]
+        app.launch()
+
+        let emailSignIn = app.buttons["auth-email-sign-in"]
+        XCTAssertTrue(emailSignIn.waitForExistence(timeout: 5))
+        XCTAssertEqual(emailSignIn.label, "כניסה באמצעות דוא״ל")
+        XCTAssertTrue(app.staticTexts["מעקב תרופות ברור, רגוע ותמיד בהישג יד."].exists)
+        attachScreenshot(named: "account-05-hebrew-rtl", to: self)
+
+        emailSignIn.tap()
+        let navigationBar = app.navigationBars["כניסה"]
+        XCTAssertTrue(navigationBar.waitForExistence(timeout: 5))
+        XCTAssertTrue(navigationBar.buttons["ביטול"].exists)
+        XCTAssertTrue(app.textFields["account-email-field"].exists)
+        XCTAssertTrue(app.secureTextFields["account-password-field"].exists)
+        attachScreenshot(named: "account-06-hebrew-sign-in-rtl", to: self)
+    }
+
+    @MainActor
     private func scrollToHittable(_ element: XCUIElement, in app: XCUIApplication) {
         for _ in 0..<6 where !element.isHittable {
             app.swipeUp()

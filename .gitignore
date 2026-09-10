@@ -24,6 +24,7 @@ xcuserdata/
 *.pem
 *.key
 Supabase.xcconfig
+Release.xcconfig
 supabase/.temp/
 
 # Reproducible research, scratch space, and bulk generated QA evidence.

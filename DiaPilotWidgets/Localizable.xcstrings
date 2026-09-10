@@ -1,0 +1,428 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ · %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@ · %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ · %@"
+          }
+        }
+      }
+    },
+    "%@, %@": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "new",
+            "value": "%1$@, %2$@"
+          }
+        },
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@, %@"
+          }
+        }
+      }
+    },
+    "%lld days": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld ימים"
+          }
+        }
+      }
+    },
+    "%lld days left": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "נותרו %lld ימים"
+          }
+        }
+      }
+    },
+    "%lld more medications": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עוד %lld תרופות"
+          }
+        }
+      }
+    },
+    "+%lld": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "+%lld"
+          }
+        }
+      }
+    },
+    "Current item finished": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הפריט הנוכחי הסתיים"
+          }
+        }
+      }
+    },
+    "Daily · %@": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומי · %@"
+          }
+        }
+      }
+    },
+    "Dark": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "כהה"
+          }
+        }
+      }
+    },
+    "Default": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "ברירת מחדל"
+          }
+        }
+      }
+    },
+    "diaPilot Gentle": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diaPilot עדין"
+          }
+        }
+      }
+    },
+    "diaPilot Pulse": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diaPilot פעימה"
+          }
+        }
+      }
+    },
+    "English": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "English"
+          }
+        }
+      }
+    },
+    "Expiration unknown": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תאריך התפוגה לא ידוע"
+          }
+        }
+      }
+    },
+    "Expired": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פג תוקף"
+          }
+        }
+      }
+    },
+    "Expires today": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "התוקף פג היום"
+          }
+        }
+      }
+    },
+    "Finished": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הסתיים"
+          }
+        }
+      }
+    },
+    "Light": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "בהיר"
+          }
+        }
+      }
+    },
+    "Log": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "יומן"
+          }
+        }
+      }
+    },
+    "Log %@": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום %@"
+          }
+        }
+      }
+    },
+    "Log %@ dose": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום מנה של %@"
+          }
+        }
+      }
+    },
+    "Log Dose": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "רישום מנה"
+          }
+        }
+      }
+    },
+    "No active medications": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תרופות פעילות"
+          }
+        }
+      }
+    },
+    "No active medications. Open diaPilot to add one.": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "אין תרופות פעילות. פתחו את diaPilot כדי להוסיף תרופה."
+          }
+        }
+      }
+    },
+    "Open diaPilot": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתיחת diaPilot"
+          }
+        }
+      }
+    },
+    "Open diaPilot to add one": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את diaPilot כדי להוסיף תרופה"
+          }
+        }
+      }
+    },
+    "Open diaPilot to add one.": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את diaPilot כדי להוסיף תרופה."
+          }
+        }
+      }
+    },
+    "Open diaPilot to view medications": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו את diaPilot כדי להציג תרופות"
+          }
+        }
+      }
+    },
+    "Open to view medications": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "פתחו כדי להציג תרופות"
+          }
+        }
+      }
+    },
+    "See up to three medications and open Quick Log for the most relevant one.": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הציגו עד שלוש תרופות ופתחו רישום מהיר עבור הרלוונטית ביותר."
+          }
+        }
+      }
+    },
+    "Sign in or refresh your medication status.": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היכנסו לחשבון או רעננו את מצב התרופות."
+          }
+        }
+      }
+    },
+    "System": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לפי המערכת"
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "היום"
+          }
+        }
+      }
+    },
+    "Unknown": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "לא ידוע"
+          }
+        }
+      }
+    },
+    "View %@": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת %@"
+          }
+        }
+      }
+    },
+    "View Medication": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "הצגת התרופה"
+          }
+        }
+      }
+    },
+    "diaPilot": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diaPilot"
+          }
+        }
+      }
+    },
+    "diaPilot Medication": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "תרופת diaPilot"
+          }
+        }
+      }
+    },
+    "diaPilot · Add medication": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diaPilot · הוספת תרופה"
+          }
+        }
+      }
+    },
+    "diaPilot · Open to view": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "diaPilot · פתיחה להצגה"
+          }
+        }
+      }
+    },
+    "עברית": {
+      "localizations": {
+        "he": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "עברית"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

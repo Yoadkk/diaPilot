@@ -66,19 +66,27 @@ extension View {
 extension ExpirationPresentation {
     var conciseText: String {
         switch self {
-        case .noKnownExpiration: "Unknown"
+        case .noKnownExpiration: String(localized: "Unknown", locale: AppPreferences.localizationLocale)
         case let .daysRemaining(days): "\(days)"
-        case .expiresToday: "Today"
-        case .expired: "Expired"
+        case .expiresToday: String(localized: "Today", locale: AppPreferences.localizationLocale)
+        case .expired: String(localized: "Expired", locale: AppPreferences.localizationLocale)
         }
     }
 
     var fullText: String {
         switch self {
-        case .noKnownExpiration: "Expiration unknown"
-        case let .daysRemaining(days): "\(days) day\(days == 1 ? "" : "s") left"
-        case .expiresToday: "Expires today"
-        case .expired: "Expired"
+        case .noKnownExpiration:
+            String(localized: "Expiration unknown", locale: AppPreferences.localizationLocale)
+        case let .daysRemaining(days):
+            if days == 1 {
+                String(localized: "1 day left", locale: AppPreferences.localizationLocale)
+            } else {
+                String(localized: "\(days) days left", locale: AppPreferences.localizationLocale)
+            }
+        case .expiresToday:
+            String(localized: "Expires today", locale: AppPreferences.localizationLocale)
+        case .expired:
+            String(localized: "Expired", locale: AppPreferences.localizationLocale)
         }
     }
 

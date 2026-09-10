@@ -75,7 +75,10 @@ struct StartReplacementView: View {
         .alert("Replacement wasn’t started", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { errorMessage = nil }
         } message: {
-            Text(errorMessage ?? "Please review the new item details.")
+            Text(
+                errorMessage
+                    ?? String(localized: "Please review the new item details.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -116,7 +119,8 @@ struct StartReplacementView: View {
             )
             dismiss()
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "The replacement could not be started."
+            errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? String(localized: "The replacement could not be started.", locale: AppPreferences.localizationLocale)
         }
     }
 }

@@ -4,6 +4,7 @@ import SwiftData
 enum RepositoryError: Error, Equatable {
     case medicationNotFound
     case penNotFound
+    case doseLogNotFound
     case ownerMismatch
     case medicationMismatch
     case historicalSnapshotMismatch
@@ -15,11 +16,13 @@ enum RepositoryError: Error, Equatable {
     case penNotArchived
     case insufficientRemainingQuantity
     case identityMutation
+    case doseLogIdentityMutation
 }
 
 @ModelActor
 actor SwiftDataMedicationRepository: MedicationRepository {
     func medicationOverviews(ownerID: UUID, asOf date: Date) throws -> [MedicationOverview] {
+        try migrateLegacyTrackingModes(ownerID: ownerID)
         let medicationDescriptor = FetchDescriptor<MedicationRecord>(
             predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
         )
@@ -80,6 +83,7 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         ownerID: UUID,
         asOf date: Date
     ) throws -> [MedicationInstanceOverview] {
+        try migrateLegacyTrackingModes(ownerID: ownerID)
         let medicationDescriptor = FetchDescriptor<MedicationRecord>(
             predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
         )
@@ -117,6 +121,7 @@ actor SwiftDataMedicationRepository: MedicationRepository {
     }
 
     func homePens(ownerID: UUID, asOf date: Date) throws -> [HomePen] {
+        try migrateLegacyTrackingModes(ownerID: ownerID)
         let medicationDescriptor = FetchDescriptor<MedicationRecord>(
             predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
         )
@@ -344,6 +349,37 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         try modelContext.save()
     }
 
+    func updateDoseLog(_ log: DoseLog, ownerID: UUID) throws {
+        guard log.ownerID == ownerID else {
+            throw RepositoryError.ownerMismatch
+        }
+        let logID = log.id
+        let descriptor = FetchDescriptor<DoseLogRecord>(
+            predicate: #Predicate {
+                $0.id == logID && $0.ownerID == ownerID && $0.deletedAt == nil
+            }
+        )
+        guard let record = try modelContext.fetch(descriptor).first else {
+            throw RepositoryError.doseLogNotFound
+        }
+        guard
+            record.medicationID == log.medicationID,
+            record.medicationName == log.medicationName,
+            record.penID == log.penID,
+            record.amount == log.amount,
+            record.unitRaw == log.unit.rawValue,
+            record.createdAt == log.createdAt
+        else {
+            throw RepositoryError.doseLogIdentityMutation
+        }
+
+        record.timestamp = log.timestamp
+        record.notes = log.notes
+        record.updatedAt = log.updatedAt
+        record.syncStatusRaw = LocalSyncStatus.pendingUpload.rawValue
+        try modelContext.save()
+    }
+
     func updateMedicationConfiguration(
         medication: Medication,
         currentInstance: Pen?,
@@ -428,15 +464,110 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         try modelContext.save()
     }
 
+    func deleteAllData(ownerID: UUID) throws {
+        let logDescriptor = FetchDescriptor<DoseLogRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID }
+        )
+        let penDescriptor = FetchDescriptor<PenRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID }
+        )
+        let medicationDescriptor = FetchDescriptor<MedicationRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID }
+        )
+
+        for record in try modelContext.fetch(logDescriptor) {
+            modelContext.delete(record)
+        }
+        for record in try modelContext.fetch(penDescriptor) {
+            modelContext.delete(record)
+        }
+        for record in try modelContext.fetch(medicationDescriptor) {
+            modelContext.delete(record)
+        }
+        try modelContext.save()
+    }
+
     private func validateSchedule(
         _ schedule: MedicationSchedule?,
         usageType: MedicationUsageType
     ) throws {
         guard
             schedule?.isValid != false,
+            usageType != .scheduled || schedule != nil,
             usageType != .asNeeded || schedule == nil
         else {
             throw RepositoryError.invalidSchedule
         }
+    }
+
+    /// V1 previously exposed a third "other/flexible" mode. Existing rows are
+    /// retained and mapped deterministically: rows with a routine become Planned;
+    /// rows without one become As Needed and routine notifications are disabled.
+    private func migrateLegacyTrackingModes(ownerID: UUID) throws {
+        let medicationDescriptor = FetchDescriptor<MedicationRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        let penDescriptor = FetchDescriptor<PenRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        var didChange = false
+
+        for record in try modelContext.fetch(medicationDescriptor) {
+            var recordChanged = false
+            if record.usageTypeRaw == MedicationUsageType.other.rawValue {
+                record.usageTypeRaw = record.scheduleFrequencyRaw == nil
+                    ? MedicationUsageType.asNeeded.rawValue
+                    : MedicationUsageType.scheduled.rawValue
+                recordChanged = true
+            }
+            if record.usageTypeRaw == MedicationUsageType.asNeeded.rawValue,
+               record.scheduleFrequencyRaw != nil
+                || !record.scheduledMinutesOfDayRaw.isEmpty
+                || record.scheduleWeekday != nil
+                || record.reminderEnabled
+                || record.alarmEnabled
+                || record.alarmFrequencyRaw != nil
+                || record.alarmMinuteOfDay != nil
+                || record.alarmWeekday != nil {
+                record.scheduleFrequencyRaw = nil
+                record.scheduledMinutesOfDayRaw = ""
+                record.scheduleWeekday = nil
+                record.reminderEnabled = false
+                record.alarmEnabled = false
+                record.alarmFrequencyRaw = nil
+                record.alarmMinuteOfDay = nil
+                record.alarmWeekday = nil
+                recordChanged = true
+            }
+            if recordChanged {
+                record.syncStatusRaw = LocalSyncStatus.pendingUpload.rawValue
+                didChange = true
+            }
+        }
+
+        for record in try modelContext.fetch(penDescriptor) {
+            var recordChanged = false
+            if record.usageTypeRaw == MedicationUsageType.other.rawValue {
+                record.usageTypeRaw = record.scheduleFrequencyRaw == nil
+                    ? MedicationUsageType.asNeeded.rawValue
+                    : MedicationUsageType.scheduled.rawValue
+                recordChanged = true
+            }
+            if record.usageTypeRaw == MedicationUsageType.asNeeded.rawValue,
+               record.scheduleFrequencyRaw != nil
+                || !record.scheduledMinutesOfDayRaw.isEmpty
+                || record.scheduleWeekday != nil {
+                record.scheduleFrequencyRaw = nil
+                record.scheduledMinutesOfDayRaw = ""
+                record.scheduleWeekday = nil
+                recordChanged = true
+            }
+            if recordChanged {
+                record.syncStatusRaw = LocalSyncStatus.pendingUpload.rawValue
+                didChange = true
+            }
+        }
+
+        if didChange { try modelContext.save() }
     }
 }

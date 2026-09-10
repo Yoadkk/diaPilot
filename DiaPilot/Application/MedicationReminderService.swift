@@ -52,7 +52,10 @@ enum MedicationNotificationPlanner {
 
         for overview in eligible {
             let medication = overview.medication
-            if medication.reminderEnabled, let schedule = medication.schedule, schedule.isValid {
+            if medication.usageType == .scheduled,
+               medication.reminderEnabled,
+               let schedule = medication.schedule,
+               schedule.isValid {
                 repeating.append(contentsOf: routineRequests(
                     ownerID: ownerID,
                     medication: medication,
@@ -109,8 +112,14 @@ enum MedicationNotificationPlanner {
                 ownerID: ownerID,
                 medicationID: medication.id,
                 kind: .routine,
-                title: "Time for \(medication.name)",
-                body: "Your scheduled \(medication.name) dose is due.",
+                title: String(
+                    localized: "Medication reminder",
+                    locale: AppPreferences.localizationLocale
+                ),
+                body: String(
+                    localized: "A planned medication is due.",
+                    locale: AppPreferences.localizationLocale
+                ),
                 dateComponents: components,
                 repeats: true,
                 fireDate: nil
@@ -151,8 +160,14 @@ enum MedicationNotificationPlanner {
                     ownerID: ownerID,
                     medicationID: medication.id,
                     kind: .missedRoutine,
-                    title: "Did you forget \(medication.name)?",
-                    body: "No dose has been logged for today’s scheduled medication.",
+                    title: String(
+                        localized: "Medication check-in",
+                        locale: AppPreferences.localizationLocale
+                    ),
+                    body: String(
+                        localized: "No dose has been logged for today’s scheduled medication.",
+                        locale: AppPreferences.localizationLocale
+                    ),
                     dateComponents: fullDateComponents(for: fireDate, calendar: calendar),
                     repeats: false,
                     fireDate: fireDate
@@ -195,8 +210,14 @@ enum MedicationNotificationPlanner {
             ownerID: ownerID,
             medicationID: overview.id,
             kind: .expirationTomorrow,
-            title: "\(overview.medication.name) expires tomorrow",
-            body: "Your current \(overview.medication.name) is expected to reach its in-use expiration tomorrow.",
+            title: String(
+                localized: "Medication ending soon",
+                locale: AppPreferences.localizationLocale
+            ),
+            body: String(
+                localized: "A current medication is expected to reach its in-use expiration tomorrow.",
+                locale: AppPreferences.localizationLocale
+            ),
             dateComponents: fullDateComponents(for: fireDate, calendar: calendar),
             repeats: false,
             fireDate: fireDate
@@ -237,7 +258,7 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
 
     init(
         center: UNUserNotificationCenter = .current(),
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = AppPreferences.sharedDefaults
     ) {
         self.center = center
         self.defaults = defaults
@@ -270,7 +291,7 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
             let content = UNMutableNotificationContent()
             content.title = planned.title
             content.body = planned.body
-            content.sound = .default
+            content.sound = notificationSound(ReminderSound.load(from: defaults))
             content.userInfo = [
                 "ownerID": planned.ownerID.uuidString,
                 "medicationID": planned.medicationID.uuidString,
@@ -305,6 +326,11 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
         center.removeDeliveredNotifications(withIdentifiers: identifiers)
         defaults.removeObject(forKey: managedIdentifiersKey)
     }
+
+    private func notificationSound(_ sound: ReminderSound) -> UNNotificationSound {
+        guard let filename = sound.bundledFilename else { return .default }
+        return UNNotificationSound(named: UNNotificationSoundName(rawValue: filename))
+    }
 }
 
 @MainActor
@@ -325,9 +351,15 @@ enum MedicationAlarmDelivery: Equatable, Sendable {
     var permissionDeniedMessage: String {
         switch self {
         case .systemAlarm:
-            "Medication alarms are turned off. Enable Alarms for diaPilot in Settings."
+            String(
+                localized: "Priority medication reminders are turned off. Enable Alarms for diaPilot in Settings.",
+                locale: AppPreferences.localizationLocale
+            )
         case .notificationFallback:
-            "Notifications are turned off. Enable notifications for diaPilot in Settings to receive alarm fallbacks."
+            String(
+                localized: "Notifications are turned off. Enable notifications for diaPilot in Settings to receive priority medication reminders.",
+                locale: AppPreferences.localizationLocale
+            )
         }
     }
 }
@@ -352,9 +384,15 @@ struct MedicationAlarmReconcileResult: Equatable, Sendable {
     var message: String {
         switch delivery {
         case .systemAlarm:
-            "Your medication was saved, but its system alarm could not be scheduled. Check diaPilot’s alarm permission in Settings."
+            String(
+                localized: "Your medication was saved, but its priority reminder could not be scheduled. Check diaPilot’s Alarms permission in Settings.",
+                locale: AppPreferences.localizationLocale
+            )
         case .notificationFallback:
-            "Your medication was saved, but its alarm notification could not be scheduled. Check diaPilot’s notification permission in Settings."
+            String(
+                localized: "Your medication was saved, but its priority reminder could not be scheduled. Check diaPilot’s notification permission in Settings.",
+                locale: AppPreferences.localizationLocale
+            )
         }
     }
 }
@@ -376,6 +414,10 @@ struct MedicationAlarmRequest: Equatable, Sendable {
             schedule.weekday.map(String.init) ?? "-"
         ].joined(separator: "|")
     }
+
+    func fallbackFingerprint(sound: ReminderSound) -> String {
+        "\(fingerprint)|\(sound.rawValue)"
+    }
 }
 
 enum MedicationAlarmPlanner {
@@ -385,6 +427,7 @@ enum MedicationAlarmPlanner {
             guard
                 medication.ownerID == ownerID,
                 medication.lifecycleState == .active,
+                medication.usageType == .scheduled,
                 overview.currentInstance?.lifecycleState != .finished,
                 let alarm = medication.alarm,
                 alarm.isEnabled,
@@ -420,7 +463,7 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
 
     init(
         center: UNUserNotificationCenter = .current(),
-        defaults: UserDefaults = .standard
+        defaults: UserDefaults = AppPreferences.sharedDefaults
     ) {
         self.center = center
         self.defaults = defaults
@@ -493,6 +536,7 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
         _ requests: [MedicationAlarmRequest]
     ) async -> MedicationAlarmReconcileResult {
         let delivery = MedicationAlarmDelivery.notificationFallback
+        let sound = ReminderSound.load(from: defaults)
         let settings = await center.notificationSettings()
         let isAuthorized = settings.authorizationStatus == .authorized
             || settings.authorizationStatus == .provisional
@@ -507,7 +551,8 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
                 continue
             }
             let identifier = fallbackIdentifier(for: id)
-            if desired[idString]?.fingerprint != fingerprint {
+            let desiredFingerprint = desired[idString].map { $0.fallbackFingerprint(sound: sound) }
+            if desiredFingerprint != fingerprint {
                 center.removePendingNotificationRequests(withIdentifiers: [identifier])
                 center.removeDeliveredNotifications(withIdentifiers: [identifier])
                 stored.removeValue(forKey: idString)
@@ -518,16 +563,23 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
         for request in requests {
             let idString = request.id.uuidString
             let identifier = fallbackIdentifier(for: request.id)
-            guard stored[idString] != request.fingerprint || !pendingIDs.contains(identifier) else { continue }
+            let fingerprint = request.fallbackFingerprint(sound: sound)
+            guard stored[idString] != fingerprint || !pendingIDs.contains(identifier) else { continue }
             guard isAuthorized else {
                 failedCount += 1
                 continue
             }
 
             let content = UNMutableNotificationContent()
-            content.title = "Time for \(request.medicationName)"
-            content.body = "Your medication alarm is due."
-            content.sound = .default
+            content.title = String(
+                localized: "Medication reminder",
+                locale: AppPreferences.localizationLocale
+            )
+            content.body = String(
+                localized: "Your priority medication reminder is due.",
+                locale: AppPreferences.localizationLocale
+            )
+            content.sound = notificationSound(sound)
             content.interruptionLevel = .timeSensitive
             content.userInfo = [
                 "ownerID": request.ownerID.uuidString,
@@ -549,7 +601,7 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
                         trigger: UNCalendarNotificationTrigger(dateMatching: components, repeats: true)
                     )
                 )
-                stored[idString] = request.fingerprint
+                stored[idString] = fingerprint
             } catch {
                 failedCount += 1
                 stored.removeValue(forKey: idString)
@@ -558,6 +610,11 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
 
         defaults.set(stored, forKey: fallbackFingerprintsKey)
         return MedicationAlarmReconcileResult(failedCount: failedCount, delivery: delivery)
+    }
+
+    private func notificationSound(_ sound: ReminderSound) -> UNNotificationSound {
+        guard let filename = sound.bundledFilename else { return .default }
+        return UNNotificationSound(named: UNNotificationSoundName(rawValue: filename))
     }
 
     @available(iOS 26.0, *)
@@ -618,7 +675,7 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
             .weekly([localeWeekday(request.schedule.weekday ?? 1)])
         }
         let schedule = Alarm.Schedule.relative(.init(time: time, repeats: recurrence))
-        let title = LocalizedStringResource(stringLiteral: "Time for \(request.medicationName)")
+        let title: LocalizedStringResource = "Medication reminder"
         let alert: AlarmPresentation.Alert
         if #available(iOS 26.1, *) {
             alert = AlarmPresentation.Alert(title: title)

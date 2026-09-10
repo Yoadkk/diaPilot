@@ -12,6 +12,19 @@ final class MedicationNotificationPlannerTests: XCTestCase {
         XCTAssertTrue(requests.filter { $0.kind == .routine || $0.kind == .missedRoutine }.isEmpty)
     }
 
+    func testAsNeededMedicationNeverProducesRoutineOrMissedRequests() {
+        let schedule = MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        let overview = makeOverview(
+            ownerID: ownerA,
+            schedule: schedule,
+            usageType: .asNeeded
+        )
+
+        let requests = plan([overview], now: date(2026, 9, 1, 7), horizon: 2)
+
+        XCTAssertTrue(requests.filter { $0.kind == .routine || $0.kind == .missedRoutine }.isEmpty)
+    }
+
     func testDailyRoutineUsesCalendarTimeAndCreatesEachCalendarDaysFallback() throws {
         let schedule = MedicationSchedule(frequency: .daily, minutesOfDay: [12 * 60], weekday: nil)
         let requests = plan(
@@ -149,6 +162,29 @@ final class MedicationNotificationPlannerTests: XCTestCase {
         XCTAssertTrue(requests.allSatisfy { $0.ownerID == ownerA })
         XCTAssertFalse(requests.contains { $0.title.contains("Private B") })
         XCTAssertTrue(requests.allSatisfy { $0.identifier.contains(ownerA.uuidString.lowercased()) })
+    }
+
+    func testNotificationCopyDoesNotExposeMedicationNames() {
+        let privateName = "Private medication name"
+        let schedule = MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        let requests = plan(
+            [
+                makeOverview(
+                    ownerID: ownerA,
+                    schedule: schedule,
+                    name: privateName,
+                    openedAt: date(2026, 8, 1),
+                    printedExpiration: date(2026, 9, 2),
+                    afterOpeningDays: 90
+                )
+            ],
+            now: date(2026, 9, 1, 7),
+            horizon: 1
+        )
+
+        XCTAssertFalse(requests.isEmpty)
+        XCTAssertTrue(requests.allSatisfy { !$0.title.contains(privateName) })
+        XCTAssertTrue(requests.allSatisfy { !$0.body.contains(privateName) })
     }
 
     func testDailyFallbackUsesCalendarDaysAcrossDSTInsteadOfFixed24HourIntervals() throws {
@@ -330,14 +366,15 @@ final class MedicationNotificationPlannerTests: XCTestCase {
         openedAt: Date? = nil,
         printedExpiration: Date? = nil,
         afterOpeningDays: Int? = nil,
-        alarm: MedicationAlarm? = nil
+        alarm: MedicationAlarm? = nil,
+        usageType: MedicationUsageType = .scheduled
     ) -> MedicationOverview {
         let start = openedAt ?? date(2026, 8, 1)
         let medication = Medication(
             id: id,
             ownerID: ownerID,
             name: name,
-            usageType: schedule == nil ? .other : .scheduled,
+            usageType: usageType,
             deliveryMethod: printedExpiration == nil && afterOpeningDays == nil ? .oral : .pen,
             defaultDose: 1,
             doseUnit: .units,

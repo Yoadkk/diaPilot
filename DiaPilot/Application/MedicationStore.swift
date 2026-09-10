@@ -47,15 +47,15 @@ enum MedicationActionError: LocalizedError, Equatable {
 
     var errorDescription: String? {
         switch self {
-        case .notAuthenticated: "Sign in to access medication data."
-        case .invalidAmount: "Enter an amount greater than zero."
-        case .invalidLifetime: "In-use lifetime must be zero days or more."
-        case .invalidQuantity: "Starting quantity must be greater than zero."
-        case .futureStartDate: "The start date cannot be in the future."
-        case .insufficientRemainingQuantity: "That amount is greater than the remaining quantity."
-        case .medicationNotActive: "This medication is no longer active."
-        case .invalidSchedule: "Choose a valid schedule for this medication."
-        case .invalidAlarm: "Choose a valid daily or weekly medication alarm."
+        case .notAuthenticated: String(localized: "Sign in to access medication data.", locale: AppPreferences.localizationLocale)
+        case .invalidAmount: String(localized: "Enter an amount greater than zero.", locale: AppPreferences.localizationLocale)
+        case .invalidLifetime: String(localized: "In-use lifetime must be zero days or more.", locale: AppPreferences.localizationLocale)
+        case .invalidQuantity: String(localized: "Starting quantity must be greater than zero.", locale: AppPreferences.localizationLocale)
+        case .futureStartDate: String(localized: "The start date cannot be in the future.", locale: AppPreferences.localizationLocale)
+        case .insufficientRemainingQuantity: String(localized: "That amount is greater than the remaining quantity.", locale: AppPreferences.localizationLocale)
+        case .medicationNotActive: String(localized: "This medication is no longer active.", locale: AppPreferences.localizationLocale)
+        case .invalidSchedule: String(localized: "Choose a valid schedule for this medication.", locale: AppPreferences.localizationLocale)
+        case .invalidAlarm: String(localized: "Choose a valid daily or weekly priority reminder.", locale: AppPreferences.localizationLocale)
         }
     }
 }
@@ -109,7 +109,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
             try await reload(ownerID: userID, revision: revision)
         } catch {
             guard sessionRevision == revision, ownerID == userID else { return }
-            errorMessage = "Your medication data could not be loaded."
+            errorMessage = String(
+                localized: "Your medication data could not be loaded.",
+                locale: AppPreferences.localizationLocale
+            )
             throw error
         }
     }
@@ -124,6 +127,17 @@ final class MedicationStore: AuthenticatedUserDataSession {
         alarmService.deactivate()
     }
 
+    func deleteLocalData(userID: UUID) async throws {
+        sessionRevision += 1
+        ownerID = nil
+        isLoading = false
+        clearVisibleData()
+        widgetSnapshotWriter.clear()
+        reminderService.deactivate()
+        alarmService.deactivate()
+        try await repository.deleteAllData(ownerID: userID)
+    }
+
     func catalogResults(matching query: String) -> [CatalogMedicationPresentation] {
         catalog.search(query)
     }
@@ -135,6 +149,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     func instance(id: UUID) -> MedicationInstanceOverview? {
         medicationInstances.first { $0.id == id }
+    }
+
+    func log(id: UUID) -> DoseLog? {
+        recentLogs.first { $0.id == id }
     }
 
     func load() async {
@@ -151,7 +169,10 @@ final class MedicationStore: AuthenticatedUserDataSession {
             try await reload(ownerID: ownerID, revision: revision)
         } catch {
             guard sessionRevision == revision, self.ownerID == ownerID else { return }
-            errorMessage = "Your medication data could not be loaded."
+            errorMessage = String(
+                localized: "Your medication data could not be loaded.",
+                locale: AppPreferences.localizationLocale
+            )
         }
     }
 
@@ -165,6 +186,22 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     func requestAlarmAuthorization() async -> MedicationAlarmAuthorizationResult {
         await alarmService.requestAuthorization()
+    }
+
+    func refreshNotificationSchedules(now: Date = .now) async {
+        guard let ownerID else { return }
+        await reminderService.reconcile(
+            ownerID: ownerID,
+            medications: activeMedications,
+            now: now
+        )
+        let result = await alarmService.reconcile(
+            ownerID: ownerID,
+            medications: activeMedications
+        )
+        if !result.isSuccess {
+            errorMessage = result.message
+        }
     }
 
     func visual(for presentation: CatalogMedicationPresentation) -> MedicationVisual {
@@ -206,7 +243,9 @@ final class MedicationStore: AuthenticatedUserDataSession {
         guard input.openedAt <= now else {
             throw MedicationActionError.futureStartDate
         }
-        guard !input.reminderEnabled || input.schedule != nil else {
+        guard input.usageType != .scheduled || input.schedule != nil,
+              input.usageType != .asNeeded || input.schedule == nil,
+              !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule
         }
         guard input.alarm?.isValid != false,
@@ -310,6 +349,23 @@ final class MedicationStore: AuthenticatedUserDataSession {
         await load()
     }
 
+    func updateDoseLog(
+        id: UUID,
+        timestamp: Date,
+        notes: String?,
+        now: Date = .now
+    ) async throws {
+        let ownerID = try authenticatedOwnerID()
+        guard var log = log(id: id), log.ownerID == ownerID else {
+            throw RepositoryError.doseLogNotFound
+        }
+        log.timestamp = timestamp
+        log.notes = notes?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty
+        log.updatedAt = now
+        try await repository.updateDoseLog(log, ownerID: ownerID)
+        await load()
+    }
+
     func finishMedication(id: UUID, at date: Date = .now) async throws {
         let ownerID = try authenticatedOwnerID()
         try await repository.finishMedication(id: id, ownerID: ownerID, at: date)
@@ -351,6 +407,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
             throw MedicationActionError.invalidLifetime
         }
         guard input.schedule?.isValid != false,
+              input.usageType != .scheduled || input.schedule != nil,
               input.usageType != .asNeeded || input.schedule == nil,
               !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule

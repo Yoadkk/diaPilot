@@ -14,10 +14,12 @@ protocol MedicationRepository: Sendable {
     func deleteArchivedPen(id: UUID, ownerID: UUID, at date: Date) async throws
     func startReplacement(_ pen: Pen, ownerID: UUID, at date: Date) async throws
     func createDoseLog(_ log: DoseLog, ownerID: UUID) async throws
+    func updateDoseLog(_ log: DoseLog, ownerID: UUID) async throws
     func updateMedicationConfiguration(
         medication: Medication,
         currentInstance: Pen?,
         ownerID: UUID
     ) async throws
     func finishMedication(id: UUID, ownerID: UUID, at date: Date) async throws
+    func deleteAllData(ownerID: UUID) async throws
 }

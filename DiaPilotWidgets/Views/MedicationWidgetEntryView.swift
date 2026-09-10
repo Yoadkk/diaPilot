@@ -33,6 +33,17 @@ struct MedicationWidgetEntryView: View {
     }
 
     var body: some View {
+        let language = AppPreferences.language
+        if let locale = language.locale, let direction = language.layoutDirection {
+            widgetBody
+                .environment(\.locale, locale)
+                .environment(\.layoutDirection, direction)
+        } else {
+            widgetBody
+        }
+    }
+
+    private var widgetBody: some View {
         Group {
             if let snapshot = entry.snapshot, snapshot.isValid(at: entry.date) {
                 if snapshot.medications.isEmpty {
@@ -98,7 +109,7 @@ private struct SmallMedicationWidgetView: View {
                 .minimumScaleFactor(0.75)
             Link(destination: item.primaryDeepLink.url) {
                 HStack(spacing: 4) {
-                    Image(systemName: item.isLoggable ? "plus.circle.fill" : "arrow.right.circle.fill")
+                    Image(systemName: item.isLoggable ? "plus.circle.fill" : "arrow.forward.circle.fill")
                     Text(item.isLoggable ? "Log Dose" : "View Medication")
                         .lineLimit(1)
                     Spacer(minLength: 0)
@@ -113,7 +124,9 @@ private struct SmallMedicationWidgetView: View {
     }
 
     private var statusText: String {
-        item.currentItemFinished ? "Current item finished" : item.expiration(at: date).fullText
+        item.currentItemFinished
+            ? String(localized: "Current item finished", locale: AppPreferences.localizationLocale)
+            : item.expiration(at: date).fullText
     }
 
     private var statusColor: Color {
@@ -163,7 +176,7 @@ private struct MediumMedicationWidgetView: View {
                                 .lineLimit(1)
                         }
                         Spacer(minLength: 4)
-                        Image(systemName: "chevron.right")
+                        Image(systemName: "chevron.forward")
                             .font(.caption2.bold())
                             .foregroundStyle(.tertiary)
                             .accessibilityHidden(true)
@@ -177,7 +190,9 @@ private struct MediumMedicationWidgetView: View {
     }
 
     private func statusText(for item: MedicationWidgetItem) -> String {
-        if item.currentItemFinished { return "Current item finished" }
+        if item.currentItemFinished {
+            return String(localized: "Current item finished", locale: AppPreferences.localizationLocale)
+        }
         let expiration = item.expiration(at: date).conciseText
         guard let routine = item.routine?.conciseText(on: date), !routine.isEmpty else {
             return expiration
@@ -199,7 +214,7 @@ private struct AccessoryCircularMedicationView: View {
             Image(systemName: item.isLoggable ? "syringe.fill" : "cross.case.fill")
                 .font(.title2.weight(.semibold))
                 .widgetAccentable()
-            Image(systemName: item.isLoggable ? "plus.circle.fill" : "arrow.right.circle.fill")
+            Image(systemName: item.isLoggable ? "plus.circle.fill" : "arrow.forward.circle.fill")
                 .font(.caption2)
                 .offset(x: 12, y: 12)
         }
@@ -214,9 +229,12 @@ private struct AccessoryRectangularMedicationView: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 2) {
-            Label(item.isLoggable ? "Log Dose" : item.displayName, systemImage: "cross.case.fill")
-                .font(.headline)
-                .lineLimit(1)
+            HStack(spacing: 5) {
+                DiaPilotWidgetLogo(size: 16, accessory: true)
+                Text(item.isLoggable ? "Log Dose" : item.displayName)
+                    .font(.headline)
+                    .lineLimit(1)
+            }
             Text(item.isLoggable ? "\(item.displayName) · \(scheduleOrStatus)" : statusText)
                 .font(.caption)
                 .lineLimit(1)
@@ -228,7 +246,9 @@ private struct AccessoryRectangularMedicationView: View {
     }
 
     private var statusText: String {
-        item.currentItemFinished ? "Current item finished" : item.expiration(at: date).fullText
+        item.currentItemFinished
+            ? String(localized: "Current item finished", locale: AppPreferences.localizationLocale)
+            : item.expiration(at: date).fullText
     }
 
     private var scheduleOrStatus: String {
@@ -247,14 +267,16 @@ private struct AccessoryInlineMedicationView: View {
     }
 
     private var statusText: String {
-        item.currentItemFinished ? "Finished" : item.expiration(at: date).conciseText
+        item.currentItemFinished
+            ? String(localized: "Finished", locale: AppPreferences.localizationLocale)
+            : item.expiration(at: date).conciseText
     }
 }
 
 private struct BrandHeader: View {
     var body: some View {
         HStack(spacing: 5) {
-            DiaPilotWidgetLogo(size: 18)
+            DiaPilotWidgetLogo(size: 18, accessory: false)
             Text("diaPilot")
                 .font(.caption.weight(.bold))
                 .foregroundStyle(.primary)
@@ -272,7 +294,7 @@ private struct OpenDiaPilotWidgetView: View {
             case .accessoryCircular:
                 ZStack {
                     AccessoryWidgetBackground()
-                    DiaPilotWidgetLogo(size: 28)
+                    DiaPilotWidgetLogo(size: 28, accessory: true)
                 }
             case .accessoryRectangular:
                 VStack(alignment: .leading) {
@@ -284,7 +306,7 @@ private struct OpenDiaPilotWidgetView: View {
                 Label {
                     Text("diaPilot · Open to view")
                 } icon: {
-                    DiaPilotWidgetLogo(size: 14)
+                    DiaPilotWidgetLogo(size: 14, accessory: true)
                 }
             default:
                 VStack(alignment: .leading, spacing: 10) {
@@ -352,14 +374,17 @@ private struct EmptyMedicationWidgetView: View {
 
 private struct DiaPilotWidgetLogo: View {
     let size: CGFloat
+    let accessory: Bool
 
     var body: some View {
         Image("diaPilot Icon")
             .resizable()
-            .renderingMode(.original)
+            .renderingMode(accessory ? .template : .original)
             .scaledToFit()
             .frame(width: size, height: size)
             .clipShape(.rect(cornerRadius: size * 0.22))
+            .foregroundStyle(.primary)
+            .widgetAccentable()
             .accessibilityHidden(true)
     }
 }

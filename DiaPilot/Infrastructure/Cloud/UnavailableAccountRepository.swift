@@ -31,6 +31,10 @@ struct UnavailableAccountRepository: AccountRepository {
         throw AccountRepositoryError.configurationMissing
     }
 
+    func deleteAccount(appleAuthorizationCode: String?) async throws {
+        throw AccountRepositoryError.configurationMissing
+    }
+
     func requestPasswordReset(email: String) async throws {
         throw AccountRepositoryError.configurationMissing
     }

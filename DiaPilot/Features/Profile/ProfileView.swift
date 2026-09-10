@@ -1,13 +1,23 @@
+import AuthenticationServices
 import SwiftUI
+import UIKit
 
-struct ProfileView: View {
+struct SettingsView: View {
     let accountStore: AccountStore
-    @State private var presentedSheet: ProfileSheet?
+    let store: MedicationStore
+    @State private var presentedSheet: SettingsSheet?
     @State private var confirmsSignOut = false
+    @State private var confirmsAccountDeletion = false
+    @AppStorage(
+        AppPreferences.appearanceKey,
+        store: AppPreferences.sharedDefaults
+    ) private var appearanceRaw = AppAppearance.system.rawValue
+    @AppStorage(
+        AppPreferences.languageKey,
+        store: AppPreferences.sharedDefaults
+    ) private var languageRaw = AppLanguage.system.rawValue
 
     var body: some View {
-        @Bindable var accountStore = accountStore
-
         NavigationStack {
             Group {
                 switch accountStore.state {
@@ -16,20 +26,24 @@ struct ProfileView: View {
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                         .accessibilityIdentifier("profile-resolving")
                 case let .signedIn(profile):
-                    SignedInProfileView(
-                        profile: profile,
-                        edit: { presentedSheet = .edit(profile) },
-                        signOut: { confirmsSignOut = true }
-                    )
+                    settingsList(profile: profile)
                 }
             }
             .background(DiaPilotStyle.appBackground)
-            .navigationTitle("Profile")
+            .navigationTitle("Settings")
+            .navigationDestination(for: SettingsDestination.self) { destination in
+                switch destination {
+                case .notifications:
+                    MedicationNotificationSettingsView(store: store)
+                }
+            }
         }
         .sheet(item: $presentedSheet) { sheet in
             switch sheet {
-            case let .edit(profile):
+            case let .editProfile(profile):
                 EditProfileView(profile: profile, accountStore: accountStore)
+            case .deleteAppleAccount:
+                AppleAccountDeletionView(accountStore: accountStore)
             }
         }
         .confirmationDialog(
@@ -44,63 +58,109 @@ struct ProfileView: View {
         } message: {
             Text("Your medication and log history will remain on this device.")
         }
-    }
-}
-
-private enum ProfileSheet: Identifiable {
-    case edit(UserProfile)
-
-    var id: String {
-        switch self {
-        case let .edit(profile): "edit-\(profile.id)"
+        .confirmationDialog(
+            "Permanently delete your account?",
+            isPresented: $confirmsAccountDeletion,
+            titleVisibility: .visible
+        ) {
+            Button("Delete Account", role: .destructive) {
+                Task { await accountStore.deleteAccount() }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: {
+            Text("This permanently deletes your diaPilot account and its associated cloud profile. Medication and log data for this account will also be removed from this device. This cannot be undone.")
         }
     }
-}
 
-private struct SignedInProfileView: View {
-    let profile: UserProfile
-    let edit: () -> Void
-    let signOut: () -> Void
-    @ScaledMetric(relativeTo: .title) private var avatarSize = 64.0
-
-    var body: some View {
+    private func settingsList(profile: UserProfile) -> some View {
         List {
-            Section {
-                HStack(spacing: 16) {
-                    Text(profile.preferredName.prefix(1).uppercased())
-                        .font(.title.bold())
-                        .foregroundStyle(.white)
-                        .frame(width: avatarSize, height: avatarSize)
-                        .background(DiaPilotStyle.appPrimary, in: .circle)
-                        .accessibilityHidden(true)
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(profile.preferredName)
-                            .font(.title3.bold())
-                        Text(profile.email)
-                            .font(.subheadline)
-                            .foregroundStyle(.secondary)
-                            .textSelection(.enabled)
+            Section("Profile") {
+                ProfileSummary(profile: profile)
+                LabeledContent("Name", value: profile.preferredName)
+                LabeledContent("Email", value: profile.email)
+                LabeledContent("Account information") {
+                    if profile.isEmailVerified {
+                        Text("Email verified")
+                    } else {
+                        Text("Signed in")
                     }
                 }
-                .padding(.vertical, 8)
-                .accessibilityElement(children: .combine)
-                .accessibilityLabel("\(profile.preferredName), \(profile.email)")
+                Button("Edit Profile", systemImage: "pencil") {
+                    presentedSheet = .editProfile(profile)
+                }
+                .accessibilityIdentifier("profile-edit-button")
+            }
+
+            Section("Appearance") {
+                Picker("Appearance", selection: $appearanceRaw) {
+                    ForEach(AppAppearance.allCases) { option in
+                        Text(option.title).tag(option.rawValue)
+                    }
+                }
+                .accessibilityIdentifier("settings-appearance-picker")
+            }
+
+            Section("Notifications") {
+                NavigationLink(value: SettingsDestination.notifications) {
+                    Label("Medication Reminders", systemImage: "bell.badge.fill")
+                }
+            }
+
+            Section("Language") {
+                Picker("Language", selection: $languageRaw) {
+                    ForEach(AppLanguage.allCases) { option in
+                        Text(option.title).tag(option.rawValue)
+                    }
+                }
+                .accessibilityIdentifier("settings-language-picker")
             }
 
             Section("Account") {
-                LabeledContent("Email", value: profile.email)
-                LabeledContent(
-                    "Account state",
-                    value: profile.isEmailVerified ? "Email verified" : "Signed in"
-                )
-                Button("Edit Profile", systemImage: "pencil", action: edit)
-                    .accessibilityIdentifier("profile-edit-button")
-                Button("Sign Out", systemImage: "rectangle.portrait.and.arrow.right", role: .destructive, action: signOut)
-                    .accessibilityIdentifier("profile-sign-out-button")
+                Button(
+                    "Sign Out",
+                    systemImage: "rectangle.portrait.and.arrow.right",
+                    role: .destructive
+                ) {
+                    confirmsSignOut = true
+                }
+                .accessibilityIdentifier("profile-sign-out-button")
+
+                Button("Delete Account", systemImage: "person.crop.circle.badge.minus", role: .destructive) {
+                    if profile.authenticationProvider == .apple {
+                        presentedSheet = .deleteAppleAccount
+                    } else {
+                        confirmsAccountDeletion = true
+                    }
+                }
+                .disabled(accountStore.isSubmitting)
+                .accessibilityIdentifier("profile-delete-account-button")
             }
 
             Section("App") {
                 LabeledContent("Version", value: AppVersion.displayValue)
+            }
+
+            Section("Support & Legal") {
+                releaseLink(
+                    title: "Privacy Policy",
+                    systemImage: "hand.raised.fill",
+                    url: ReleaseLinks.privacyPolicyURL
+                )
+                releaseLink(
+                    title: "Terms of Use",
+                    systemImage: "doc.text.fill",
+                    url: ReleaseLinks.termsOfUseURL
+                )
+                releaseLink(
+                    title: "Contact Support",
+                    systemImage: "questionmark.circle.fill",
+                    url: ReleaseLinks.supportURL
+                )
+                releaseLink(
+                    title: "Send Feedback",
+                    systemImage: "envelope.fill",
+                    url: ReleaseLinks.feedbackURL
+                )
             }
 
             Section {
@@ -111,6 +171,198 @@ private struct SignedInProfileView: View {
         }
         .scrollContentBackground(.hidden)
     }
+
+    @ViewBuilder
+    private func releaseLink(
+        title: LocalizedStringResource,
+        systemImage: String,
+        url: URL?
+    ) -> some View {
+        if let url {
+            Link(destination: url) {
+                Label(title, systemImage: systemImage)
+            }
+        } else {
+            LabeledContent {
+                Text("Not configured")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            } label: {
+                Label(title, systemImage: systemImage)
+            }
+            .accessibilityHint("This destination must be configured before release.")
+        }
+    }
+}
+
+private enum SettingsDestination: Hashable {
+    case notifications
+}
+
+private enum SettingsSheet: Identifiable {
+    case editProfile(UserProfile)
+    case deleteAppleAccount
+
+    var id: String {
+        switch self {
+        case let .editProfile(profile): "edit-\(profile.id)"
+        case .deleteAppleAccount: "delete-apple-account"
+        }
+    }
+}
+
+private struct ProfileSummary: View {
+    let profile: UserProfile
+    @ScaledMetric(relativeTo: .title) private var avatarSize = 58.0
+
+    var body: some View {
+        HStack(spacing: 14) {
+            Text(profile.preferredName.prefix(1).uppercased())
+                .font(.title.bold())
+                .foregroundStyle(.white)
+                .frame(width: avatarSize, height: avatarSize)
+                .background(DiaPilotStyle.appPrimary, in: .circle)
+                .accessibilityHidden(true)
+            VStack(alignment: .leading, spacing: 3) {
+                Text(profile.preferredName)
+                    .font(.headline)
+                Text(profile.email)
+                    .font(.subheadline)
+                    .foregroundStyle(.secondary)
+                    .textSelection(.enabled)
+            }
+        }
+        .padding(.vertical, 6)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(profile.preferredName), \(profile.email)")
+    }
+}
+
+private struct AppleAccountDeletionView: View {
+    let accountStore: AccountStore
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.colorScheme) private var colorScheme
+    @State private var nonce: String?
+
+    var body: some View {
+        NavigationStack {
+            VStack(alignment: .leading, spacing: 20) {
+                Label("Permanently delete your account?", systemImage: "exclamationmark.triangle.fill")
+                    .font(.title2.bold())
+                    .foregroundStyle(.red)
+                Text("This permanently deletes your diaPilot account and its associated cloud profile. Medication and log data for this account will also be removed from this device. This cannot be undone.")
+                    .foregroundStyle(.secondary)
+                Text("Continue with Apple to confirm your identity and revoke diaPilot’s Sign in with Apple access before deletion.")
+                    .font(.callout)
+
+                SignInWithAppleButton(.continue) { request in
+                    do {
+                        let newNonce = try AppleAuthenticationNonce.make()
+                        nonce = newNonce
+                        request.nonce = AppleAuthenticationNonce.sha256(newNonce)
+                    } catch {
+                        nonce = nil
+                        accountStore.reportAuthenticationFailure()
+                    }
+                } onCompletion: { result in
+                    handleCompletion(result)
+                }
+                .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                .frame(maxWidth: .infinity, minHeight: 52)
+                .clipShape(.rect(cornerRadius: 12))
+                .disabled(accountStore.isSubmitting)
+                .accessibilityIdentifier("profile-confirm-apple-account-deletion")
+
+                if accountStore.isSubmitting {
+                    ProgressView("Deleting account…")
+                        .frame(maxWidth: .infinity)
+                }
+                Spacer()
+            }
+            .padding(24)
+            .background(DiaPilotStyle.appBackground)
+            .navigationTitle("Delete Account")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                        .disabled(accountStore.isSubmitting)
+                }
+            }
+        }
+        .interactiveDismissDisabled(accountStore.isSubmitting)
+    }
+
+    private func handleCompletion(_ result: Result<ASAuthorization, any Error>) {
+        defer { nonce = nil }
+        switch result {
+        case let .success(authorization):
+            guard
+                nonce != nil,
+                let credential = authorization.credential as? ASAuthorizationAppleIDCredential,
+                let codeData = credential.authorizationCode,
+                let code = String(data: codeData, encoding: .utf8),
+                !code.isEmpty
+            else {
+                accountStore.reportAuthenticationFailure()
+                return
+            }
+            Task {
+                if await accountStore.deleteAccount(appleAuthorizationCode: code) {
+                    dismiss()
+                }
+            }
+        case let .failure(error):
+            if let authorizationError = error as? ASAuthorizationError,
+               authorizationError.code == .canceled {
+                return
+            }
+            accountStore.reportAuthenticationFailure()
+        }
+    }
+}
+
+private struct MedicationNotificationSettingsView: View {
+    let store: MedicationStore
+    @AppStorage(
+        AppPreferences.reminderSoundKey,
+        store: AppPreferences.sharedDefaults
+    ) private var soundRaw = ReminderSound.default.rawValue
+
+    var body: some View {
+        List {
+            Section("Medication Reminders") {
+                Label("Routine notifications follow each Planned medication’s daily or weekly schedule.", systemImage: "calendar.badge.clock")
+                Label("Priority reminders use the strongest Apple-supported presentation available.", systemImage: "bell.badge.fill")
+            }
+
+            Section {
+                Picker("Sound", selection: $soundRaw) {
+                    ForEach(ReminderSound.allCases) { sound in
+                        Text(sound.title).tag(sound.rawValue)
+                    }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+                .accessibilityIdentifier("settings-reminder-sound-picker")
+            } header: {
+                Text("Reminder Sound")
+            } footer: {
+                Text("Changing the sound reschedules pending medication notifications. Apple controls the sound used by system-alarm presentations on supported iOS versions.")
+            }
+
+            Section {
+                Text("diaPilot cannot bypass iOS notification permissions, Focus settings, mute behavior, or other system restrictions.")
+                    .font(.footnote)
+                    .foregroundStyle(.secondary)
+            }
+        }
+        .navigationTitle("Notifications")
+        .navigationBarTitleDisplayMode(.inline)
+        .onChange(of: soundRaw) {
+            Task { await store.refreshNotificationSchedules() }
+        }
+    }
 }
 
 private enum AppVersion {
@@ -118,5 +370,67 @@ private enum AppVersion {
         let version = Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "—"
         let build = Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "—"
         return "\(version) (\(build))"
+    }
+}
+
+private enum ReleaseLinks {
+    static let privacyPolicyURL = configuredURL(for: "DiaPilotPrivacyPolicyURL")
+    static let termsOfUseURL = configuredURL(for: "DiaPilotTermsOfUseURL")
+    static let supportURL = configuredURL(for: "DiaPilotSupportURL")
+    static let feedbackURL = configuredURL(for: "DiaPilotFeedbackURL") ?? feedbackEmailURL
+
+    private static var feedbackEmailURL: URL? {
+        guard let email = configuredValue(for: "DiaPilotSupportEmail"), email.contains("@") else {
+            return nil
+        }
+        var components = URLComponents()
+        components.scheme = "mailto"
+        components.path = email
+        components.queryItems = [
+            URLQueryItem(name: "subject", value: "diaPilot feedback"),
+            URLQueryItem(
+                name: "body",
+                value: """
+                Feedback type: Bug / Feature request / General feedback
+
+                What happened or what would you like to suggest?
+
+
+                App version: \(AppVersion.displayValue)
+                iOS version: \(UIDevice.current.systemVersion)
+                Device model: \(deviceModel)
+
+                Please do not include medication or other health information unless it is necessary to explain the issue.
+                """
+            )
+        ]
+        return components.url
+    }
+
+    private static func configuredURL(for key: String) -> URL? {
+        guard let value = configuredValue(for: key),
+              let url = URL(string: value),
+              ["https", "mailto"].contains(url.scheme?.lowercased() ?? "")
+        else { return nil }
+        return url
+    }
+
+    private static func configuredValue(for key: String) -> String? {
+        let value = (Bundle.main.object(forInfoDictionaryKey: key) as? String)?
+            .trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        guard !value.isEmpty, !value.hasPrefix("$("), !value.contains("YOUR_DOMAIN") else {
+            return nil
+        }
+        return value
+    }
+
+    private static var deviceModel: String {
+        var info = utsname()
+        uname(&info)
+        return withUnsafePointer(to: &info.machine) {
+            $0.withMemoryRebound(to: CChar.self, capacity: 1) {
+                String(cString: $0)
+            }
+        }
     }
 }

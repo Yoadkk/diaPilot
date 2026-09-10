@@ -50,7 +50,7 @@ struct MedicationLogView: View {
                                     .foregroundStyle(.secondary)
                             }
                             Spacer()
-                            Image(systemName: "chevron.right")
+                            Image(systemName: "chevron.forward")
                                 .font(.caption.bold())
                                 .foregroundStyle(.tertiary)
                         }
@@ -70,6 +70,7 @@ struct MedicationLogView: View {
                 switch destination {
                 case let .medication(id): MedicationDetailView(medicationID: id, store: store)
                 case let .instance(id): MedicationInstanceDetailView(instanceID: id, store: store)
+                case let .log(id): DoseLogDetailView(logID: id, store: store)
                 }
             }
             .navigationDestination(for: LogDestination.self) { destination in
@@ -122,6 +123,7 @@ private enum LogDestination: Hashable {
 private enum LogItemDestination: Hashable {
     case medication(UUID)
     case instance(UUID)
+    case log(UUID)
 }
 
 private enum LogFilter: String, CaseIterable, Identifiable {
@@ -130,7 +132,7 @@ private enum LogFilter: String, CaseIterable, Identifiable {
     case previous
 
     var id: String { rawValue }
-    var title: String {
+    var title: LocalizedStringResource {
         switch self {
         case .all: "All"
         case .active: "Active"
@@ -165,9 +167,15 @@ private struct LogDaySection: View {
 
     private var dayTitle: String {
         let calendar = Calendar.current
-        if calendar.isDateInToday(group.date) { return "Today" }
-        if calendar.isDateInYesterday(group.date) { return "Yesterday" }
-        return group.date.formatted(.dateTime.month(.abbreviated).day().year())
+        if calendar.isDateInToday(group.date) {
+            return String(localized: "Today", locale: AppPreferences.localizationLocale)
+        }
+        if calendar.isDateInYesterday(group.date) {
+            return String(localized: "Yesterday", locale: AppPreferences.localizationLocale)
+        }
+        return group.date.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+        )
     }
 }
 
@@ -194,9 +202,16 @@ private struct LogTimelineRow: View {
                         Text("\(log.amount, format: .number.precision(.fractionLength(0...2))) \(log.unit.displayName)")
                             .font(.subheadline)
                             .foregroundStyle(.secondary)
+                        if let notes = log.notes, !notes.isEmpty {
+                            Text("“\(notes)”")
+                                .font(.caption)
+                                .foregroundStyle(.secondary)
+                                .lineLimit(3)
+                                .fixedSize(horizontal: false, vertical: true)
+                        }
                     }
                     Spacer(minLength: 6)
-                    Image(systemName: "chevron.right")
+                    Image(systemName: "chevron.forward")
                         .font(.caption.bold())
                         .foregroundStyle(.tertiary)
                 }
@@ -211,8 +226,138 @@ private struct LogTimelineRow: View {
     }
 
     private var destination: LogItemDestination {
-        if let instanceID = log.penID { return .instance(instanceID) }
-        return .medication(log.medicationID)
+        .log(log.id)
+    }
+}
+
+private struct DoseLogDetailView: View {
+    let logID: UUID
+    let store: MedicationStore
+    @State private var isEditing = false
+
+    var body: some View {
+        Group {
+            if let log = store.log(id: logID) {
+                List {
+                    Section("Log Details") {
+                        LabeledContent("Medication", value: log.medicationName)
+                        LabeledContent("Amount") {
+                            Text("\(log.amount, format: .number.precision(.fractionLength(0...2))) \(log.unit.displayName)")
+                        }
+                        LabeledContent("When") {
+                            Text(log.timestamp, format: .dateTime.year().month().day().hour().minute())
+                        }
+                    }
+                    Section("Notes") {
+                        if let notes = log.notes, !notes.isEmpty {
+                            Text(notes)
+                                .frame(maxWidth: .infinity, alignment: .leading)
+                                .fixedSize(horizontal: false, vertical: true)
+                                .textSelection(.enabled)
+                        } else {
+                            Text("No notes")
+                                .foregroundStyle(.secondary)
+                        }
+                    }
+                    Section {
+                        NavigationLink(value: LogItemDestination.medication(log.medicationID)) {
+                            Label("View Medication", systemImage: "cross.case")
+                        }
+                    }
+                }
+                .scrollContentBackground(.hidden)
+                .background(DiaPilotStyle.appBackground)
+                .navigationTitle("Log Detail")
+                .navigationBarTitleDisplayMode(.inline)
+                .toolbar {
+                    ToolbarItem(placement: .topBarTrailing) {
+                        Button("Edit", systemImage: "pencil") { isEditing = true }
+                            .accessibilityIdentifier("log-edit")
+                    }
+                }
+                .sheet(isPresented: $isEditing) {
+                    EditDoseLogView(log: log, store: store)
+                }
+            } else {
+                ContentUnavailableView("Log unavailable", systemImage: "list.clipboard")
+            }
+        }
+    }
+}
+
+private struct EditDoseLogView: View {
+    @Environment(\.dismiss) private var dismiss
+    let log: DoseLog
+    let store: MedicationStore
+    @State private var timestamp: Date
+    @State private var notes: String
+    @State private var isSaving = false
+    @State private var errorMessage: String?
+
+    init(log: DoseLog, store: MedicationStore) {
+        self.log = log
+        self.store = store
+        _timestamp = State(initialValue: log.timestamp)
+        _notes = State(initialValue: log.notes ?? "")
+    }
+
+    var body: some View {
+        NavigationStack {
+            Form {
+                Section("Log") {
+                    LabeledContent("Medication", value: log.medicationName)
+                    LabeledContent("Amount") {
+                        Text("\(log.amount, format: .number.precision(.fractionLength(0...2))) \(log.unit.displayName)")
+                    }
+                    DatePicker("When", selection: $timestamp)
+                }
+                Section("Notes") {
+                    TextField("Notes (optional)", text: $notes, axis: .vertical)
+                        .lineLimit(3...8)
+                        .accessibilityIdentifier("log-edit-notes")
+                }
+            }
+            .navigationTitle("Edit Log")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button("Cancel") { dismiss() }
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button("Save") { Task { await save() } }
+                        .disabled(isSaving)
+                        .accessibilityIdentifier("log-edit-save")
+                }
+            }
+            .disabled(isSaving)
+            .overlay { if isSaving { ProgressView("Saving log") } }
+        }
+        .alert("Log wasn’t saved", isPresented: errorIsPresented) {
+            Button("OK", role: .cancel) { errorMessage = nil }
+        } message: {
+            Text(errorMessage ?? "Please try again.")
+        }
+    }
+
+    private var errorIsPresented: Binding<Bool> {
+        Binding(
+            get: { errorMessage != nil },
+            set: { if !$0 { errorMessage = nil } }
+        )
+    }
+
+    private func save() async {
+        isSaving = true
+        defer { isSaving = false }
+        do {
+            try await store.updateDoseLog(id: log.id, timestamp: timestamp, notes: notes)
+            dismiss()
+        } catch {
+            errorMessage = String(
+                localized: "The log could not be updated.",
+                locale: AppPreferences.localizationLocale
+            )
+        }
     }
 }
 

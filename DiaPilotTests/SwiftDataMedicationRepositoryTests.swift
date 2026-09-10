@@ -845,6 +845,132 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         XCTAssertTrue(try container.mainContext.fetch(FetchDescriptor<MedicationRecord>()).isEmpty)
     }
 
+    func testLegacyOtherTrackingModesMigrateWithoutDeletingRecords() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_811_000_000)
+        let daily = MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        let priority = MedicationAlarm(isEnabled: true, schedule: daily)
+        let plannedID = UUID()
+        let asNeededID = UUID()
+        let planned = Medication(
+            id: plannedID,
+            ownerID: ownerID,
+            name: "Legacy planned",
+            usageType: .other,
+            deliveryMethod: .oral,
+            defaultDose: 1,
+            doseUnit: .tablets,
+            schedule: daily,
+            reminderEnabled: true,
+            alarm: priority,
+            createdAt: timestamp,
+            updatedAt: timestamp
+        )
+        let asNeeded = Medication(
+            id: asNeededID,
+            ownerID: ownerID,
+            name: "Legacy flexible",
+            usageType: .other,
+            deliveryMethod: .oral,
+            defaultDose: 1,
+            doseUnit: .tablets,
+            schedule: nil,
+            reminderEnabled: true,
+            alarm: priority,
+            createdAt: timestamp,
+            updatedAt: timestamp
+        )
+        container.mainContext.insert(MedicationRecord(medication: planned, syncStatus: .synced))
+        container.mainContext.insert(MedicationRecord(medication: asNeeded, syncStatus: .synced))
+        try container.mainContext.save()
+
+        let loaded = try await repository.medicationOverviews(ownerID: ownerID, asOf: timestamp)
+
+        XCTAssertEqual(loaded.count, 2)
+        XCTAssertEqual(loaded.first { $0.id == plannedID }?.medication.usageType, .scheduled)
+        XCTAssertEqual(loaded.first { $0.id == asNeededID }?.medication.usageType, .asNeeded)
+        XCTAssertEqual(loaded.first { $0.id == asNeededID }?.medication.reminderEnabled, false)
+        XCTAssertNil(loaded.first { $0.id == asNeededID }?.medication.alarm)
+        let records = try container.mainContext.fetch(FetchDescriptor<MedicationRecord>())
+        XCTAssertEqual(records.count, 2)
+        XCTAssertTrue(records.allSatisfy { $0.syncStatusRaw == LocalSyncStatus.pendingUpload.rawValue })
+    }
+
+    func testEditingDoseLogPersistsMultilineNotesTimestampAndSyncState() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let medicationID = UUID()
+        let timestamp = Date(timeIntervalSince1970: 1_812_000_000)
+        try await repository.createMedication(
+            makeMedication(id: medicationID, ownerID: ownerID, date: timestamp),
+            ownerID: ownerID
+        )
+        let log = DoseLog(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medicationID,
+            medicationName: "Test Medication",
+            penID: nil,
+            timestamp: timestamp,
+            amount: 4,
+            unit: .units,
+            notes: "Lunch correction",
+            createdAt: timestamp,
+            updatedAt: timestamp
+        )
+        try await repository.createDoseLog(log, ownerID: ownerID)
+        var edited = log
+        edited.timestamp = timestamp.addingTimeInterval(90)
+        edited.notes = "Lunch correction\nAfter a long walk"
+        edited.updatedAt = timestamp.addingTimeInterval(120)
+
+        try await repository.updateDoseLog(edited, ownerID: ownerID)
+
+        let loaded = try await repository.medicationOverviews(ownerID: ownerID, asOf: edited.updatedAt)
+        XCTAssertEqual(loaded.first?.logs.first?.notes, "Lunch correction\nAfter a long walk")
+        XCTAssertEqual(loaded.first?.logs.first?.timestamp, edited.timestamp)
+        let record = try XCTUnwrap(
+            container.mainContext.fetch(FetchDescriptor<DoseLogRecord>()).first { $0.id == log.id }
+        )
+        XCTAssertEqual(record.notes, edited.notes)
+        XCTAssertEqual(record.syncStatusRaw, LocalSyncStatus.pendingUpload.rawValue)
+    }
+
+    func testDeleteAllDataRemovesOnlyTheRequestedOwner() async throws {
+        let (container, repository) = try makeStore()
+        let ownerA = UUID()
+        let ownerB = UUID()
+        let date = Date(timeIntervalSince1970: 1_820_000_000)
+        let medicationA = makeMedication(id: UUID(), ownerID: ownerA, date: date)
+        let medicationB = makeMedication(id: UUID(), ownerID: ownerB, date: date)
+        try await repository.createMedication(medicationA, ownerID: ownerA)
+        try await repository.createMedication(medicationB, ownerID: ownerB)
+        try await repository.createDoseLog(
+            DoseLog(
+                id: UUID(),
+                ownerID: ownerA,
+                medicationID: medicationA.id,
+                medicationName: medicationA.name,
+                penID: nil,
+                timestamp: date,
+                amount: 1,
+                unit: medicationA.doseUnit,
+                notes: "Delete with account",
+                createdAt: date,
+                updatedAt: date
+            ),
+            ownerID: ownerA
+        )
+
+        try await repository.deleteAllData(ownerID: ownerA)
+
+        let medications = try container.mainContext.fetch(FetchDescriptor<MedicationRecord>())
+        let logs = try container.mainContext.fetch(FetchDescriptor<DoseLogRecord>())
+        XCTAssertEqual(medications.map(\.ownerID), [ownerB])
+        XCTAssertTrue(logs.isEmpty)
+    }
+
     private func makeStore() throws -> (ModelContainer, SwiftDataMedicationRepository) {
         let schema = Schema([MedicationRecord.self, PenRecord.self, DoseLogRecord.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
@@ -853,7 +979,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
     }
 
     private func makeMedication(id: UUID, ownerID: UUID, date: Date) -> Medication {
-        Medication(
+        let schedule = MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        return Medication(
             id: id,
             ownerID: ownerID,
             name: "Test Medication",
@@ -861,7 +988,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             deliveryMethod: .pen,
             defaultDose: 10,
             doseUnit: .units,
-            schedule: nil,
+            schedule: schedule,
             createdAt: date,
             updatedAt: date
         )
@@ -874,7 +1001,8 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         openedAt: Date,
         defaultDose: Double
     ) -> Pen {
-        Pen(
+        let schedule = MedicationSchedule(frequency: .daily, minutesOfDay: [8 * 60], weekday: nil)
+        return Pen(
             id: id,
             ownerID: ownerID,
             medicationID: medicationID,
@@ -884,7 +1012,7 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
             afterOpeningLifetimeDays: nil,
             defaultDose: defaultDose,
             doseUnit: .units,
-            schedule: nil,
+            schedule: schedule,
             usageType: .scheduled,
             lifecycleState: .active,
             endedAt: nil,

@@ -23,7 +23,10 @@ struct AddMedicationFlow: View {
         .alert("Medication wasn’t added", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: {
-            Text(model.errorMessage ?? "Please review the details and try again.")
+            Text(
+                model.errorMessage
+                    ?? String(localized: "Please review the details and try again.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -37,7 +40,7 @@ struct AddMedicationFlow: View {
     @ToolbarContentBuilder
     private var setupToolbar: some ToolbarContent {
         ToolbarItem(placement: .cancellationAction) {
-            Button("Back", systemImage: "chevron.left") { model.returnToSearch() }
+            Button("Back", systemImage: "chevron.backward") { model.returnToSearch() }
                 .disabled(model.isSaving)
         }
         ToolbarItem(placement: .confirmationAction) {
@@ -81,7 +84,7 @@ struct AddMedicationFlow: View {
             dismiss()
         } catch {
             model.errorMessage = (error as? LocalizedError)?.errorDescription
-                ?? "Medication could not be saved."
+                ?? String(localized: "Medication could not be saved.", locale: AppPreferences.localizationLocale)
         }
     }
 }
@@ -147,7 +150,7 @@ private struct CatalogProductRow: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
-                Text([product.presentation, product.strength].filter { !$0.isEmpty }.joined(separator: " · "))
+                Text(product.presentation)
                     .font(.caption)
                     .foregroundStyle(.tertiary)
                     .lineLimit(2)
@@ -195,7 +198,6 @@ private struct MedicationSetupStep: View {
                     .frame(maxWidth: .infinity)
                 LabeledContent("Product", value: product.name)
                 LabeledContent("Presentation", value: product.presentation)
-                if !product.strength.isEmpty { LabeledContent("Strength", value: product.strength) }
                 if product.availableDeliveryMethods.count > 1 {
                     Picker("Using as", selection: $model.deliveryMethod) {
                         ForEach(product.availableDeliveryMethods, id: \.rawValue) { method in
@@ -255,15 +257,11 @@ private struct MedicationSetupStep: View {
 
     private var intentionSection: some View {
         Section {
-            Picker("Tracking pattern", selection: $model.usageType) {
-                Text("Flexible").tag(MedicationUsageType.other)
+            Picker("Tracking Mode", selection: $model.usageType) {
                 Text("Planned").tag(MedicationUsageType.scheduled)
-                Text("As needed").tag(MedicationUsageType.asNeeded)
+                Text("As Needed").tag(MedicationUsageType.asNeeded)
             }
-            if model.usageType != .asNeeded {
-                Toggle("Add a regular time", isOn: $model.tracksIntention)
-            }
-            if model.tracksIntention {
+            if model.usageType == .scheduled {
                 Picker("Frequency", selection: $model.scheduleFrequency) {
                     Text("Daily").tag(ScheduleFrequency.daily)
                     Text("Weekly").tag(ScheduleFrequency.weekly)
@@ -276,24 +274,20 @@ private struct MedicationSetupStep: View {
                     }
                 }
                 DatePicker("Time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
-                Toggle("Reminder", isOn: $model.reminderEnabled)
+                Toggle("Routine notification", isOn: $model.reminderEnabled)
                     .accessibilityHint("Requests notification permission when enabled")
             }
         } header: {
-            Text("Routine & Reminder")
+            Text("Tracking Mode & Notifications")
         } footer: {
             Text(model.usageType == .asNeeded
-                 ? "As-needed logs can vary each time and do not create a fixed schedule."
+                 ? "As Needed medications are logged manually and never create missed-dose notifications."
                  : "This is a plan you define for tracking. It is not inferred from catalog dosing information.")
         }
         .onChange(of: model.usageType) {
             if model.usageType == .asNeeded {
-                model.tracksIntention = false
                 model.reminderEnabled = false
             }
-        }
-        .onChange(of: model.tracksIntention) {
-            if !model.tracksIntention { model.reminderEnabled = false }
         }
         .onChange(of: model.reminderEnabled) { _, enabled in
             guard enabled else { return }
@@ -308,8 +302,8 @@ private struct MedicationSetupStep: View {
 
     private var alarmSection: some View {
         Section {
-            Toggle("Medication alarm", isOn: $model.alarmEnabled)
-                .accessibilityHint("Uses a system alarm on iOS 26 or a notification fallback on earlier iOS versions")
+            Toggle("Priority reminder", isOn: $model.alarmEnabled)
+                .accessibilityHint("Uses the strongest Apple-supported reminder presentation available")
             if model.alarmEnabled {
                 Picker("Repeats", selection: $model.alarmFrequency) {
                     Text("Daily").tag(ScheduleFrequency.daily)
@@ -325,11 +319,11 @@ private struct MedicationSetupStep: View {
                 DatePicker("Time", selection: $model.alarmTime, displayedComponents: .hourAndMinute)
             }
         } header: {
-            Text("Alarm")
+            Text("Medication Reminders")
         } footer: {
             Text(MedicationAlarmDelivery.current == .systemAlarm
-                 ? "Uses an Apple-supported diaPilot system alarm. It does not add an alarm to the Clock app."
-                 : "This iOS version uses a time-sensitive notification fallback. Regular medication notifications remain separate.")
+                 ? "Priority reminders use Apple’s supported system-alarm presentation. They do not add an alarm to the Clock app."
+                 : "Priority reminders use a time-sensitive notification on this iOS version and still require notification permission.")
         }
         .disabled(model.usageType == .asNeeded)
         .onChange(of: model.usageType) {
@@ -339,7 +333,7 @@ private struct MedicationSetupStep: View {
             guard enabled else { return }
             Task { await requestAlarmAuthorization() }
         }
-        .alert("Medication alarms are turned off", isPresented: alarmPermissionIsPresented) {
+        .alert("Priority reminders are turned off", isPresented: alarmPermissionIsPresented) {
             Button("Open Settings") { openSettings() }
             Button("Not Now", role: .cancel) {}
         } message: {

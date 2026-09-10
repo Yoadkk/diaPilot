@@ -12,6 +12,7 @@ protocol AccountRepository: Sendable {
         displayName: String?
     ) async throws -> AccountSignUpResult
     func signOut() async throws
+    func deleteAccount(appleAuthorizationCode: String?) async throws
     func requestPasswordReset(email: String) async throws
     func updateDisplayName(_ displayName: String) async throws -> UserProfile
     func updatePassword(_ password: String) async throws

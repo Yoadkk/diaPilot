@@ -60,7 +60,7 @@ struct AuthenticationFlowView: View {
         .onAppear { configureUITestFieldsIfNeeded() }
     }
 
-    private var title: String {
+    private var title: LocalizedStringResource {
         switch mode {
         case .signIn: "Sign In"
         case .signUp: "Create Account"
@@ -137,7 +137,10 @@ struct AuthenticationFlowView: View {
         }
     }
 
-    private func accountIntroduction(title: String, message: String) -> some View {
+    private func accountIntroduction(
+        title: LocalizedStringResource,
+        message: LocalizedStringResource
+    ) -> some View {
         Section {
             VStack(alignment: .leading, spacing: 7) {
                 Text(title).font(.title2.bold())
@@ -186,7 +189,7 @@ struct AuthenticationFlowView: View {
     }
 
     private func submitButton(
-        title: String,
+        title: LocalizedStringResource,
         identifier: String,
         action: @escaping () async -> Void
     ) -> some View {
@@ -197,7 +200,11 @@ struct AuthenticationFlowView: View {
             HStack {
                 Spacer()
                 if accountStore.isSubmitting { ProgressView().controlSize(.small) }
-                Text(accountStore.isSubmitting ? "Please wait…" : title).fontWeight(.semibold)
+                if accountStore.isSubmitting {
+                    Text("Please wait…").fontWeight(.semibold)
+                } else {
+                    Text(title).fontWeight(.semibold)
+                }
                 Spacer()
             }
             .frame(minHeight: 32)

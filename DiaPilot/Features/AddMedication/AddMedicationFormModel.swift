@@ -7,14 +7,13 @@ final class AddMedicationFormModel {
     var query = ""
     var selectedProduct: CatalogMedicationPresentation?
     var deliveryMethod: DeliveryMethod = .other
-    var usageType: MedicationUsageType = .other
+    var usageType: MedicationUsageType = .scheduled
     var amountText = "1"
     var startDate = Date.now
     var hasPrintedExpiration = false
     var printedExpirationDate = Calendar.current.date(byAdding: .year, value: 1, to: .now) ?? .now
     var afterOpeningDaysText = ""
     var initialQuantityText = ""
-    var tracksIntention = false
     var reminderEnabled = false
     var scheduleFrequency: ScheduleFrequency = .daily
     var scheduleWeekday = Calendar.current.component(.weekday, from: .now)
@@ -31,8 +30,7 @@ final class AddMedicationFormModel {
     func select(_ product: CatalogMedicationPresentation) {
         selectedProduct = product
         deliveryMethod = product.availableDeliveryMethods.first ?? .other
-        usageType = .other
-        tracksIntention = false
+        usageType = .scheduled
         reminderEnabled = false
         alarmEnabled = false
         errorMessage = nil
@@ -71,7 +69,7 @@ final class AddMedicationFormModel {
         }
 
         let schedule: MedicationSchedule?
-        if tracksIntention {
+        if usageType == .scheduled {
             let components = calendar.dateComponents([.hour, .minute], from: scheduleTime)
             let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
             schedule = MedicationSchedule(
@@ -103,7 +101,7 @@ final class AddMedicationFormModel {
             product: product,
             deliveryMethod: deliveryMethod,
             defaultAmount: amount,
-            usageType: tracksIntention ? .scheduled : usageType,
+            usageType: usageType,
             openedAt: startDate,
             printedExpirationDate: deliveryMethod.supportsPhysicalInstances && hasPrintedExpiration ? printedExpirationDate : nil,
             afterOpeningLifetimeDays: deliveryMethod.supportsPhysicalInstances ? lifetime : nil,

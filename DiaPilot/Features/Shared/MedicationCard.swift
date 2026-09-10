@@ -110,18 +110,32 @@ struct MedicationCard: View {
 
     private var startedText: String {
         if let openedAt = item.currentInstance?.openedAt {
-            return "Opened \(openedAt.formatted(.dateTime.month(.abbreviated).day().year()))"
+            let date = openedAt.formatted(
+                .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+            )
+            return String(localized: "Opened \(date)", locale: AppPreferences.localizationLocale)
         }
         let date = item.medication.startedAt ?? item.medication.createdAt
-        return "Started \(date.formatted(.dateTime.month(.abbreviated).day().year()))"
+        let formatted = date.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+        )
+        return String(localized: "Started \(formatted)", locale: AppPreferences.localizationLocale)
     }
 
     private var expirationFooter: String {
         if let endedAt = item.currentInstance?.endedAt, item.currentInstance?.lifecycleState == .finished {
-            return "Finished \(endedAt.formatted(.dateTime.month(.abbreviated).day().year()))"
+            let date = endedAt.formatted(
+                .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+            )
+            return String(localized: "Finished \(date)", locale: AppPreferences.localizationLocale)
         }
-        guard let date = item.effectiveExpirationDate else { return "No expiration date entered" }
-        return "Expires \(date.formatted(.dateTime.month(.abbreviated).day().year()))"
+        guard let date = item.effectiveExpirationDate else {
+            return String(localized: "No expiration date entered", locale: AppPreferences.localizationLocale)
+        }
+        let formatted = date.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+        )
+        return String(localized: "Expires \(formatted)", locale: AppPreferences.localizationLocale)
     }
 
     private var canLog: Bool {
@@ -217,6 +231,13 @@ struct DoseLogRow: View {
                 Text(log.timestamp, format: .dateTime.month(.abbreviated).day().hour().minute())
                     .font(.caption)
                     .foregroundStyle(.secondary)
+                if let notes = log.notes, !notes.isEmpty {
+                    Text("“\(notes)”")
+                        .font(.caption)
+                        .foregroundStyle(.secondary)
+                        .lineLimit(3)
+                        .fixedSize(horizontal: false, vertical: true)
+                }
             }
             Spacer(minLength: 8)
             Text("\(log.amount, format: .number.precision(.fractionLength(0...2))) \(log.unit.displayName)")

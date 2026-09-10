@@ -3,4 +3,13 @@
 SUPABASE_URL =
 SUPABASE_PUBLISHABLE_KEY =
 
+// Public release destinations. Supply production HTTPS URLs (or a support email)
+// in the ignored Release.xcconfig before archiving for App Store submission.
+DIAPILOT_PRIVACY_POLICY_URL =
+DIAPILOT_TERMS_OF_USE_URL =
+DIAPILOT_SUPPORT_URL =
+DIAPILOT_FEEDBACK_URL =
+DIAPILOT_SUPPORT_EMAIL =
+
 #include? "Supabase.xcconfig"
+#include? "Release.xcconfig"

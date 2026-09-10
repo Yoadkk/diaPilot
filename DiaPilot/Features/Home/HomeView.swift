@@ -72,7 +72,10 @@ struct HomeView: View {
                 Button("Try Again") { Task { await store.load() } }
                 Button("Dismiss", role: .cancel) { store.clearError() }
             } message: {
-                Text(store.errorMessage ?? "Please try again.")
+                Text(
+                    store.errorMessage
+                        ?? String(localized: "Please try again.", locale: AppPreferences.localizationLocale)
+                )
             }
         }
     }
@@ -321,12 +324,36 @@ private struct MedicationReadinessCard: View {
     }
 
     private var allComplete: Bool { !scheduled.isEmpty && completedCount == scheduled.count }
-    private var title: String { scheduled.isEmpty ? "Logging is ready" : allComplete ? "All set!" : "Today’s plan" }
+    private var title: String {
+        if scheduled.isEmpty {
+            return String(localized: "Logging is ready", locale: AppPreferences.localizationLocale)
+        }
+        if allComplete {
+            return String(localized: "All set!", locale: AppPreferences.localizationLocale)
+        }
+        return String(localized: "Today’s plan", locale: AppPreferences.localizationLocale)
+    }
     private var message: String {
-        if scheduled.isEmpty { return "No tracking schedule configured. Log only what you report." }
-        if allComplete { return "All of today’s planned logs are recorded." }
+        if scheduled.isEmpty {
+            return String(
+                localized: "No tracking schedule configured. Log only what you report.",
+                locale: AppPreferences.localizationLocale
+            )
+        }
+        if allComplete {
+            return String(
+                localized: "All of today’s planned logs are recorded.",
+                locale: AppPreferences.localizationLocale
+            )
+        }
         let remaining = scheduled.count - completedCount
-        return "\(remaining) medication plan\(remaining == 1 ? "" : "s") still in progress."
+        if remaining == 1 {
+            return String(localized: "1 medication plan still in progress.", locale: AppPreferences.localizationLocale)
+        }
+        return String(
+            localized: "\(remaining) medication plans still in progress.",
+            locale: AppPreferences.localizationLocale
+        )
     }
     private var statusIcon: String { allComplete ? "checkmark" : "list.clipboard.fill" }
     private var statusColor: Color { allComplete ? DiaPilotStyle.appPrimary : DiaPilotStyle.appAccent }

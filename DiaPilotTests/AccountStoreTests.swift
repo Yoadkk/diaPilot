@@ -459,8 +459,83 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertEqual(Set(records.map(\.ownerID)), Set([userA.id, userB.id]))
     }
 
+    func testAccountDeletionRemovesAuthenticatedUserDataAndSignsOut() async {
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = profile
+        let userDataSession = FakeAuthenticatedUserDataSession()
+        let store = AccountStore(repository: repository, userDataSession: userDataSession)
+        await store.start()
+
+        let didDelete = await store.deleteAccount()
+
+        XCTAssertTrue(didDelete)
+        XCTAssertEqual(repository.deleteAccountCallCount, 1)
+        XCTAssertEqual(userDataSession.deletedUserIDs, [profile.id])
+        XCTAssertNil(userDataSession.activeUserID)
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertNil(store.notice)
+    }
+
+    func testAccountDeletionFailureKeepsAuthenticatedDataSessionActive() async {
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = profile
+        repository.deleteAccountError = .offline
+        let userDataSession = FakeAuthenticatedUserDataSession()
+        let store = AccountStore(repository: repository, userDataSession: userDataSession)
+        await store.start()
+
+        let didDelete = await store.deleteAccount()
+
+        XCTAssertFalse(didDelete)
+        XCTAssertEqual(repository.deleteAccountCallCount, 1)
+        XCTAssertTrue(userDataSession.deletedUserIDs.isEmpty)
+        XCTAssertEqual(userDataSession.activeUserID, profile.id)
+        XCTAssertEqual(store.state, .signedIn(profile))
+        XCTAssertEqual(store.notice?.title, "You appear to be offline")
+    }
+
+    func testAccountDeletionForwardsFreshAppleAuthorizationCode() async {
+        let repository = FakeAccountRepository()
+        repository.restoredProfile = UserProfile(
+            id: profile.id,
+            email: profile.email,
+            displayName: profile.displayName,
+            isEmailVerified: true,
+            authenticationProvider: .apple
+        )
+        let store = AccountStore(
+            repository: repository,
+            userDataSession: FakeAuthenticatedUserDataSession()
+        )
+        await store.start()
+
+        let didDelete = await store.deleteAccount(appleAuthorizationCode: "fresh-apple-code")
+
+        XCTAssertTrue(didDelete)
+        XCTAssertEqual(repository.lastAppleDeletionAuthorizationCode, "fresh-apple-code")
+    }
+
     private func allowEventDelivery() async {
         for _ in 0..<20 { await Task.yield() }
+    }
+}
+
+@MainActor
+private final class FakeAuthenticatedUserDataSession: AuthenticatedUserDataSession {
+    private(set) var activeUserID: UUID?
+    private(set) var deletedUserIDs: [UUID] = []
+
+    func activate(userID: UUID) async throws {
+        activeUserID = userID
+    }
+
+    func deactivate() {
+        activeUserID = nil
+    }
+
+    func deleteLocalData(userID: UUID) async throws {
+        deletedUserIDs.append(userID)
+        activeUserID = nil
     }
 }
 
@@ -488,6 +563,7 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     var signUpResult: AccountSignUpResult?
     var updatedProfile: UserProfile?
     var signOutError: AccountRepositoryError?
+    var deleteAccountError: AccountRepositoryError?
     private(set) var lastSignInEmail: String?
     private(set) var lastDisplayName: String?
     private(set) var lastPasswordResetEmail: String?
@@ -498,6 +574,8 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     private(set) var lastAppleNonce: String?
     private(set) var lastAppleDisplayName: String?
     private(set) var signOutCallCount = 0
+    private(set) var deleteAccountCallCount = 0
+    private(set) var lastAppleDeletionAuthorizationCode: String?
     private(set) var updatedPasswordCallCount = 0
     private var eventContinuation: AsyncStream<AccountEvent>.Continuation?
 
@@ -556,6 +634,12 @@ private final class FakeAccountRepository: AccountRepository, @unchecked Sendabl
     func signOut() async throws {
         signOutCallCount += 1
         if let signOutError { throw signOutError }
+    }
+
+    func deleteAccount(appleAuthorizationCode: String?) async throws {
+        deleteAccountCallCount += 1
+        lastAppleDeletionAuthorizationCode = appleAuthorizationCode
+        if let deleteAccountError { throw deleteAccountError }
     }
 
     func requestPasswordReset(email: String) async throws {

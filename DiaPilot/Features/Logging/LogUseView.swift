@@ -82,7 +82,10 @@ struct LogUseView: View {
         .alert("Log wasn’t saved", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { errorMessage = nil }
         } message: {
-            Text(errorMessage ?? "Please review the amount and try again.")
+            Text(
+                errorMessage
+                    ?? String(localized: "Please review the amount and try again.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -109,7 +112,8 @@ struct LogUseView: View {
             )
             dismiss()
         } catch {
-            errorMessage = (error as? LocalizedError)?.errorDescription ?? "The log could not be saved."
+            errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? String(localized: "The log could not be saved.", locale: AppPreferences.localizationLocale)
         }
     }
 }

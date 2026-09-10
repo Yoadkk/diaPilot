@@ -112,7 +112,10 @@ struct MedicationDetailView: View {
         .alert("Action failed", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { errorMessage = nil }
         } message: {
-            Text(errorMessage ?? "Please try again.")
+            Text(
+                errorMessage
+                    ?? String(localized: "Please try again.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -130,7 +133,7 @@ struct MedicationDetailView: View {
             try await store.finishCurrentInstance(medicationID: medicationID)
         } catch {
             errorMessage = (error as? LocalizedError)?.errorDescription
-                ?? "The medication could not be finished."
+                ?? String(localized: "The medication could not be finished.", locale: AppPreferences.localizationLocale)
         }
     }
 
@@ -178,11 +181,6 @@ private struct MedicationDetailHero: View {
                     .font(.subheadline)
                     .foregroundStyle(.secondary)
                     .lineLimit(2)
-                if let strength = item.medication.strength, !strength.isEmpty {
-                    Text(strength)
-                        .font(.caption)
-                        .foregroundStyle(.tertiary)
-                }
             }
             MedicationDeviceImage(visual: visual)
                 .frame(height: 112)
@@ -258,7 +256,9 @@ private struct MedicationLifetimeCard: View {
         return date.formatted(.dateTime.month(.abbreviated).day().year())
     }
     private var expirationValue: String {
-        item.effectiveExpirationDate?.formatted(.dateTime.month(.abbreviated).day().year()) ?? "Unknown"
+        item.effectiveExpirationDate?.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+        ) ?? String(localized: "Unknown", locale: AppPreferences.localizationLocale)
     }
 }
 
@@ -323,7 +323,7 @@ private struct MedicationSecondaryFacts: View {
             if let alarm = item.medication.alarm {
                 Divider()
                 DetailFactRow(
-                    label: "Alarm",
+                    label: "Priority reminder",
                     value: alarm.isEnabled ? alarm.schedule.summary : "Off · \(alarm.schedule.summary)"
                 )
             }
@@ -350,16 +350,20 @@ private struct MedicationSecondaryFacts: View {
 
 private extension MedicationSchedule {
     var summary: String {
+        var calendar = Calendar.current
+        calendar.locale = AppPreferences.localizationLocale
         let times = minutesOfDay.map { minutes in
-            let date = Calendar.current.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? .now
-            return date.formatted(date: .omitted, time: .shortened)
+            let date = calendar.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? .now
+            return date.formatted(.dateTime.hour().minute().locale(AppPreferences.localizationLocale))
         }.joined(separator: ", ")
         if frequency == .weekly, let weekday {
-            let symbols = Calendar.current.weekdaySymbols
-            let day = symbols.indices.contains(weekday - 1) ? symbols[weekday - 1] : "Weekly"
-            return "\(day) at \(times)"
+            let symbols = calendar.weekdaySymbols
+            let day = symbols.indices.contains(weekday - 1)
+                ? symbols[weekday - 1]
+                : String(localized: "Weekly", locale: AppPreferences.localizationLocale)
+            return String(localized: "\(day) at \(times)", locale: AppPreferences.localizationLocale)
         }
-        return "Daily at \(times)"
+        return String(localized: "Daily at \(times)", locale: AppPreferences.localizationLocale)
     }
 }
 
@@ -446,7 +450,10 @@ struct MedicationInstanceDetailView: View {
         .alert("Unable to delete pen", isPresented: deletionErrorIsPresented) {
             Button("OK", role: .cancel) { deletionError = nil }
         } message: {
-            Text(deletionError ?? "Please try again.")
+            Text(
+                deletionError
+                    ?? String(localized: "Please try again.", locale: AppPreferences.localizationLocale)
+            )
         }
     }
 
@@ -464,7 +471,10 @@ struct MedicationInstanceDetailView: View {
             try await store.deleteArchivedInstance(id: instanceID)
             dismiss()
         } catch {
-            deletionError = "The archived pen could not be deleted. Your history was not changed."
+            deletionError = String(
+                localized: "The archived pen could not be deleted. Your history was not changed.",
+                locale: AppPreferences.localizationLocale
+            )
         }
     }
 }
@@ -481,9 +491,13 @@ private struct InstanceLifecycleLabel: View {
 
     private var title: String {
         switch instance.lifecycleState {
-        case .active: instance.homePresentationState(on: .now) == .expired ? "Active · Expired" : "Active"
-        case .finished: "Finished"
-        case .archived: "Archived"
+        case .active:
+            String(
+                localized: instance.homePresentationState(on: .now) == .expired ? "Active · Expired" : "Active",
+                locale: AppPreferences.localizationLocale
+            )
+        case .finished: String(localized: "Finished", locale: AppPreferences.localizationLocale)
+        case .archived: String(localized: "Archived", locale: AppPreferences.localizationLocale)
         }
     }
 

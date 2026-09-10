@@ -1,0 +1,9 @@
+// Copy this file to Release.xcconfig. That file is ignored by Git.
+// In xcconfig syntax, $() preserves the second slash in an HTTPS URL.
+DIAPILOT_PRIVACY_POLICY_URL = https:/$()/YOUR_DOMAIN/privacy
+DIAPILOT_TERMS_OF_USE_URL = https:/$()/YOUR_DOMAIN/terms
+DIAPILOT_SUPPORT_URL = https:/$()/YOUR_DOMAIN/support
+
+// Choose either a web feedback form or a support email. A feedback URL wins.
+DIAPILOT_FEEDBACK_URL = https:/$()/YOUR_DOMAIN/feedback
+DIAPILOT_SUPPORT_EMAIL =

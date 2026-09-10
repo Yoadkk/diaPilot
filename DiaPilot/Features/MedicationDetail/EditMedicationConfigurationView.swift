@@ -6,7 +6,6 @@ import SwiftUI
 private final class EditMedicationConfigurationModel {
     var amountText: String
     var usageType: MedicationUsageType
-    var tracksSchedule: Bool
     var reminderEnabled: Bool
     var frequency: ScheduleFrequency
     var weekday: Int
@@ -25,8 +24,10 @@ private final class EditMedicationConfigurationModel {
 
     init(item: MedicationOverview, calendar: Calendar = .current) {
         amountText = item.medication.defaultDose.formatted(.number.precision(.fractionLength(0...2)))
-        usageType = item.medication.usageType
-        tracksSchedule = item.medication.schedule != nil
+        let migratedUsageType = item.medication.usageType.migratedTrackingMode(
+            hasSchedule: item.medication.schedule != nil
+        )
+        usageType = migratedUsageType
         reminderEnabled = item.medication.reminderEnabled
         frequency = item.medication.schedule?.frequency ?? .daily
         weekday = item.medication.schedule?.weekday ?? calendar.component(.weekday, from: .now)
@@ -61,7 +62,7 @@ private final class EditMedicationConfigurationModel {
             throw MedicationActionError.invalidLifetime
         }
         let schedule: MedicationSchedule?
-        if tracksSchedule && usageType != .asNeeded {
+        if usageType == .scheduled {
             let components = calendar.dateComponents([.hour, .minute], from: scheduleTime)
             let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
             schedule = MedicationSchedule(
@@ -89,7 +90,7 @@ private final class EditMedicationConfigurationModel {
         }
         return MedicationConfigurationInput(
             defaultAmount: amount,
-            usageType: schedule == nil ? usageType : .scheduled,
+            usageType: usageType,
             schedule: schedule,
             reminderEnabled: reminderEnabled && schedule != nil,
             alarm: alarm,
@@ -127,16 +128,12 @@ struct EditMedicationConfigurationView: View {
                             .foregroundStyle(.secondary)
                     }
                 }
-                Section("Tracking Pattern") {
-                    Picker("Pattern", selection: $model.usageType) {
-                        Text("Flexible").tag(MedicationUsageType.other)
+                Section("Tracking Mode") {
+                    Picker("Mode", selection: $model.usageType) {
                         Text("Planned").tag(MedicationUsageType.scheduled)
-                        Text("As needed").tag(MedicationUsageType.asNeeded)
+                        Text("As Needed").tag(MedicationUsageType.asNeeded)
                     }
-                    if model.usageType != .asNeeded {
-                        Toggle("Regular time", isOn: $model.tracksSchedule)
-                    }
-                    if model.tracksSchedule && model.usageType != .asNeeded {
+                    if model.usageType == .scheduled {
                         Picker("Repeats", selection: $model.frequency) {
                             Text("Daily").tag(ScheduleFrequency.daily)
                             Text("Weekly").tag(ScheduleFrequency.weekly)
@@ -147,7 +144,7 @@ struct EditMedicationConfigurationView: View {
                             }
                         }
                         DatePicker("Time", selection: $model.scheduleTime, displayedComponents: .hourAndMinute)
-                        Toggle("Reminder", isOn: $model.reminderEnabled)
+                        Toggle("Routine notification", isOn: $model.reminderEnabled)
                             .accessibilityHint("Requests notification permission when enabled")
                     }
                 }
@@ -191,18 +188,17 @@ struct EditMedicationConfigurationView: View {
         .alert("Changes weren’t saved", isPresented: errorIsPresented) {
             Button("OK", role: .cancel) { model.errorMessage = nil }
         } message: {
-            Text(model.errorMessage ?? "Please review the configuration.")
+            Text(
+                model.errorMessage
+                    ?? String(localized: "Please review the configuration.", locale: AppPreferences.localizationLocale)
+            )
         }
         .onChange(of: model.usageType) {
             if model.usageType == .asNeeded {
-                model.tracksSchedule = false
                 model.reminderEnabled = false
                 model.alarmConfigured = false
                 model.alarmEnabled = false
             }
-        }
-        .onChange(of: model.tracksSchedule) {
-            if !model.tracksSchedule { model.reminderEnabled = false }
         }
         .onChange(of: model.reminderEnabled) { _, enabled in
             guard enabled else { return }
@@ -213,7 +209,7 @@ struct EditMedicationConfigurationView: View {
         } message: {
             Text("Allow notifications in Settings to receive diaPilot medication reminders.")
         }
-        .alert("Medication alarms are turned off", isPresented: alarmPermissionIsPresented) {
+        .alert("Priority reminders are turned off", isPresented: alarmPermissionIsPresented) {
             Button("Open Settings") { openSettings() }
             Button("Not Now", role: .cancel) {}
         } message: {
@@ -232,8 +228,8 @@ struct EditMedicationConfigurationView: View {
     private var alarmSection: some View {
         Section {
             if model.alarmConfigured {
-                Toggle("Alarm enabled", isOn: $model.alarmEnabled)
-                    .accessibilityHint("Uses a system alarm on iOS 26 or a notification fallback on earlier iOS versions")
+                Toggle("Priority reminder enabled", isOn: $model.alarmEnabled)
+                    .accessibilityHint("Uses the strongest Apple-supported reminder presentation available")
                 Picker("Repeats", selection: $model.alarmFrequency) {
                     Text("Daily").tag(ScheduleFrequency.daily)
                     Text("Weekly").tag(ScheduleFrequency.weekly)
@@ -244,22 +240,22 @@ struct EditMedicationConfigurationView: View {
                     }
                 }
                 DatePicker("Time", selection: $model.alarmTime, displayedComponents: .hourAndMinute)
-                Button("Delete Alarm", role: .destructive) {
+                Button("Remove Priority Reminder", role: .destructive) {
                     model.alarmConfigured = false
                     model.alarmEnabled = false
                 }
             } else {
-                Button("Add Medication Alarm", systemImage: "alarm.fill") {
+                Button("Add Priority Reminder", systemImage: "bell.badge.fill") {
                     model.alarmConfigured = true
                     model.alarmEnabled = true
                 }
             }
         } header: {
-            Text("Alarm")
+            Text("Medication Reminders")
         } footer: {
             Text(MedicationAlarmDelivery.current == .systemAlarm
-                 ? "Uses an Apple-supported diaPilot system alarm. It does not add an alarm to the Clock app."
-                 : "This iOS version uses a time-sensitive notification fallback. Regular medication notifications remain separate.")
+                 ? "Priority reminders use Apple’s supported system-alarm presentation. They do not add an alarm to the Clock app."
+                 : "Priority reminders use a time-sensitive notification on this iOS version and still require notification permission.")
         }
         .disabled(model.usageType == .asNeeded)
         .onChange(of: model.alarmEnabled) { _, enabled in
@@ -293,7 +289,8 @@ struct EditMedicationConfigurationView: View {
             try await store.updateConfiguration(medicationID: medicationID, input: input)
             dismiss()
         } catch {
-            model.errorMessage = (error as? LocalizedError)?.errorDescription ?? "The configuration could not be saved."
+            model.errorMessage = (error as? LocalizedError)?.errorDescription
+                ?? String(localized: "The configuration could not be saved.", locale: AppPreferences.localizationLocale)
         }
     }
 

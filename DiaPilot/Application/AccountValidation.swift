@@ -9,7 +9,12 @@ enum AccountInputError: Error, Equatable, Sendable {
 }
 
 enum AccountInputValidator {
-    static let passwordRequirement = "Use at least 8 characters, including a letter and a number."
+    static var passwordRequirement: String {
+        String(
+            localized: "Use at least 8 characters, including a letter and a number.",
+            locale: AppPreferences.localizationLocale
+        )
+    }
 
     static func normalizedEmail(_ email: String) throws -> String {
         let normalized = email.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()

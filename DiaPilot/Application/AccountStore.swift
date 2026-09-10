@@ -5,6 +5,7 @@ import Observation
 protocol AuthenticatedUserDataSession: AnyObject {
     func activate(userID: UUID) async throws
     func deactivate()
+    func deleteLocalData(userID: UUID) async throws
 }
 
 struct AccountNotice: Identifiable, Equatable, Sendable {
@@ -225,6 +226,40 @@ final class AccountStore {
         }
     }
 
+    @discardableResult
+    func deleteAccount(appleAuthorizationCode: String? = nil) async -> Bool {
+        guard case let .signedIn(profile) = state, beginSubmission() else { return false }
+        defer { isSubmitting = false }
+
+        do {
+            try await repository.deleteAccount(appleAuthorizationCode: appleAuthorizationCode)
+        } catch {
+            present(error)
+            return false
+        }
+
+        do {
+            try await userDataSession?.deleteLocalData(userID: profile.id)
+            userDataSession?.deactivate()
+            state = .signedOut
+            notice = nil
+            return true
+        } catch {
+            // The cloud identity is already gone. Fail closed even if device cleanup
+            // encounters a storage error so protected data cannot remain visible.
+            userDataSession?.deactivate()
+            state = .signedOut
+            notice = AccountNotice(
+                title: String(localized: "Account deleted", locale: AppPreferences.localizationLocale),
+                message: String(
+                    localized: "Your account was deleted, but some data could not be removed from this device. Delete and reinstall diaPilot before another person uses this device.",
+                    locale: AppPreferences.localizationLocale
+                )
+            )
+            return false
+        }
+    }
+
     func handleIncomingURL(_ url: URL) {
         guard url.scheme?.lowercased() == "diapilot" else { return }
         repository.handleIncomingURL(url)
@@ -388,56 +423,60 @@ private enum AccountErrorPresentation: Equatable {
 
     var title: String {
         switch self {
-        case .configurationMissing: "Account service unavailable"
-        case .providerUnavailable: "Sign-in method unavailable"
-        case .invalidEmail: "Check your email"
-        case .passwordRequired: "Enter your password"
-        case .weakPassword: "Choose a stronger password"
-        case .passwordMismatch: "Passwords don’t match"
-        case .invalidDisplayName: "Check your display name"
-        case .invalidCredentials: "Unable to sign in"
-        case .emailNotConfirmed: "Verify your email"
-        case .accountExists: "Account may already exist"
-        case .offline: "You appear to be offline"
-        case .timeout: "Request timed out"
-        case .rateLimited: "Please wait a moment"
-        case .sessionExpired: "Session expired"
-        case .serverFailure, .unknown: "Account request failed"
+        case .configurationMissing: localized("Account service unavailable")
+        case .providerUnavailable: localized("Sign-in method unavailable")
+        case .invalidEmail: localized("Check your email")
+        case .passwordRequired: localized("Enter your password")
+        case .weakPassword: localized("Choose a stronger password")
+        case .passwordMismatch: localized("Passwords don’t match")
+        case .invalidDisplayName: localized("Check your display name")
+        case .invalidCredentials: localized("Unable to sign in")
+        case .emailNotConfirmed: localized("Verify your email")
+        case .accountExists: localized("Account may already exist")
+        case .offline: localized("You appear to be offline")
+        case .timeout: localized("Request timed out")
+        case .rateLimited: localized("Please wait a moment")
+        case .sessionExpired: localized("Session expired")
+        case .serverFailure, .unknown: localized("Account request failed")
         }
     }
 
     var message: String {
         switch self {
         case .configurationMissing:
-            "Account access hasn’t been configured in this build. Add the public Supabase configuration to sign in."
+            localized("Account access hasn’t been configured in this build. Add the public Supabase configuration to sign in.")
         case .providerUnavailable:
-            "This provider is not fully configured. Choose another sign-in method or ask the app administrator to finish provider setup."
+            localized("This provider is not fully configured. Choose another sign-in method or ask the app administrator to finish provider setup.")
         case .invalidEmail:
-            "Enter a valid email address."
+            localized("Enter a valid email address.")
         case .passwordRequired:
-            "Enter the password for your account."
+            localized("Enter the password for your account.")
         case .weakPassword:
             AccountInputValidator.passwordRequirement
         case .passwordMismatch:
-            "Enter the same password in both fields."
+            localized("Enter the same password in both fields.")
         case .invalidDisplayName:
-            "Display name must be between 1 and 60 characters."
+            localized("Display name must be between 1 and 60 characters.")
         case .invalidCredentials:
-            "The email or password is incorrect. Try again or reset your password."
+            localized("The email or password is incorrect. Try again or reset your password.")
         case .emailNotConfirmed:
-            "Open the verification link in your email before signing in."
+            localized("Open the verification link in your email before signing in.")
         case .accountExists:
-            "Try signing in with this email or use Forgot Password to recover access."
+            localized("Try signing in with this email or use Forgot Password to recover access.")
         case .offline:
-            "Check your internet connection. Your local medication data is safe and still available."
+            localized("Check your internet connection. Your local medication data is safe and still available.")
         case .timeout:
-            "The account service didn’t respond in time. Please try again."
+            localized("The account service didn’t respond in time. Please try again.")
         case .rateLimited:
-            "Too many requests were made. Wait briefly, then try again."
+            localized("Too many requests were made. Wait briefly, then try again.")
         case .sessionExpired:
-            "Sign in again to continue using diaPilot. Your local medication data was not changed."
+            localized("Sign in again to continue using diaPilot. Your local medication data was not changed.")
         case .serverFailure, .unknown:
-            "The account service couldn’t complete the request. Please try again."
+            localized("The account service couldn’t complete the request. Please try again.")
         }
+    }
+
+    private func localized(_ value: String.LocalizationValue) -> String {
+        String(localized: value, locale: AppPreferences.localizationLocale)
     }
 }

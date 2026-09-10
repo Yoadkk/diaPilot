@@ -141,6 +141,26 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
         }
     }
 
+    func deleteAccount(appleAuthorizationCode: String?) async throws {
+        do {
+            struct DeletionRequest: Encodable {
+                let appleAuthorizationCode: String?
+            }
+            try await client.functions.invoke(
+                "delete-account",
+                options: FunctionInvokeOptions(
+                    method: .delete,
+                    body: DeletionRequest(appleAuthorizationCode: appleAuthorizationCode)
+                )
+            )
+            // The server removes refresh tokens with the Auth user. Clear the
+            // local persisted session even if the follow-up sign-out cannot reach it.
+            try? await client.auth.signOut(scope: .local)
+        } catch {
+            throw map(error)
+        }
+    }
+
     func requestPasswordReset(email: String) async throws {
         do {
             try await client.auth.resetPasswordForEmail(
@@ -213,8 +233,19 @@ final class SupabaseAccountRepository: AccountRepository, Sendable {
             id: user.id,
             email: user.email ?? "",
             displayName: databaseProfile.displayName,
-            isEmailVerified: user.emailConfirmedAt != nil
+            isEmailVerified: user.emailConfirmedAt != nil,
+            authenticationProvider: authenticationProvider(from: user)
         )
+    }
+
+    private func authenticationProvider(from user: User) -> AccountAuthenticationProvider {
+        switch user.appMetadata["provider"]?.stringValue?.lowercased() {
+        case "apple": .apple
+        case "google": .google
+        case "email": .email
+        case .some: .other
+        case .none: .email
+        }
     }
 
     private func map(_ error: any Error) -> AccountRepositoryError {
