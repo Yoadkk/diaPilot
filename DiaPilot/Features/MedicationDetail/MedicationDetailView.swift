@@ -355,7 +355,7 @@ private struct MedicationSecondaryFacts: View {
     }
 }
 
-private extension MedicationSchedule {
+extension MedicationSchedule {
     var summary: String {
         var calendar = Calendar.current
         calendar.locale = AppPreferences.localizationLocale

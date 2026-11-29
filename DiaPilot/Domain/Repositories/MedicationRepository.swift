@@ -15,6 +15,12 @@ protocol MedicationRepository: Sendable {
     func startReplacement(_ pen: Pen, ownerID: UUID, at date: Date) async throws
     func createDoseLog(_ log: DoseLog, ownerID: UUID) async throws
     func updateDoseLog(_ log: DoseLog, ownerID: UUID) async throws
+    /// Soft-deletes a record and returns its amount to the physical item's tracked quantity.
+    func deleteDoseLog(id: UUID, ownerID: UUID, at date: Date) async throws
+    func occurrenceActions(ownerID: UUID, since date: Date) async throws -> [OccurrenceAction]
+    /// Inserts or replaces the single action for `action.occurrenceKey`.
+    func saveOccurrenceAction(_ action: OccurrenceAction, ownerID: UUID) async throws
+    func removeOccurrenceAction(occurrenceKey: String, ownerID: UUID, at date: Date) async throws
     func updateMedicationConfiguration(
         medication: Medication,
         currentInstance: Pen?,

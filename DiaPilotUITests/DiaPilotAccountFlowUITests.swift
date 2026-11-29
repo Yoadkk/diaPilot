@@ -9,7 +9,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-continue-apple"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        XCTAssertFalse(app.tabBars.buttons["Today"].exists)
         XCTAssertTrue(app.buttons["auth-continue-google"].exists)
     }
 
@@ -24,7 +24,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
-        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        XCTAssertFalse(app.tabBars.buttons["Today"].exists)
         app.buttons["auth-email-sign-in"].tap()
 
         let email = app.textFields["account-email-field"]
@@ -36,7 +36,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
 
         XCTAssertTrue(app.alerts["Unable to sign in"].waitForExistence(timeout: 10))
         app.alerts.buttons["OK"].tap()
-        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        XCTAssertFalse(app.tabBars.buttons["Today"].exists)
     }
 
     @MainActor
@@ -48,7 +48,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
 
         XCTAssertTrue(app.buttons["auth-continue-google"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["auth-continue-apple"].exists)
-        XCTAssertFalse(app.tabBars.buttons["Home"].exists)
+        XCTAssertFalse(app.tabBars.buttons["Today"].exists)
     }
 
     @MainActor

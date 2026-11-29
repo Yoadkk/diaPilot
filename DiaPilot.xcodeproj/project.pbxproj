@@ -107,6 +107,21 @@
 		F3A16EB9A305B454224CDBC2 /* MedicationArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496682AD919F1EDB5DF09E2F /* MedicationArtworkView.swift */; };
 		F40E94DB925E768D263E808B /* DiaPilotAccountFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA68DA21B27966158C9C8F50 /* DiaPilotAccountFlowUITests.swift */; };
 		F5B2F5D401B3C2CECFCB0F36 /* SupabaseAccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DFAB97091728CAC9012F04 /* SupabaseAccountRepository.swift */; };
+		9AF02FEF6A38201267D632C1 /* DPTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = E84ED71760EFF9B5C00C54AD /* DPTheme.swift */; };
+		EB8578FAF503D0E0D79BC0BE /* DPComponents.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B9497176C31595FBD0D5BE /* DPComponents.swift */; };
+		DCA9E0DE8C93121DECB472F9 /* DoseOccurrence.swift in Sources */ = {isa = PBXBuildFile; fileRef = 133A2F477B6F6EA684B92184 /* DoseOccurrence.swift */; };
+		891763F794C39998BA125205 /* AnalyticsEngine.swift in Sources */ = {isa = PBXBuildFile; fileRef = 47E29257F4886DEAE3F14E05 /* AnalyticsEngine.swift */; };
+		0A4A0BCD5EA07C525360D61C /* ReminderPlanner.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19875406D564C2DDF5CBDEF0 /* ReminderPlanner.swift */; };
+		8FF6D5177966AF3364139333 /* NotificationCenterClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D9D9D381CFD5AFB2C8758E16 /* NotificationCenterClient.swift */; };
+		0AB780B94219222674A282A5 /* MedicationReminderCoordinator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CA9B8C33433E3620C5552AC /* MedicationReminderCoordinator.swift */; };
+		C44F14CEBD501DAFFCD35ADA /* NotificationResponseHandler.swift in Sources */ = {isa = PBXBuildFile; fileRef = 729FD1992B6BECA9D5605116 /* NotificationResponseHandler.swift */; };
+		A734EC0FF1C5B2A122BA5336 /* OccurrenceActionRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E6279020DC4E6CE809B6530 /* OccurrenceActionRecord.swift */; };
+		705CC96FE41A6218A965094A /* AnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1B5415D9D03E2B0B373CD497 /* AnalyticsView.swift */; };
+		CF7A86532EA281DFE2C101F2 /* ReminderTestSupport.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8C6DD7AC2D7201221EAB25F3 /* ReminderTestSupport.swift */; };
+		39CFF868C8BF02C875EE1168 /* DoseOccurrenceTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DB0A02CFF014CA7916E96077 /* DoseOccurrenceTests.swift */; };
+		A576FC5115C5727E2DE0CDB2 /* ReminderReconciliationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48215C522A4D94B7FC8986C6 /* ReminderReconciliationTests.swift */; };
+		B29D8F60776C720858FAD6FA /* NotificationResponseHandlerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B475083CAA7C1A370754884F /* NotificationResponseHandlerTests.swift */; };
+		481BF9B7F24553B1D89EE8B5 /* AnalyticsEngineTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57B251CFBBDD4345A667F352 /* AnalyticsEngineTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -248,6 +263,21 @@
 		FD76AEFCC9BE42B02997A91E /* MedicationStatusWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationStatusWidget.swift; sourceTree = "<group>"; };
 		FDDAF9C972FC74B3C6ADEA13 /* MedicationCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationCatalog.swift; sourceTree = "<group>"; };
 		FFFD66D851F012AD5D191054 /* HomePen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePen.swift; sourceTree = "<group>"; };
+		E84ED71760EFF9B5C00C54AD /* DPTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DPTheme.swift; sourceTree = "<group>"; };
+		68B9497176C31595FBD0D5BE /* DPComponents.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DPComponents.swift; sourceTree = "<group>"; };
+		133A2F477B6F6EA684B92184 /* DoseOccurrence.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseOccurrence.swift; sourceTree = "<group>"; };
+		47E29257F4886DEAE3F14E05 /* AnalyticsEngine.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEngine.swift; sourceTree = "<group>"; };
+		19875406D564C2DDF5CBDEF0 /* ReminderPlanner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderPlanner.swift; sourceTree = "<group>"; };
+		D9D9D381CFD5AFB2C8758E16 /* NotificationCenterClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationCenterClient.swift; sourceTree = "<group>"; };
+		1CA9B8C33433E3620C5552AC /* MedicationReminderCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationReminderCoordinator.swift; sourceTree = "<group>"; };
+		729FD1992B6BECA9D5605116 /* NotificationResponseHandler.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationResponseHandler.swift; sourceTree = "<group>"; };
+		8E6279020DC4E6CE809B6530 /* OccurrenceActionRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OccurrenceActionRecord.swift; sourceTree = "<group>"; };
+		1B5415D9D03E2B0B373CD497 /* AnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsView.swift; sourceTree = "<group>"; };
+		8C6DD7AC2D7201221EAB25F3 /* ReminderTestSupport.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderTestSupport.swift; sourceTree = "<group>"; };
+		DB0A02CFF014CA7916E96077 /* DoseOccurrenceTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseOccurrenceTests.swift; sourceTree = "<group>"; };
+		48215C522A4D94B7FC8986C6 /* ReminderReconciliationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReminderReconciliationTests.swift; sourceTree = "<group>"; };
+		B475083CAA7C1A370754884F /* NotificationResponseHandlerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationResponseHandlerTests.swift; sourceTree = "<group>"; };
+		57B251CFBBDD4345A667F352 /* AnalyticsEngineTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AnalyticsEngineTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -296,6 +326,8 @@
 				16DBD01A5544A0062B4D849C /* Policies */,
 				F723E9191A4E67D882BBBBFC /* Repositories */,
 				5D405685AA94E0503268BCE2 /* Visuals */,
+				EAFAC4993B853B24946CED2F /* Scheduling */,
+				76690204C2A8768DA53CE644 /* Analytics */,
 			);
 			path = Domain;
 			sourceTree = "<group>";
@@ -465,6 +497,7 @@
 				709625AB691D9C653CE41449 /* LocalSyncStatus.swift */,
 				90946F0BB3A26ABDC2AD4B41 /* MedicationRecord.swift */,
 				CF6C1D16471E297121ED1305 /* PenRecord.swift */,
+				8E6279020DC4E6CE809B6530 /* OccurrenceActionRecord.swift */,
 			);
 			path = Models;
 			sourceTree = "<group>";
@@ -525,6 +558,11 @@
 				0CB11BB468915D4ED6DD2A37 /* ScheduleCompletionPolicyTests.swift */,
 				C17A07483F8F9D7CBC2FC6C4 /* SupabaseConfigurationTests.swift */,
 				79AFC1893D681ECB2D740177 /* SwiftDataMedicationRepositoryTests.swift */,
+				8C6DD7AC2D7201221EAB25F3 /* ReminderTestSupport.swift */,
+				DB0A02CFF014CA7916E96077 /* DoseOccurrenceTests.swift */,
+				48215C522A4D94B7FC8986C6 /* ReminderReconciliationTests.swift */,
+				B475083CAA7C1A370754884F /* NotificationResponseHandlerTests.swift */,
+				57B251CFBBDD4345A667F352 /* AnalyticsEngineTests.swift */,
 			);
 			path = DiaPilotTests;
 			sourceTree = "<group>";
@@ -542,6 +580,7 @@
 				BF74347988C56CD3F69867D6 /* Profile */,
 				66682999FD431961A37A9A79 /* Root */,
 				05565CE766577003D88E54E8 /* Shared */,
+				6FCEC9DEBDAD846BCF3B1EF7 /* Analytics */,
 			);
 			path = Features;
 			sourceTree = "<group>";
@@ -590,6 +629,7 @@
 				9010AE7E53DEDCE1FCE02CED /* Infrastructure */,
 				B92FCEB77A4F5D9509B8AD7A /* Resources */,
 				A17B4202841E3223457E7E34 /* WidgetSupport */,
+				C29B760F8B494C04F4EA95E1 /* DesignSystem */,
 			);
 			path = DiaPilot;
 			sourceTree = "<group>";
@@ -620,6 +660,7 @@
 				A51950F28E6556D00A7BAB75 /* AppBrand.swift */,
 				92E86655B399C9A131132350 /* MedicationReminderService.swift */,
 				98EEA8442C04F941A3E02EA5 /* MedicationStore.swift */,
+				199176E25D33C6894A1AB8EB /* Reminders */,
 			);
 			path = Application;
 			sourceTree = "<group>";
@@ -678,6 +719,50 @@
 				307117B214F83CDDC43C58F1 /* DiaPilotWidgets */,
 				5005F12990530896D2063D07 /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		C29B760F8B494C04F4EA95E1 /* DesignSystem */ = {
+			isa = PBXGroup;
+			children = (
+				E84ED71760EFF9B5C00C54AD /* DPTheme.swift */,
+				68B9497176C31595FBD0D5BE /* DPComponents.swift */,
+			);
+			path = DesignSystem;
+			sourceTree = "<group>";
+		};
+		EAFAC4993B853B24946CED2F /* Scheduling */ = {
+			isa = PBXGroup;
+			children = (
+				133A2F477B6F6EA684B92184 /* DoseOccurrence.swift */,
+			);
+			path = Scheduling;
+			sourceTree = "<group>";
+		};
+		76690204C2A8768DA53CE644 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				47E29257F4886DEAE3F14E05 /* AnalyticsEngine.swift */,
+			);
+			path = Analytics;
+			sourceTree = "<group>";
+		};
+		199176E25D33C6894A1AB8EB /* Reminders */ = {
+			isa = PBXGroup;
+			children = (
+				19875406D564C2DDF5CBDEF0 /* ReminderPlanner.swift */,
+				D9D9D381CFD5AFB2C8758E16 /* NotificationCenterClient.swift */,
+				1CA9B8C33433E3620C5552AC /* MedicationReminderCoordinator.swift */,
+				729FD1992B6BECA9D5605116 /* NotificationResponseHandler.swift */,
+			);
+			path = Reminders;
+			sourceTree = "<group>";
+		};
+		6FCEC9DEBDAD846BCF3B1EF7 /* Analytics */ = {
+			isa = PBXGroup;
+			children = (
+				1B5415D9D03E2B0B373CD497 /* AnalyticsView.swift */,
+			);
+			path = Analytics;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -905,6 +990,16 @@
 				13C2AB29C56D62CB43D2077E /* Synchronizing.swift in Sources */,
 				D1A0C0DE5EED000000000001 /* DeviceAccountRepository.swift in Sources */,
 				E195C2CB7621B14EF9940470 /* UnavailableAccountRepository.swift in Sources */,
+				9AF02FEF6A38201267D632C1 /* DPTheme.swift in Sources */,
+				EB8578FAF503D0E0D79BC0BE /* DPComponents.swift in Sources */,
+				DCA9E0DE8C93121DECB472F9 /* DoseOccurrence.swift in Sources */,
+				891763F794C39998BA125205 /* AnalyticsEngine.swift in Sources */,
+				0A4A0BCD5EA07C525360D61C /* ReminderPlanner.swift in Sources */,
+				8FF6D5177966AF3364139333 /* NotificationCenterClient.swift in Sources */,
+				0AB780B94219222674A282A5 /* MedicationReminderCoordinator.swift in Sources */,
+				C44F14CEBD501DAFFCD35ADA /* NotificationResponseHandler.swift in Sources */,
+				A734EC0FF1C5B2A122BA5336 /* OccurrenceActionRecord.swift in Sources */,
+				705CC96FE41A6218A965094A /* AnalyticsView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -943,6 +1038,11 @@
 				DF5D566EBDF29CDB072CD8E7 /* ScheduleCompletionPolicyTests.swift in Sources */,
 				2D31561D2FEB6B29014E021F /* SupabaseConfigurationTests.swift in Sources */,
 				C182D59B6A7D6DDEA1200B5D /* SwiftDataMedicationRepositoryTests.swift in Sources */,
+				CF7A86532EA281DFE2C101F2 /* ReminderTestSupport.swift in Sources */,
+				39CFF868C8BF02C875EE1168 /* DoseOccurrenceTests.swift in Sources */,
+				A576FC5115C5727E2DE0CDB2 /* ReminderReconciliationTests.swift in Sources */,
+				B29D8F60776C720858FAD6FA /* NotificationResponseHandlerTests.swift in Sources */,
+				481BF9B7F24553B1D89EE8B5 /* AnalyticsEngineTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

@@ -16,6 +16,10 @@ struct SettingsView: View {
         AppPreferences.languageKey,
         store: AppPreferences.sharedDefaults
     ) private var languageRaw = AppLanguage.system.rawValue
+    @AppStorage(
+        AppPreferences.glucoseUnitKey,
+        store: AppPreferences.sharedDefaults
+    ) private var glucoseUnitRaw = GlucoseUnit.default.rawValue
 
     var body: some View {
         NavigationStack {
@@ -31,6 +35,7 @@ struct SettingsView: View {
             }
             .background(DiaPilotStyle.appBackground)
             .navigationTitle("Settings")
+            .task { await store.refreshReminderDiagnostics() }
             .navigationDestination(for: SettingsDestination.self) { destination in
                 switch destination {
                 case .notifications:
@@ -113,9 +118,20 @@ struct SettingsView: View {
                 .accessibilityIdentifier("settings-appearance-picker")
             }
 
-            Section("Notifications") {
+            Section {
                 NavigationLink(value: SettingsDestination.notifications) {
-                    Label("Medication Reminders", systemImage: "bell.badge.fill")
+                    HStack(spacing: DPSpacing.m) {
+                        Label("Medication Reminders", systemImage: "bell.badge.fill")
+                        Spacer(minLength: DPSpacing.s)
+                        ReminderStatusSummary(diagnostics: store.reminderDiagnostics)
+                    }
+                }
+                .accessibilityIdentifier("settings-reminders")
+            } header: {
+                Text("Reminders")
+            } footer: {
+                if store.reminderDiagnostics.issue != nil {
+                    Text("Reminders need attention. Open Medication Reminders for details.")
                 }
             }
 
@@ -127,6 +143,29 @@ struct SettingsView: View {
                 }
                 .accessibilityIdentifier("settings-language-picker")
             }
+
+            Section {
+                Picker("Glucose unit", selection: $glucoseUnitRaw) {
+                    ForEach(GlucoseUnit.allCases) { unit in
+                        Text(unit.symbol).tag(unit.rawValue)
+                    }
+                }
+                .accessibilityIdentifier("settings-glucose-unit-picker")
+            } header: {
+                Text("Units")
+            } footer: {
+                Text("Dose units come from each medication’s catalog entry and can’t be changed, so records stay accurate. The glucose unit is used wherever glucose values are shown.")
+            }
+
+            Section {
+                Label("Medication records, schedules, and reminders are stored and calculated on this iPhone.", systemImage: "iphone")
+                Label("Analytics are computed on-device. diaPilot has no advertising or behavioral tracking.", systemImage: "chart.bar.xaxis")
+                Label("Notifications on the Lock Screen never show medication names.", systemImage: "lock.fill")
+            } header: {
+                Text("Privacy")
+            }
+            .font(DPFont.caption)
+            .foregroundStyle(DPColor.textSecondary)
 
             Section("Account") {
                 Button(
@@ -347,18 +386,148 @@ private struct AppleAccountDeletionView: View {
     }
 }
 
+private struct ReminderStatusSummary: View {
+    let diagnostics: ReminderDiagnostics
+
+    var body: some View {
+        let locale = AppPreferences.localizationLocale
+        Group {
+            if diagnostics.issue != nil {
+                StatusBadge(
+                    title: String(localized: "Needs attention", locale: locale),
+                    systemImage: "exclamationmark.circle.fill",
+                    foreground: DPColor.warning,
+                    background: DPColor.warningSoft
+                )
+            } else if diagnostics.remindersRequested == 0 {
+                Text("Off")
+                    .font(DPFont.caption)
+                    .foregroundStyle(DPColor.textSecondary)
+            } else {
+                Text("On")
+                    .font(DPFont.caption)
+                    .foregroundStyle(DPColor.textSecondary)
+            }
+        }
+    }
+}
+
+/// Reminder configuration and honest diagnostics: permission state, what is scheduled,
+/// and any scheduling problem. Scheduled requests are never described as delivered.
 private struct MedicationNotificationSettingsView: View {
     let store: MedicationStore
+    @Environment(\.openURL) private var openURL
     @AppStorage(
         AppPreferences.reminderSoundKey,
         store: AppPreferences.sharedDefaults
     ) private var soundRaw = ReminderSound.default.rawValue
+    @State private var testResult: TestNotificationResult?
+    @State private var isWorking = false
 
     var body: some View {
+        let diagnostics = store.reminderDiagnostics
+        let locale = AppPreferences.localizationLocale
         List {
-            Section("Medication Reminders") {
-                Label("Routine notifications follow each Planned medication’s daily or weekly schedule.", systemImage: "calendar.badge.clock")
-                Label("Priority reminders use the strongest Apple-supported presentation available.", systemImage: "bell.badge.fill")
+            Section {
+                LabeledContent("Notification permission") {
+                    Text(permissionText(diagnostics.settings.authorization))
+                        .foregroundStyle(diagnostics.settings.authorization.allowsScheduling ? DPColor.success : DPColor.warning)
+                }
+                if diagnostics.settings.authorization == .notDetermined {
+                    Button("Allow Notifications", systemImage: "bell") {
+                        Task {
+                            isWorking = true
+                            _ = await store.requestReminderAuthorization()
+                            await store.refreshNotificationSchedules()
+                            isWorking = false
+                        }
+                    }
+                    .disabled(isWorking)
+                } else {
+                    Button("Open Notification Settings", systemImage: "gear") {
+                        if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+                            openURL(url)
+                        }
+                    }
+                }
+                if diagnostics.settings.authorization.allowsScheduling {
+                    LabeledContent("Banners and Lock Screen") {
+                        Text(diagnostics.settings.alertsEnabled || diagnostics.settings.lockScreenEnabled
+                             ? String(localized: "On", locale: locale)
+                             : String(localized: "Off", locale: locale))
+                    }
+                    LabeledContent("Sounds") {
+                        Text(diagnostics.settings.soundsEnabled
+                             ? String(localized: "On", locale: locale)
+                             : String(localized: "Off", locale: locale))
+                    }
+                }
+            } header: {
+                Text("Permission")
+            } footer: {
+                if let issue = diagnostics.issue {
+                    Text(issueExplanation(issue))
+                }
+            }
+
+            Section {
+                LabeledContent("Medications with reminders", value: diagnostics.remindersRequested.formatted(.number.locale(locale)))
+                LabeledContent("Pending requests", value: diagnostics.pendingCount.formatted(.number.locale(locale)))
+                LabeledContent("Next scheduled") {
+                    Text(diagnostics.nextReminder.map { $0.formatted(.dateTime.weekday(.abbreviated).month(.abbreviated).day().hour().minute().locale(locale)) } ?? "—")
+                }
+                LabeledContent("Scheduled through") {
+                    Text(diagnostics.scheduledThrough.map { $0.formatted(.dateTime.month(.abbreviated).day().hour().minute().locale(locale)) } ?? "—")
+                }
+                if diagnostics.failedCount > 0 {
+                    LabeledContent("Scheduling errors", value: diagnostics.failedCount.formatted(.number.locale(locale)))
+                    if let error = diagnostics.lastErrorDescription {
+                        Text(error)
+                            .font(DPFont.micro)
+                            .foregroundStyle(DPColor.textSecondary)
+                    }
+                }
+                if diagnostics.truncatedCount > 0 {
+                    LabeledContent("Waiting for space", value: diagnostics.truncatedCount.formatted(.number.locale(locale)))
+                }
+                if let message = store.priorityReminderIssue {
+                    Text(message)
+                        .font(DPFont.micro)
+                        .foregroundStyle(DPColor.warning)
+                }
+                Button("Refresh Status", systemImage: "arrow.clockwise") {
+                    Task {
+                        isWorking = true
+                        await store.refreshNotificationSchedules()
+                        await store.refreshReminderDiagnostics()
+                        isWorking = false
+                    }
+                }
+                .disabled(isWorking)
+            } header: {
+                Text("Status")
+            } footer: {
+                Text("“Scheduled” means iOS accepted the request. diaPilot can’t confirm that a notification was delivered or seen. Reminders are planned a week ahead and refreshed each time you open the app.")
+            }
+
+            Section {
+                Button("Send Test Notification", systemImage: "paperplane") {
+                    Task {
+                        isWorking = true
+                        testResult = await store.sendTestNotification()
+                        await store.refreshReminderDiagnostics()
+                        isWorking = false
+                    }
+                }
+                .disabled(isWorking)
+                .accessibilityIdentifier("settings-test-notification")
+                if let testResult {
+                    Text(testResultText(testResult))
+                        .font(DPFont.caption)
+                        .foregroundStyle(testResult == .scheduled ? DPColor.textSecondary : DPColor.warning)
+                }
+            } footer: {
+                Text("Schedules a notification for about 5 seconds from now. Lock your iPhone or leave diaPilot open to see it.")
             }
 
             Section {
@@ -377,15 +546,64 @@ private struct MedicationNotificationSettingsView: View {
             }
 
             Section {
-                Text("diaPilot cannot bypass iOS notification permissions, Focus settings, mute behavior, or other system restrictions.")
-                    .font(.footnote)
-                    .foregroundStyle(.secondary)
+                Label("Turn reminders on or off for each Planned medication from its Edit screen.", systemImage: "slider.horizontal.3")
+                Label("A reminder fires at each planned time. Logging or skipping that dose removes it; a check-in follows if a day’s planned doses aren’t recorded.", systemImage: "calendar.badge.clock")
+                Label("Snooze delays one reminder by a fixed number of minutes. The planned time itself doesn’t change.", systemImage: "zzz")
+                Label("diaPilot can’t bypass Silent mode, Focus, or other iOS notification settings, and doesn’t use Critical Alerts.", systemImage: "info.circle")
+            } header: {
+                Text("How reminders work")
             }
+            .font(DPFont.caption)
+            .foregroundStyle(DPColor.textSecondary)
         }
-        .navigationTitle("Notifications")
+        .navigationTitle("Medication Reminders")
         .navigationBarTitleDisplayMode(.inline)
+        .task { await store.refreshReminderDiagnostics() }
+        .refreshable {
+            await store.refreshNotificationSchedules()
+            await store.refreshReminderDiagnostics()
+        }
         .onChange(of: soundRaw) {
             Task { await store.refreshNotificationSchedules() }
+        }
+    }
+
+    private func permissionText(_ state: NotificationAuthorizationState) -> String {
+        let locale = AppPreferences.localizationLocale
+        return switch state {
+        case .authorized: String(localized: "Allowed", locale: locale)
+        case .provisional: String(localized: "Delivered quietly", locale: locale)
+        case .ephemeral: String(localized: "Allowed temporarily", locale: locale)
+        case .denied: String(localized: "Turned off", locale: locale)
+        case .notDetermined: String(localized: "Not requested", locale: locale)
+        }
+    }
+
+    private func issueExplanation(_ issue: ReminderIssue) -> String {
+        let locale = AppPreferences.localizationLocale
+        return switch issue {
+        case .permissionNotRequested:
+            String(localized: "diaPilot needs permission before any reminder can be scheduled.", locale: locale)
+        case .permissionDenied:
+            String(localized: "Notifications are off for diaPilot in iOS Settings, so no reminders are scheduled.", locale: locale)
+        case .alertsDisabled:
+            String(localized: "Banners and the Lock Screen are off, so reminders only appear in Notification Center.", locale: locale)
+        case let .schedulingFailed(count):
+            String(localized: "iOS rejected \(count) reminder requests. Tap Refresh Status to try again.", locale: locale)
+        case let .budgetExceeded(count):
+            String(localized: "iOS allows 64 pending notifications per app. \(count) later reminders will be scheduled as earlier ones pass.", locale: locale)
+        }
+    }
+
+    private func testResultText(_ result: TestNotificationResult) -> String {
+        let locale = AppPreferences.localizationLocale
+        return switch result {
+        case .scheduled:
+            String(localized: "Test notification scheduled. If it doesn’t appear, check Focus and notification settings.", locale: locale)
+        case .notAuthorized:
+            String(localized: "Notifications aren’t allowed for diaPilot, so the test couldn’t be scheduled.", locale: locale)
+        case .failed:
+            String(localized: "iOS didn’t accept the test notification. Try again.", locale: locale)
         }
     }
 }

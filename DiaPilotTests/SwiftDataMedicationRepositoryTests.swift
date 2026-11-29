@@ -971,8 +971,121 @@ final class SwiftDataMedicationRepositoryTests: XCTestCase {
         XCTAssertTrue(logs.isEmpty)
     }
 
+    func testOccurrenceActionsUpsertPerOccurrenceAndStayOwnerScoped() async throws {
+        let (_, repository) = try makeStore()
+        let ownerA = UUID()
+        let ownerB = UUID()
+        let date = Date(timeIntervalSince1970: 1_780_000_000)
+        let medication = makeMedication(id: UUID(), ownerID: ownerA, date: date)
+        try await repository.createMedication(medication, ownerID: ownerA)
+        let occurrence = DoseOccurrence(
+            medicationID: medication.id,
+            scheduledAt: date.addingTimeInterval(3600),
+            dayKey: "2026-05-28",
+            minuteOfDay: 480
+        )
+        func action(_ kind: OccurrenceActionKind, at time: Date) -> OccurrenceAction {
+            OccurrenceAction(
+                id: UUID(),
+                ownerID: ownerA,
+                medicationID: medication.id,
+                occurrenceKey: occurrence.key,
+                scheduledAt: occurrence.scheduledAt,
+                kind: kind,
+                snoozedUntil: kind == .snoozed ? time.addingTimeInterval(600) : nil,
+                createdAt: time,
+                updatedAt: time
+            )
+        }
+
+        try await repository.saveOccurrenceAction(action(.snoozed, at: date), ownerID: ownerA)
+        try await repository.saveOccurrenceAction(action(.snoozed, at: date.addingTimeInterval(60)), ownerID: ownerA)
+        try await repository.saveOccurrenceAction(action(.skipped, at: date.addingTimeInterval(120)), ownerID: ownerA)
+
+        let saved = try await repository.occurrenceActions(ownerID: ownerA, since: .distantPast)
+        XCTAssertEqual(saved.count, 1)
+        XCTAssertEqual(saved.first?.kind, .skipped)
+        XCTAssertNil(saved.first?.snoozedUntil)
+        let otherOwnerActions = try await repository.occurrenceActions(ownerID: ownerB, since: .distantPast)
+        XCTAssertTrue(otherOwnerActions.isEmpty)
+
+        do {
+            var foreign = action(.skipped, at: date)
+            foreign = OccurrenceAction(
+                id: foreign.id,
+                ownerID: ownerB,
+                medicationID: foreign.medicationID,
+                occurrenceKey: foreign.occurrenceKey,
+                scheduledAt: foreign.scheduledAt,
+                kind: foreign.kind,
+                snoozedUntil: nil,
+                createdAt: date,
+                updatedAt: date
+            )
+            try await repository.saveOccurrenceAction(foreign, ownerID: ownerB)
+            XCTFail("Another owner must not attach actions to this owner's medication")
+        } catch {
+            XCTAssertEqual(error as? RepositoryError, .medicationNotFound)
+        }
+
+        try await repository.removeOccurrenceAction(occurrenceKey: occurrence.key, ownerID: ownerA, at: date.addingTimeInterval(180))
+        let afterRemoval = try await repository.occurrenceActions(ownerID: ownerA, since: .distantPast)
+        XCTAssertTrue(afterRemoval.isEmpty)
+
+        try await repository.saveOccurrenceAction(action(.skipped, at: date.addingTimeInterval(240)), ownerID: ownerA)
+        let restored = try await repository.occurrenceActions(ownerID: ownerA, since: .distantPast)
+        XCTAssertEqual(restored.count, 1, "A removed action can be recorded again without duplicates")
+
+        try await repository.deleteAllData(ownerID: ownerA)
+        let afterDeletion = try await repository.occurrenceActions(ownerID: ownerA, since: .distantPast)
+        XCTAssertTrue(afterDeletion.isEmpty)
+    }
+
+    func testDeletingDoseLogSoftDeletesAndRestoresTrackedQuantity() async throws {
+        let (container, repository) = try makeStore()
+        let ownerID = UUID()
+        let date = Date(timeIntervalSince1970: 1_780_000_000)
+        let medication = makeMedication(id: UUID(), ownerID: ownerID, date: date)
+        var pen = makePen(id: UUID(), ownerID: ownerID, medicationID: medication.id, openedAt: date, defaultDose: 10)
+        pen.initialQuantity = 300
+        pen.remainingQuantity = 300
+        try await repository.createMedicationWithFirstPen(medication: medication, pen: pen, ownerID: ownerID)
+        let log = DoseLog(
+            id: UUID(),
+            ownerID: ownerID,
+            medicationID: medication.id,
+            medicationName: medication.name,
+            penID: pen.id,
+            timestamp: date.addingTimeInterval(60),
+            amount: 12,
+            unit: .units,
+            notes: nil,
+            createdAt: date.addingTimeInterval(60),
+            updatedAt: date.addingTimeInterval(60)
+        )
+        try await repository.createDoseLog(log, ownerID: ownerID)
+
+        do {
+            try await repository.deleteDoseLog(id: log.id, ownerID: UUID(), at: date.addingTimeInterval(120))
+            XCTFail("Another owner must not delete this record")
+        } catch {
+            XCTAssertEqual(error as? RepositoryError, .doseLogNotFound)
+        }
+        try await repository.deleteDoseLog(id: log.id, ownerID: ownerID, at: date.addingTimeInterval(120))
+
+        let overviews = try await repository.medicationOverviews(ownerID: ownerID, asOf: date)
+        let overview = try XCTUnwrap(overviews.first)
+        XCTAssertTrue(overview.logs.isEmpty)
+        XCTAssertEqual(overview.currentInstance?.remainingQuantity, 300)
+        let record = try XCTUnwrap(
+            container.mainContext.fetch(FetchDescriptor<DoseLogRecord>()).first { $0.id == log.id }
+        )
+        XCTAssertNotNil(record.deletedAt, "Records are soft-deleted so a later sync can propagate the removal")
+        XCTAssertEqual(record.syncStatusRaw, LocalSyncStatus.pendingDeletion.rawValue)
+    }
+
     private func makeStore() throws -> (ModelContainer, SwiftDataMedicationRepository) {
-        let schema = Schema([MedicationRecord.self, PenRecord.self, DoseLogRecord.self])
+        let schema = Schema([MedicationRecord.self, PenRecord.self, DoseLogRecord.self, OccurrenceActionRecord.self])
         let configuration = ModelConfiguration(schema: schema, isStoredInMemoryOnly: true)
         let container = try ModelContainer(for: schema, configurations: [configuration])
         return (container, SwiftDataMedicationRepository(modelContainer: container))

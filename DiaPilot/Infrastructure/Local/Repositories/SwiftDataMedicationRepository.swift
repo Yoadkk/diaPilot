@@ -380,6 +380,86 @@ actor SwiftDataMedicationRepository: MedicationRepository {
         try modelContext.save()
     }
 
+    func deleteDoseLog(id: UUID, ownerID: UUID, at date: Date) throws {
+        let descriptor = FetchDescriptor<DoseLogRecord>(
+            predicate: #Predicate { $0.id == id && $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        guard let record = try modelContext.fetch(descriptor).first else {
+            throw RepositoryError.doseLogNotFound
+        }
+        if let penID = record.penID {
+            let penDescriptor = FetchDescriptor<PenRecord>(
+                predicate: #Predicate { $0.id == penID && $0.ownerID == ownerID && $0.deletedAt == nil }
+            )
+            if let penRecord = try modelContext.fetch(penDescriptor).first {
+                var pen = try LocalModelMapper.pen(from: penRecord)
+                if let remaining = pen.remainingQuantity {
+                    let restored = remaining + record.amount
+                    pen.remainingQuantity = pen.initialQuantity.map { min($0, restored) } ?? restored
+                    pen.updatedAt = date
+                    penRecord.apply(pen)
+                }
+            }
+        }
+        record.deletedAt = date
+        record.updatedAt = date
+        record.syncStatusRaw = LocalSyncStatus.pendingDeletion.rawValue
+        try modelContext.save()
+    }
+
+    func occurrenceActions(ownerID: UUID, since date: Date) throws -> [OccurrenceAction] {
+        let descriptor = FetchDescriptor<OccurrenceActionRecord>(
+            predicate: #Predicate {
+                $0.ownerID == ownerID && $0.deletedAt == nil && $0.scheduledAt >= date
+            },
+            sortBy: [SortDescriptor(\.scheduledAt)]
+        )
+        return try modelContext.fetch(descriptor).compactMap(\.action)
+    }
+
+    func saveOccurrenceAction(_ action: OccurrenceAction, ownerID: UUID) throws {
+        guard action.ownerID == ownerID else { throw RepositoryError.ownerMismatch }
+        let medicationID = action.medicationID
+        let medicationDescriptor = FetchDescriptor<MedicationRecord>(
+            predicate: #Predicate { $0.id == medicationID && $0.ownerID == ownerID && $0.deletedAt == nil }
+        )
+        guard try modelContext.fetch(medicationDescriptor).first != nil else {
+            throw RepositoryError.medicationNotFound
+        }
+        let key = action.occurrenceKey
+        let descriptor = FetchDescriptor<OccurrenceActionRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID && $0.occurrenceKey == key }
+        )
+        let existing = try modelContext.fetch(descriptor)
+        if let record = existing.first {
+            record.apply(action)
+            // Collapse any duplicate rows for the same occurrence into the first one.
+            for duplicate in existing.dropFirst() where duplicate.deletedAt == nil {
+                duplicate.deletedAt = action.updatedAt
+                duplicate.syncStatusRaw = LocalSyncStatus.pendingDeletion.rawValue
+            }
+        } else {
+            modelContext.insert(OccurrenceActionRecord(action: action))
+        }
+        try modelContext.save()
+    }
+
+    func removeOccurrenceAction(occurrenceKey: String, ownerID: UUID, at date: Date) throws {
+        let descriptor = FetchDescriptor<OccurrenceActionRecord>(
+            predicate: #Predicate {
+                $0.ownerID == ownerID && $0.occurrenceKey == occurrenceKey && $0.deletedAt == nil
+            }
+        )
+        let records = try modelContext.fetch(descriptor)
+        guard !records.isEmpty else { return }
+        for record in records {
+            record.deletedAt = date
+            record.updatedAt = date
+            record.syncStatusRaw = LocalSyncStatus.pendingDeletion.rawValue
+        }
+        try modelContext.save()
+    }
+
     func updateMedicationConfiguration(
         medication: Medication,
         currentInstance: Pen?,
@@ -475,6 +555,12 @@ actor SwiftDataMedicationRepository: MedicationRepository {
             predicate: #Predicate { $0.ownerID == ownerID }
         )
 
+        let actionDescriptor = FetchDescriptor<OccurrenceActionRecord>(
+            predicate: #Predicate { $0.ownerID == ownerID }
+        )
+        for record in try modelContext.fetch(actionDescriptor) {
+            modelContext.delete(record)
+        }
         for record in try modelContext.fetch(logDescriptor) {
             modelContext.delete(record)
         }

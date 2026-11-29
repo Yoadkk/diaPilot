@@ -6,6 +6,7 @@ enum AppPreferences {
     static let appearanceKey = "diaPilot.appearance"
     static let languageKey = "diaPilot.language"
     static let reminderSoundKey = "diaPilot.reminderSound"
+    static let glucoseUnitKey = "diaPilot.glucoseUnit"
 
     static var sharedDefaults: UserDefaults {
         UserDefaults(suiteName: appGroupIdentifier) ?? .standard
@@ -109,5 +110,23 @@ enum ReminderSound: String, CaseIterable, Identifiable, Sendable {
 
     static func load(from defaults: UserDefaults = AppPreferences.sharedDefaults) -> Self {
         Self(rawValue: defaults.string(forKey: AppPreferences.reminderSoundKey) ?? "") ?? .default
+    }
+}
+
+/// Display preference for glucose values. diaPilot does not record glucose yet; the
+/// preference is kept so analytics and future readings use the user's unit.
+enum GlucoseUnit: String, CaseIterable, Identifiable, Sendable {
+    case milligramsPerDeciliter
+    case millimolesPerLiter
+
+    static let `default` = GlucoseUnit.milligramsPerDeciliter
+
+    var id: String { rawValue }
+
+    var symbol: String {
+        switch self {
+        case .milligramsPerDeciliter: "mg/dL"
+        case .millimolesPerLiter: "mmol/L"
+        }
     }
 }

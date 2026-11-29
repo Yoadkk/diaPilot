@@ -50,13 +50,12 @@ struct MedicationCard: View {
                     .lineLimit(2)
                 Spacer(minLength: 4)
                 if canLog {
-                    Button("Log", systemImage: "plus.circle.fill") {
+                    Button {
                         logAction(item.id)
+                    } label: {
+                        Label("Log", systemImage: "plus.circle.fill")
                     }
-                    .buttonStyle(.bordered)
-                    .buttonBorderShape(.capsule)
-                    .tint(DiaPilotStyle.appPrimary)
-                    .controlSize(.small)
+                    .buttonStyle(.dp(.tertiary, size: .compact, fullWidth: false))
                     .frame(minHeight: 44)
                     .accessibilityHint("Records an amount for \(item.medication.name)")
                     .accessibilityIdentifier("log-use-button-\(item.id)")
@@ -72,16 +71,25 @@ struct MedicationCard: View {
                     .frame(maxWidth: .infinity, alignment: .leading)
             }
         }
-        .padding(14)
-        .diaPilotCard(cornerRadius: 18)
+        .padding(DPSpacing.l)
+        .diaPilotCard(cornerRadius: DPRadius.l)
     }
 
     private var medicationIdentity: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text(item.medication.name)
-                .font(.headline)
-                .foregroundStyle(.primary)
+                .font(DPFont.cardTitle)
+                .foregroundStyle(DPColor.textPrimary)
                 .lineLimit(2)
+            HStack(spacing: DPSpacing.xs) {
+                DoseAmountText(amount: item.medication.defaultDose, unit: item.medication.doseUnit)
+                if let schedule = item.medication.schedule, item.medication.usageType == .scheduled {
+                    Text("· \(schedule.summary)")
+                        .font(DPFont.micro)
+                        .foregroundStyle(DPColor.textSecondary)
+                        .lineLimit(1)
+                }
+            }
             Text(item.medication.presentationName ?? item.medication.deliveryMethod.displayName)
                 .font(.caption)
                 .foregroundStyle(.secondary)

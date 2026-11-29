@@ -99,7 +99,7 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         app.buttons["replacement-start"].tap()
         XCTAssertTrue(app.buttons["detail-log-use"].waitForExistence(timeout: 5))
 
-        app.tabBars.buttons["Log"].tap()
+        app.tabBars.buttons["History"].tap()
         attachScreenshot(named: "08-log-timeline")
         app.buttons["previous-medications"].tap()
         let historicalInstance = app.descendants(matching: .any)
@@ -124,7 +124,7 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
         app.launchArguments = appearance.launchArguments
         app.launch()
         XCTAssertTrue(app.staticTexts["Lantus"].waitForExistence(timeout: 5))
-        app.tabBars.buttons["Log"].tap()
+        app.tabBars.buttons["History"].tap()
         XCTAssertTrue(element(containing: "1 unit", in: app).waitForExistence(timeout: 5))
         app.buttons["previous-medications"].tap()
         XCTAssertTrue(app.staticTexts["No previous medications"].waitForExistence(timeout: 5))

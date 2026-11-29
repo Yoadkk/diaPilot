@@ -13,4 +13,4 @@ The app records user-entered medication activity. It does not prescribe doses or
 
 Medication data is local-first. When the build carries a public Supabase configuration, access requires a valid Supabase session (Apple, Google, or email/password). When it does not — for example a fresh clone without the ignored `Configurations/Supabase.xcconfig` — the app offers **Get Started**, which creates a private on-device profile so every medication, logging, reminder, and widget feature works without an account or network connection. Signing out of the device profile keeps its data for the next visit; deleting it removes that data from the device. See `Documentation/SUPABASE_AUTH_SETUP.md` for safe client configuration and redirect setup.
 
-See `Documentation/ARCHITECTURE.md` for the architecture and product invariants.
+See `Documentation/ARCHITECTURE.md` for the architecture and product invariants, `Documentation/REMINDERS.md` for how reminders are scheduled and verified, `Documentation/ANALYTICS_METRICS.md` for analytics definitions, and `Documentation/DESIGN_SYSTEM.md` for the visual system.

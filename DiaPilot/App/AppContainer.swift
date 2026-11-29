@@ -9,6 +9,8 @@ final class AppContainer {
     let accountRepository: any AccountRepository
     let accountStore: AccountStore
     let deepLinkRouter: DiaPilotDeepLinkRouter
+    let reminderService: any MedicationReminderServicing
+    let notificationResponseHandler: NotificationResponseHandler
 
     init(
         inMemory: Bool = false,
@@ -20,7 +22,8 @@ final class AppContainer {
         let schema = Schema([
             MedicationRecord.self,
             PenRecord.self,
-            DoseLogRecord.self
+            DoseLogRecord.self,
+            OccurrenceActionRecord.self
         ])
         let configuration = ModelConfiguration(
             schema: schema,
@@ -28,6 +31,7 @@ final class AppContainer {
         )
         let container = try ModelContainer(for: schema, configurations: [configuration])
         if ProcessInfo.processInfo.arguments.contains("-reset-ui-test-store") {
+            try container.mainContext.delete(model: OccurrenceActionRecord.self)
             try container.mainContext.delete(model: DoseLogRecord.self)
             try container.mainContext.delete(model: PenRecord.self)
             try container.mainContext.delete(model: MedicationRecord.self)
@@ -40,16 +44,29 @@ final class AppContainer {
             ?? (inMemory
                 ? NoopMedicationWidgetSnapshotWriter()
                 : SharedMedicationWidgetSnapshotWriter())
-        medicationStore = MedicationStore(
+        let resolvedReminderService: any MedicationReminderServicing = injectedReminderService
+            ?? (inMemory ? NoopMedicationReminderService() : LocalMedicationReminderService())
+        reminderService = resolvedReminderService
+        let store = MedicationStore(
             repository: repository,
             catalog: try MedicationCatalog.bundled(),
             widgetSnapshotWriter: widgetSnapshotWriter,
-            reminderService: injectedReminderService
-                ?? (inMemory ? NoopMedicationReminderService() : LocalMedicationReminderService()),
+            reminderService: resolvedReminderService,
             alarmService: injectedAlarmService
                 ?? (inMemory ? NoopMedicationAlarmService() : LocalMedicationAlarmService())
         )
-        deepLinkRouter = DiaPilotDeepLinkRouter()
+        medicationStore = store
+        let router = DiaPilotDeepLinkRouter()
+        deepLinkRouter = router
+        let handler = NotificationResponseHandler(
+            repository: repository,
+            reminderService: resolvedReminderService,
+            deepLinkRouter: router
+        )
+        handler.onDataChanged = { [weak store] in
+            await store?.load()
+        }
+        notificationResponseHandler = handler
 
         let resolvedAccountRepository: any AccountRepository
         if let injectedAccountRepository {

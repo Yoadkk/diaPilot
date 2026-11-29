@@ -1,5 +1,6 @@
 import SwiftUI
 import SwiftData
+import UserNotifications
 
 @main
 struct DiaPilotApp: App {
@@ -19,6 +20,9 @@ struct DiaPilotApp: App {
         } catch {
             fatalError("Unable to initialize local storage: \(error)")
         }
+        // Must be set before launch completes so taps and actions that launched the app
+        // are delivered. The container keeps the handler alive (the delegate is weak).
+        UNUserNotificationCenter.current().delegate = container.notificationResponseHandler
     }
 
     var body: some Scene {

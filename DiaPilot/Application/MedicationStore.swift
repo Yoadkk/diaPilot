@@ -77,8 +77,15 @@ final class MedicationStore: AuthenticatedUserDataSession {
     private(set) var previousMedications: [MedicationOverview] = []
     private(set) var medicationInstances: [MedicationInstanceOverview] = []
     private(set) var recentLogs: [DoseLog] = []
+    private(set) var occurrenceActions: [OccurrenceAction] = []
     private(set) var isLoading = false
     private(set) var errorMessage: String?
+    /// Latest known reminder state. "Scheduled" never means delivered.
+    private(set) var reminderDiagnostics = ReminderDiagnostics.initial
+    /// Non-blocking explanation when a priority reminder could not be scheduled.
+    private(set) var priorityReminderIssue: String?
+    /// Short confirmation shown after a successful change (for example "Dose logged").
+    private(set) var feedback: StoreFeedback?
 
     init(
         repository: any MedicationRepository,
@@ -101,6 +108,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         reminderService.deactivate()
         alarmService.deactivate()
         ownerID = userID
+        ReminderSession.setActiveOwnerID(userID)
         clearVisibleData()
         isLoading = true
         defer {
@@ -122,6 +130,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
     func deactivate() {
         sessionRevision += 1
         ownerID = nil
+        ReminderSession.setActiveOwnerID(nil)
         isLoading = false
         clearVisibleData()
         widgetSnapshotWriter.clear()
@@ -132,6 +141,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
     func deleteLocalData(userID: UUID) async throws {
         sessionRevision += 1
         ownerID = nil
+        ReminderSession.setActiveOwnerID(nil)
         isLoading = false
         clearVisibleData()
         widgetSnapshotWriter.clear()
@@ -192,18 +202,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
 
     func refreshNotificationSchedules(now: Date = .now) async {
         guard let ownerID else { return }
-        await reminderService.reconcile(
-            ownerID: ownerID,
-            medications: activeMedications,
-            now: now
-        )
-        let result = await alarmService.reconcile(
-            ownerID: ownerID,
-            medications: activeMedications
-        )
-        if !result.isSuccess {
-            errorMessage = result.message
-        }
+        await reconcileReminders(ownerID: ownerID, now: now)
     }
 
     func visual(for presentation: CatalogMedicationPresentation) -> MedicationVisual {
@@ -354,6 +353,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
             throw MedicationActionError.medicationNotActive
         }
         await load()
+        feedback = StoreFeedback(kind: .logged)
     }
 
     func updateDoseLog(
@@ -374,6 +374,7 @@ final class MedicationStore: AuthenticatedUserDataSession {
         log.updatedAt = now
         try await repository.updateDoseLog(log, ownerID: ownerID)
         await load()
+        feedback = StoreFeedback(kind: .updated)
     }
 
     func finishMedication(id: UUID, at date: Date = .now) async throws {
@@ -507,6 +508,155 @@ final class MedicationStore: AuthenticatedUserDataSession {
         await load()
     }
 
+    // MARK: - Today, occurrences, and records
+
+    /// Today's Planned occurrences resolved against records and skip/snooze decisions,
+    /// plus records that did not match any occurrence.
+    func todayAgenda(now: Date = .now, calendar: Calendar = .autoupdatingCurrent) -> TodayAgenda {
+        let dayStart = calendar.startOfDay(for: now)
+        let dayEnd = calendar.date(byAdding: .day, value: 1, to: dayStart) ?? now
+        let lookaheadEnd = calendar.date(byAdding: .day, value: 8, to: dayStart) ?? dayEnd
+        var items: [TodayAgendaItem] = []
+        var later: [TodayAgendaItem] = []
+        var matchedLogIDs = Set<UUID>()
+        for overview in activeMedications where overview.currentInstance?.lifecycleState != .finished {
+            let actions = occurrenceActions.filter { $0.medicationID == overview.id }
+            let today = DoseOccurrencePlanner.resolve(
+                DoseOccurrencePlanner.occurrences(
+                    for: overview.medication,
+                    in: DateInterval(start: dayStart, end: dayEnd),
+                    calendar: calendar
+                ),
+                logs: overview.logs,
+                actions: actions,
+                now: now,
+                calendar: calendar
+            )
+            for resolved in today {
+                if let log = resolved.matchedLog { matchedLogIDs.insert(log.id) }
+                items.append(TodayAgendaItem(resolved: resolved, medication: overview))
+            }
+            if let next = DoseOccurrencePlanner.resolve(
+                DoseOccurrencePlanner.occurrences(
+                    for: overview.medication,
+                    in: DateInterval(start: dayEnd, end: max(lookaheadEnd, dayEnd)),
+                    calendar: calendar
+                ),
+                logs: overview.logs,
+                actions: actions,
+                now: now,
+                calendar: calendar
+            ).first(where: { !$0.status.isResolved }) {
+                later.append(TodayAgendaItem(resolved: next, medication: overview))
+            }
+        }
+        let logsToday = recentLogs.filter { $0.timestamp >= dayStart && $0.timestamp < dayEnd }
+        return TodayAgenda(
+            items: items.sorted { $0.occurrence.scheduledAt < $1.occurrence.scheduledAt },
+            unmatchedLogs: logsToday.filter { !matchedLogIDs.contains($0.id) },
+            logsToday: logsToday,
+            nextLaterItem: later.min { $0.occurrence.scheduledAt < $1.occurrence.scheduledAt }
+        )
+    }
+
+    func skipOccurrence(_ occurrence: DoseOccurrence, now: Date = .now) async throws {
+        try await saveAction(.skipped, snoozedUntil: nil, for: occurrence, now: now)
+        feedback = StoreFeedback(kind: .skipped)
+    }
+
+    func snoozeOccurrence(_ occurrence: DoseOccurrence, for interval: TimeInterval, now: Date = .now) async throws {
+        try await saveAction(.snoozed, snoozedUntil: now.addingTimeInterval(interval), for: occurrence, now: now)
+        feedback = StoreFeedback(kind: .snoozed)
+    }
+
+    /// Removes a skip or snooze so the occurrence returns to its normal state.
+    func clearOccurrenceAction(_ occurrence: DoseOccurrence, now: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
+        try await repository.removeOccurrenceAction(occurrenceKey: occurrence.key, ownerID: ownerID, at: now)
+        await load()
+    }
+
+    func deleteDoseLog(id: UUID, now: Date = .now) async throws {
+        let ownerID = try authenticatedOwnerID()
+        guard let log = log(id: id), log.ownerID == ownerID else {
+            throw RepositoryError.doseLogNotFound
+        }
+        try await repository.deleteDoseLog(id: id, ownerID: ownerID, at: now)
+        await load()
+        feedback = StoreFeedback(kind: .deleted)
+    }
+
+    func dismissFeedback() {
+        feedback = nil
+    }
+
+    /// All medications that can contribute history: active and previous.
+    var allMedications: [Medication] {
+        (activeMedications + previousMedications).map(\.medication)
+    }
+
+    func analyticsReport(
+        period: AnalyticsPeriod,
+        now: Date = .now,
+        calendar: Calendar = .autoupdatingCurrent
+    ) -> AnalyticsReport {
+        AnalyticsEngine.report(
+            logs: recentLogs,
+            medications: allMedications,
+            actions: occurrenceActions,
+            period: period,
+            now: now,
+            calendar: calendar
+        )
+    }
+
+    var remindersRequestedCount: Int {
+        activeMedications.filter {
+            $0.medication.usageType == .scheduled && $0.medication.reminderEnabled
+        }.count
+    }
+
+    func refreshReminderDiagnostics() async {
+        let diagnostics = await reminderService.diagnostics(
+            ownerID: ownerID,
+            remindersRequested: remindersRequestedCount
+        )
+        reminderDiagnostics = diagnostics
+    }
+
+    func sendTestNotification() async -> TestNotificationResult {
+        guard let ownerID else { return .notAuthorized }
+        return await reminderService.scheduleTestNotification(ownerID: ownerID)
+    }
+
+    private func saveAction(
+        _ kind: OccurrenceActionKind,
+        snoozedUntil: Date?,
+        for occurrence: DoseOccurrence,
+        now: Date
+    ) async throws {
+        let ownerID = try authenticatedOwnerID()
+        guard activeMedications.contains(where: { $0.id == occurrence.medicationID }) else {
+            throw MedicationActionError.medicationNotActive
+        }
+        let existing = occurrenceActions.first { $0.occurrenceKey == occurrence.key }
+        try await repository.saveOccurrenceAction(
+            OccurrenceAction(
+                id: existing?.id ?? UUID(),
+                ownerID: ownerID,
+                medicationID: occurrence.medicationID,
+                occurrenceKey: occurrence.key,
+                scheduledAt: occurrence.scheduledAt,
+                kind: kind,
+                snoozedUntil: snoozedUntil,
+                createdAt: existing?.createdAt ?? now,
+                updatedAt: now
+            ),
+            ownerID: ownerID
+        )
+        await load()
+    }
+
     private func authenticatedOwnerID() throws -> UUID {
         guard let ownerID else { throw MedicationActionError.notAuthenticated }
         return ownerID
@@ -523,6 +673,11 @@ final class MedicationStore: AuthenticatedUserDataSession {
             .flatMap(\.logs)
             .sorted { $0.timestamp > $1.timestamp }
         errorMessage = nil
+        occurrenceActions = (try? await repository.occurrenceActions(
+            ownerID: ownerID,
+            since: Self.actionHistoryStart(now: .now)
+        )) ?? []
+        guard sessionRevision == revision, self.ownerID == ownerID else { return }
         widgetSnapshotWriter.publish(
             MedicationWidgetSnapshotBuilder.makeSnapshot(
                 ownerID: ownerID,
@@ -530,18 +685,32 @@ final class MedicationStore: AuthenticatedUserDataSession {
                 visualResolver: catalog.visualResolver
             )
         )
-        await reminderService.reconcile(
+        await reconcileReminders(ownerID: ownerID, now: .now)
+    }
+
+    private func reconcileReminders(ownerID: UUID, now: Date) async {
+        let revision = sessionRevision
+        let diagnostics = await reminderService.reconcile(ReminderReconcileRequest(
             ownerID: ownerID,
             medications: activeMedications,
-            now: .now
-        )
+            actions: occurrenceActions,
+            now: now,
+            reservedSlots: ReminderBudget.reservedSlots(ownerID: ownerID, medications: activeMedications)
+        ))
         let alarmResult = await alarmService.reconcile(
             ownerID: ownerID,
             medications: activeMedications
         )
-        if !alarmResult.isSuccess {
-            errorMessage = alarmResult.message
-        }
+        guard sessionRevision == revision, self.ownerID == ownerID else { return }
+        reminderDiagnostics = diagnostics
+        // Previously this raised a blocking alert on every reload; it is now a status
+        // shown with the other reminder diagnostics.
+        priorityReminderIssue = alarmResult.isSuccess ? nil : alarmResult.message
+    }
+
+    private static func actionHistoryStart(now: Date) -> Date {
+        // Covers a 90-day analytics period plus its preceding comparison period.
+        now.addingTimeInterval(-200 * 24 * 60 * 60)
     }
 
     private func clearVisibleData() {
@@ -549,7 +718,83 @@ final class MedicationStore: AuthenticatedUserDataSession {
         previousMedications = []
         medicationInstances = []
         recentLogs = []
+        occurrenceActions = []
         errorMessage = nil
+        priorityReminderIssue = nil
+        reminderDiagnostics = .initial
+        feedback = nil
+    }
+}
+
+struct StoreFeedback: Identifiable, Equatable {
+    enum Kind: Equatable {
+        case logged
+        case updated
+        case deleted
+        case skipped
+        case snoozed
+    }
+
+    let id = UUID()
+    let kind: Kind
+
+    var message: String {
+        switch kind {
+        case .logged: String(localized: "Dose logged", locale: AppPreferences.localizationLocale)
+        case .updated: String(localized: "Log updated", locale: AppPreferences.localizationLocale)
+        case .deleted: String(localized: "Log deleted", locale: AppPreferences.localizationLocale)
+        case .skipped: String(localized: "Marked as skipped", locale: AppPreferences.localizationLocale)
+        case .snoozed: String(localized: "Reminder snoozed", locale: AppPreferences.localizationLocale)
+        }
+    }
+
+    var systemImage: String {
+        switch kind {
+        case .logged, .updated: "checkmark.circle.fill"
+        case .deleted: "trash.fill"
+        case .skipped: "forward.end.fill"
+        case .snoozed: "zzz"
+        }
+    }
+}
+
+struct TodayAgendaItem: Identifiable, Equatable {
+    let resolved: ResolvedOccurrence
+    let medication: MedicationOverview
+
+    var id: String { resolved.id }
+    var occurrence: DoseOccurrence { resolved.occurrence }
+    var status: DoseOccurrenceStatus { resolved.status }
+}
+
+struct TodayAgenda: Equatable {
+    /// Today's Planned occurrences, earliest first.
+    let items: [TodayAgendaItem]
+    /// Today's records that did not satisfy a Planned occurrence (as-needed or extra).
+    let unmatchedLogs: [DoseLog]
+    let logsToday: [DoseLog]
+    /// The first unresolved occurrence after today, for when today is complete.
+    let nextLaterItem: TodayAgendaItem?
+
+    static let empty = TodayAgenda(items: [], unmatchedLogs: [], logsToday: [], nextLaterItem: nil)
+
+    var loggedCount: Int { items.filter { $0.status == .logged }.count }
+    var skippedCount: Int { items.filter { $0.status == .skipped }.count }
+    var remainingCount: Int { items.filter { !$0.status.isResolved }.count }
+
+    /// What needs attention first: due or overdue now, then the earliest snoozed or
+    /// upcoming occurrence today, then the next one on a later day.
+    var nextItem: TodayAgendaItem? {
+        if let attention = items.first(where: { $0.status == .due || $0.status == .overdue }) {
+            return attention
+        }
+        if let pending = items.first(where: {
+            if case .snoozed = $0.status { return true }
+            return $0.status == .upcoming
+        }) {
+            return pending
+        }
+        return nextLaterItem
     }
 }
 

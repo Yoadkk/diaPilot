@@ -1,4 +1,5 @@
 import SwiftUI
+import UIKit
 
 struct RootTabView: View {
     let store: MedicationStore
@@ -109,9 +110,12 @@ private struct ProtectedTabView: View {
         Group {
             if #available(iOS 18.0, *) {
                 TabView(selection: $selectedTab) {
-                    Tab("Home", systemImage: "house.fill", value: .home) { HomeView(store: store) }
-                    Tab("Log", systemImage: "list.clipboard.fill", value: .log) {
+                    Tab("Today", systemImage: "sun.horizon.fill", value: .home) { HomeView(store: store) }
+                    Tab("History", systemImage: "list.bullet.rectangle.portrait.fill", value: .log) {
                         MedicationLogView(store: store)
+                    }
+                    Tab("Analytics", systemImage: "chart.bar.xaxis", value: .analytics) {
+                        AnalyticsView(store: store)
                     }
                     Tab("Settings", systemImage: "gearshape.fill", value: .settings) {
                         SettingsView(accountStore: accountStore, store: store)
@@ -120,11 +124,14 @@ private struct ProtectedTabView: View {
             } else {
                 TabView(selection: $selectedTab) {
                     HomeView(store: store)
-                        .tabItem { Label("Home", systemImage: "house.fill") }
+                        .tabItem { Label("Today", systemImage: "sun.horizon.fill") }
                         .tag(AppTab.home)
                     MedicationLogView(store: store)
-                        .tabItem { Label("Log", systemImage: "list.clipboard.fill") }
+                        .tabItem { Label("History", systemImage: "list.bullet.rectangle.portrait.fill") }
                         .tag(AppTab.log)
+                    AnalyticsView(store: store)
+                        .tabItem { Label("Analytics", systemImage: "chart.bar.xaxis") }
+                        .tag(AppTab.analytics)
                     SettingsView(accountStore: accountStore, store: store)
                         .tabItem { Label("Settings", systemImage: "gearshape.fill") }
                         .tag(AppTab.settings)
@@ -145,6 +152,16 @@ private struct ProtectedTabView: View {
         .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
             Task { await store.load() }
         }
+        // Clock-time reminders are re-planned in the new time zone, and a manual clock
+        // change re-derives which occurrences are past, due, or upcoming.
+        .onReceive(NotificationCenter.default.publisher(for: .NSSystemTimeZoneDidChange).receive(on: DispatchQueue.main)) { _ in
+            Task { await store.load() }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: UIApplication.significantTimeChangeNotification).receive(on: DispatchQueue.main)) { _ in
+            Task { await store.load() }
+        }
+        .storeFeedbackToast(store)
+        .tint(DPColor.primary)
         .sheet(item: $presentedDeepLink) { deepLink in
             switch deepLink {
             case .home:
@@ -178,6 +195,7 @@ private struct ProtectedTabView: View {
 enum AppTab: Hashable, CaseIterable {
     case home
     case log
+    case analytics
     case settings
 }
 

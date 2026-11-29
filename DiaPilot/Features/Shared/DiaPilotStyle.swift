@@ -1,64 +1,44 @@
 import SwiftUI
 import UIKit
 
+/// Legacy style names used throughout the app, now backed by the semantic design tokens
+/// in `DPTheme.swift` so every screen shares one palette.
 enum DiaPilotStyle {
-    static let appPrimary = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.30, green: 0.56, blue: 1.00, alpha: 1)
-            : UIColor(red: 0.08, green: 0.43, blue: 0.96, alpha: 1)
-    })
-    static let appPrimaryStrong = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.22, green: 0.49, blue: 0.96, alpha: 1)
-            : UIColor(red: 0.00, green: 0.32, blue: 0.86, alpha: 1)
-    })
-    static let appPrimarySoft = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.10, green: 0.21, blue: 0.38, alpha: 1)
-            : UIColor(red: 0.89, green: 0.94, blue: 1.00, alpha: 1)
-    })
-    static let appBackground = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.065, green: 0.070, blue: 0.082, alpha: 1)
-            : UIColor(red: 0.965, green: 0.973, blue: 0.988, alpha: 1)
-    })
-    static let appSurface = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.115, green: 0.125, blue: 0.145, alpha: 1)
-            : UIColor.white
-    })
-    static let appSecondarySurface = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.15, green: 0.16, blue: 0.18, alpha: 1)
-            : UIColor(red: 0.92, green: 0.95, blue: 0.98, alpha: 1)
-    })
-    static let appTextPrimary = Color(uiColor: .label)
-    static let appTextSecondary = Color(uiColor: .secondaryLabel)
-    static let appAccent = Color(uiColor: UIColor { traits in
-        traits.userInterfaceStyle == .dark
-            ? UIColor(red: 0.25, green: 0.78, blue: 0.95, alpha: 1)
-            : UIColor(red: 0.00, green: 0.60, blue: 0.86, alpha: 1)
-    })
-    static let orange = Color(red: 0.95, green: 0.52, blue: 0.12)
-    static let border = Color.primary.opacity(0.075)
+    static let appPrimary = DPColor.primary
+    static let appPrimaryStrong = DPColor.primaryStrong
+    static let appPrimarySoft = DPColor.primarySoft
+    static let appBackground = DPColor.background
+    static let appSurface = DPColor.surface
+    static let appSecondarySurface = DPColor.surfaceMuted
+    static let appTextPrimary = DPColor.textPrimary
+    static let appTextSecondary = DPColor.textSecondary
+    /// Supporting accent. Uses the success hue so "complete" states read consistently.
+    static let appAccent = DPColor.success
+    static let orange = DPColor.warning
+    static let border = DPColor.separator
 }
 
 struct DiaPilotCardModifier: ViewModifier {
     let cornerRadius: CGFloat
+    @Environment(\.colorScheme) private var colorScheme
 
     func body(content: Content) -> some View {
         content
-            .background(DiaPilotStyle.appSurface, in: .rect(cornerRadius: cornerRadius))
+            .background(DPColor.surface, in: .rect(cornerRadius: cornerRadius))
             .overlay {
                 RoundedRectangle(cornerRadius: cornerRadius)
-                    .stroke(DiaPilotStyle.border, lineWidth: 1)
+                    .strokeBorder(DPColor.separator.opacity(colorScheme == .dark ? 1 : 0.7), lineWidth: 1)
             }
-            .shadow(color: .black.opacity(0.035), radius: 12, y: 5)
+            .shadow(
+                color: .black.opacity(colorScheme == .dark ? 0 : DPElevation.card.shadowOpacity),
+                radius: DPElevation.card.shadowRadius,
+                y: DPElevation.card.shadowY
+            )
     }
 }
 
 extension View {
-    func diaPilotCard(cornerRadius: CGFloat = 18) -> some View {
+    func diaPilotCard(cornerRadius: CGFloat = DPRadius.l) -> some View {
         modifier(DiaPilotCardModifier(cornerRadius: cornerRadius))
     }
 }
@@ -93,9 +73,9 @@ extension ExpirationPresentation {
     var statusColor: Color {
         switch self {
         case .noKnownExpiration: .secondary
-        case let .daysRemaining(days): days <= 7 ? DiaPilotStyle.orange : DiaPilotStyle.appPrimary
-        case .expiresToday: DiaPilotStyle.orange
-        case .expired: .red
+        case let .daysRemaining(days): days <= 7 ? DPColor.warning : DPColor.primary
+        case .expiresToday: DPColor.warning
+        case .expired: DPColor.critical
         }
     }
 }

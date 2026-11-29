@@ -1,12 +1,202 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "%@ pts vs previous period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ נק׳ לעומת התקופה הקודמת"
+          }
+        }
+      }
+    },
+    "%@ vs previous period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ לעומת התקופה הקודמת"
+          }
+        }
+      }
+    },
+    "%@, %@, %@. This removes the record from history and analytics. Any tracked remaining quantity is restored." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@, %@. הרישום יוסר מההיסטוריה ומהניתוחים. כמות שנותרה במעקב תוחזר."
+          }
+        }
+      }
+    },
+    "%lld days with records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ימים עם רישומים"
+          }
+        }
+      }
+    },
+    "%lld of %lld logged · %lld skipped · %lld not logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld מתוך %lld תועדו · %lld דולגו · %lld לא תועדו"
+          }
+        }
+      }
+    },
+    "%lld records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld רישומים"
+          }
+        }
+      }
+    },
+    "1 hour" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שעה"
+          }
+        }
+      }
+    },
+    "1 record" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישום אחד"
+          }
+        }
+      }
+    },
+    "15 minutes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "15 דקות"
+          }
+        }
+      }
+    },
+    "30 days" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 ימים"
+          }
+        }
+      }
+    },
+    "30 minutes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 דקות"
+          }
+        }
+      }
+    },
+    "30D" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "30 י׳"
+          }
+        }
+      }
+    },
+    "7 days" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 ימים"
+          }
+        }
+      }
+    },
+    "7D" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "7 י׳"
+          }
+        }
+      }
+    },
+    "90 days" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 ימים"
+          }
+        }
+      }
+    },
+    "90D" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "90 י׳"
+          }
+        }
+      }
+    },
     "A log can’t be recorded for a time in the future." : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "לא ניתן לתעד רישום לזמן עתידי."
+          }
+        }
+      }
+    },
+    "A planned medication is scheduled for %@." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופה מתוכננת מתוזמנת לשעה %@."
+          }
+        }
+      }
+    },
+    "A reminder fires at each planned time. Logging or skipping that dose removes it; a check-in follows if a day’s planned doses aren’t recorded." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת מופיעה בכל מועד מתוכנן. תיעוד המנה או דילוג עליה מסירים אותה, ובדיקה נשלחת אם מנות היום המתוכננות לא תועדו."
+          }
+        }
+      }
+    },
+    "Add a daily or weekly plan to a medication to see how often planned doses are logged. As-needed medications are not included." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוסיפו תוכנית יומית או שבועית לתרופה כדי לראות באיזו תדירות מנות מתוכננות מתועדות. תרופות לפי הצורך אינן נכללות."
           }
         }
       }
@@ -41,12 +231,332 @@
         }
       }
     },
+    "All medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל התרופות"
+          }
+        }
+      }
+    },
+    "Allow Notifications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשרו התראות"
+          }
+        }
+      }
+    },
+    "Allowed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מותר"
+          }
+        }
+      }
+    },
+    "Allowed temporarily" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מותר זמנית"
+          }
+        }
+      }
+    },
+    "Analytics" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניתוחים"
+          }
+        }
+      }
+    },
+    "Analytics are computed on-device. diaPilot has no advertising or behavioral tracking." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הניתוחים מחושבים במכשיר. ב-diaPilot אין פרסומות ואין מעקב התנהגותי."
+          }
+        }
+      }
+    },
+    "Analytics couldn’t be updated" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן היה לעדכן את הניתוחים"
+          }
+        }
+      }
+    },
+    "Analytics summarize the doses you log and the plans you set. Choose a longer period or log a dose to begin." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הניתוחים מסכמים את המנות שתיעדתם ואת התוכניות שהגדרתם. בחרו תקופה ארוכה יותר או תעדו מנה כדי להתחיל."
+          }
+        }
+      }
+    },
+    "Banners and Lock Screen" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "באנרים ומסך נעילה"
+          }
+        }
+      }
+    },
+    "Banners and the Lock Screen are off, so reminders only appear in Notification Center." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הבאנרים ומסך הנעילה כבויים, ולכן תזכורות מופיעות רק במרכז ההתראות."
+          }
+        }
+      }
+    },
+    "Cancel Snooze" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול נודניק"
+          }
+        }
+      }
+    },
+    "Choose it from the catalog. After that, logging a dose takes only a couple of taps." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו אותה מהקטלוג. לאחר מכן תיעוד מנה דורש רק כמה הקשות."
+          }
+        }
+      }
+    },
+    "Clear Filters" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניקוי מסננים"
+          }
+        }
+      }
+    },
+    "Custom" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מותאם"
+          }
+        }
+      }
+    },
+    "Daily totals" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיכומים יומיים"
+          }
+        }
+      }
+    },
     "Days left" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "ימים שנותרו"
+          }
+        }
+      }
+    },
+    "Days with records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ימים עם רישומים"
+          }
+        }
+      }
+    },
+    "Delays this reminder without logging the dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דוחה את התזכורת בלי לתעד את המנה"
+          }
+        }
+      }
+    },
+    "Delete Record" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת רישום"
+          }
+        }
+      }
+    },
+    "Delete this record?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את הרישום?"
+          }
+        }
+      }
+    },
+    "Deleting removes this record from history and analytics." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקה מסירה את הרישום מההיסטוריה ומהניתוחים."
+          }
+        }
+      }
+    },
+    "Delivered quietly" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נמסרות בשקט"
+          }
+        }
+      }
+    },
+    "diaPilot can’t bypass Silent mode, Focus, or other iOS notification settings, and doesn’t use Critical Alerts." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot אינה יכולה לעקוף את מצב השקט, מצב הריכוז או הגדרות התראות אחרות של iOS, ואינה משתמשת בהתראות קריטיות."
+          }
+        }
+      }
+    },
+    "diaPilot doesn’t record glucose or connect to a CGM yet, so glucose trends and time in range aren’t shown. Nothing here is estimated." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot עדיין אינה מתעדת גלוקוז ואינה מתחברת לחיישן רציף, ולכן מגמות גלוקוז וזמן בטווח אינם מוצגים. דבר כאן אינו מוערך."
+          }
+        }
+      }
+    },
+    "diaPilot needs permission before any reminder can be scheduled." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot צריכה הרשאה לפני שניתן לתזמן תזכורת כלשהי."
+          }
+        }
+      }
+    },
+    "diaPilot test notification" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראת בדיקה של diaPilot"
+          }
+        }
+      }
+    },
+    "Dose logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המנה תועדה"
+          }
+        }
+      }
+    },
+    "Dose units come from each medication’s catalog entry and can’t be changed, so records stay accurate. The glucose unit is used wherever glucose values are shown." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידות המנה נקבעות לפי רשומת הקטלוג של כל תרופה ואינן ניתנות לשינוי, כדי שהרישומים יישארו מדויקים. יחידת הגלוקוז משמשת בכל מקום שבו מוצגים ערכי גלוקוז."
+          }
+        }
+      }
+    },
+    "Doses you log from Today or a medication appear here, grouped by day." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מנות שתתעדו ממסך היום או מתרופה יופיעו כאן, מקובצות לפי יום."
+          }
+        }
+      }
+    },
+    "Doses you logged with a time inside the period. Deleted records are excluded; edited records use their current time." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מנות שתיעדתם עם שעה בתוך התקופה. רישומים שנמחקו אינם נכללים; רישומים שנערכו נספרים לפי השעה הנוכחית שלהם."
+          }
+        }
+      }
+    },
+    "Due now" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגיע הזמן"
+          }
+        }
+      }
+    },
+    "Each daily or weekly planned time is one planned dose. A record of the same medication on the same local day matches the closest planned time; each record matches at most one planned dose. Rate = logged ÷ (planned − skipped). A planned dose counts once an hour has passed since its time." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל מועד מתוכנן יומי או שבועי הוא מנה מתוכננת אחת. רישום של אותה תרופה באותו יום מקומי מותאם למועד המתוכנן הקרוב ביותר, וכל רישום מותאם לכל היותר למנה מתוכננת אחת. שיעור = תועדו ÷ (מתוכננות − דולגו). מנה מתוכננת נספרת לאחר שעברה שעה ממועדה."
+          }
+        }
+      }
+    },
+    "Every planned dose today is logged or skipped." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל המנות המתוכננות להיום תועדו או דולגו."
           }
         }
       }
@@ -71,12 +581,292 @@
         }
       }
     },
+    "From" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מ-"
+          }
+        }
+      }
+    },
     "Get Started" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "מתחילים"
+          }
+        }
+      }
+    },
+    "Glucose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גלוקוז"
+          }
+        }
+      }
+    },
+    "Glucose unit" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידת גלוקוז"
+          }
+        }
+      }
+    },
+    "History couldn’t be loaded" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן היה לטעון את ההיסטוריה"
+          }
+        }
+      }
+    },
+    "How many planned doses have a matching record. “Not logged” means no record exists — not that a dose was missed." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמה מנות מתוכננות קיבלו רישום תואם. „לא תועד” פירושו שאין רישום — לא שהמנה הוחמצה."
+          }
+        }
+      }
+    },
+    "How reminders work" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איך התזכורות פועלות"
+          }
+        }
+      }
+    },
+    "How these numbers are calculated" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איך המספרים מחושבים"
+          }
+        }
+      }
+    },
+    "If you can see this, notifications from diaPilot can reach this iPhone." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אם אתם רואים זאת, התראות מ-diaPilot יכולות להגיע לאייפון הזה."
+          }
+        }
+      }
+    },
+    "iOS allows 64 pending notifications per app. %lld later reminders will be scheduled as earlier ones pass." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS מאפשרת 64 התראות ממתינות לכל אפליקציה. %lld תזכורות מאוחרות יתוזמנו כשהמוקדמות יחלפו."
+          }
+        }
+      }
+    },
+    "iOS didn’t accept %lld reminder requests. Pull to refresh to try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS לא קיבלה %lld בקשות תזכורת. משכו לרענון כדי לנסות שוב."
+          }
+        }
+      }
+    },
+    "iOS didn’t accept the test notification. Try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS לא קיבלה את התראת הבדיקה. נסו שוב."
+          }
+        }
+      }
+    },
+    "iOS limits pending notifications, so %lld later reminders will be scheduled the next time you open diaPilot." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS מגבילה התראות ממתינות, ולכן %lld תזכורות מאוחרות יתוזמנו בפעם הבאה שתפתחו את diaPilot."
+          }
+        }
+      }
+    },
+    "iOS rejected %lld reminder requests. Tap Refresh Status to try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "iOS דחתה %lld בקשות תזכורת. הקישו על רענון מצב כדי לנסות שוב."
+          }
+        }
+      }
+    },
+    "Keep reminders on schedule" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמרו על תזמון התזכורות"
+          }
+        }
+      }
+    },
+    "Limited data" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתונים מוגבלים"
+          }
+        }
+      }
+    },
+    "Loading your records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "טוען את הרישומים שלך"
+          }
+        }
+      }
+    },
+    "Log %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד %@"
+          }
+        }
+      }
+    },
+    "Log deleted" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרישום נמחק"
+          }
+        }
+      }
+    },
+    "Log Dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד מנה"
+          }
+        }
+      }
+    },
+    "Log doses whenever you take them, or add a schedule to a medication to see it here." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תעדו מנות בכל פעם שאתם נוטלים אותן, או הוסיפו תזמון לתרופה כדי לראות אותה כאן."
+          }
+        }
+      }
+    },
+    "Log Dose…" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד מנה…"
+          }
+        }
+      }
+    },
+    "Log updated" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרישום עודכן"
+          }
+        }
+      }
+    },
+    "Logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תועד"
+          }
+        }
+      }
+    },
+    "Logged at %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תועד בשעה %@"
+          }
+        }
+      }
+    },
+    "Logged today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תועדו היום"
+          }
+        }
+      }
+    },
+    "Marked as skipped" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סומן כדילוג"
+          }
+        }
+      }
+    },
+    "Median time %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שעה חציונית %@"
+          }
+        }
+      }
+    },
+    "Medication or note" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופה או הערה"
           }
         }
       }
@@ -91,12 +881,282 @@
         }
       }
     },
+    "Medication records, schedules, and reminders are stored and calculated on this iPhone." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רשומות התרופות, התזמונים והתזכורות נשמרים ומחושבים באייפון הזה."
+          }
+        }
+      }
+    },
+    "Medications with reminders" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות עם תזכורות"
+          }
+        }
+      }
+    },
     "Method" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "שיטה"
+          }
+        }
+      }
+    },
+    "Needs attention" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דורש תשומת לב"
+          }
+        }
+      }
+    },
+    "Next planned dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המנה המתוכננת הבאה"
+          }
+        }
+      }
+    },
+    "Next planned dose, later" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המנה המתוכננת הבאה, בהמשך"
+          }
+        }
+      }
+    },
+    "Next reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התזכורת הבאה"
+          }
+        }
+      }
+    },
+    "Next scheduled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המתוזמנת הבאה"
+          }
+        }
+      }
+    },
+    "No glucose readings in diaPilot" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין מדידות גלוקוז ב-diaPilot"
+          }
+        }
+      }
+    },
+    "No matching records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין רישומים תואמים"
+          }
+        }
+      }
+    },
+    "No planned doses" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין מנות מתוכננות"
+          }
+        }
+      }
+    },
+    "No planned doses in this period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין מנות מתוכננות בתקופה זו"
+          }
+        }
+      }
+    },
+    "No planned doses today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין מנות מתוכננות היום"
+          }
+        }
+      }
+    },
+    "No previous period to compare" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין תקופה קודמת להשוואה"
+          }
+        }
+      }
+    },
+    "No recorded activity in this period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין פעילות מתועדת בתקופה זו"
+          }
+        }
+      }
+    },
+    "No records yet" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדיין אין רישומים"
+          }
+        }
+      }
+    },
+    "Not logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא תועד"
+          }
+        }
+      }
+    },
+    "Not requested" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא התבקש"
+          }
+        }
+      }
+    },
+    "Nothing planned or recorded yet today." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדיין אין דבר מתוכנן או מתועד היום."
+          }
+        }
+      }
+    },
+    "Notification permission" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרשאת התראות"
+          }
+        }
+      }
+    },
+    "Notifications are allowed, but banners and the Lock Screen are turned off for diaPilot." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות מותרות, אבל הבאנרים ומסך הנעילה כבויים עבור diaPilot."
+          }
+        }
+      }
+    },
+    "Notifications are off for diaPilot in iOS Settings, so no reminders are scheduled." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההתראות של diaPilot כבויות בהגדרות iOS, ולכן לא מתוזמנות תזכורות."
+          }
+        }
+      }
+    },
+    "Notifications aren’t allowed for diaPilot, so the test couldn’t be scheduled." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות אינן מותרות עבור diaPilot, ולכן לא ניתן היה לתזמן את הבדיקה."
+          }
+        }
+      }
+    },
+    "Notifications for diaPilot are turned off in iOS Settings, so medication reminders won’t appear." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההתראות של diaPilot כבויות בהגדרות iOS, ולכן תזכורות התרופות לא יופיעו."
+          }
+        }
+      }
+    },
+    "Notifications on the Lock Screen never show medication names." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות במסך הנעילה לעולם אינן מציגות שמות תרופות."
+          }
+        }
+      }
+    },
+    "of %lld days" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוך %lld ימים"
+          }
+        }
+      }
+    },
+    "of %lld today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוך %lld היום"
+          }
+        }
+      }
+    },
+    "Off" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כבוי"
           }
         }
       }
@@ -111,12 +1171,242 @@
         }
       }
     },
+    "On" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פועל"
+          }
+        }
+      }
+    },
+    "Only a few records exist in this period, so patterns may not be representative." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בתקופה זו יש רק מעט רישומים, ולכן ייתכן שהדפוסים אינם מייצגים."
+          }
+        }
+      }
+    },
+    "Open diaPilot to schedule your upcoming medication reminders." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתחו את diaPilot כדי לתזמן את תזכורות התרופות הבאות."
+          }
+        }
+      }
+    },
+    "Open Notification Settings" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת הגדרות ההתראות"
+          }
+        }
+      }
+    },
     "Opened on" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "נפתח בתאריך"
+          }
+        }
+      }
+    },
+    "Overdue" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "באיחור"
+          }
+        }
+      }
+    },
+    "Overview" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סקירה"
+          }
+        }
+      }
+    },
+    "Pending requests" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשות ממתינות"
+          }
+        }
+      }
+    },
+    "Per day with records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ליום עם רישומים"
+          }
+        }
+      }
+    },
+    "Period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תקופה"
+          }
+        }
+      }
+    },
+    "Permission" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרשאה"
+          }
+        }
+      }
+    },
+    "Planned dose logging" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד מנות מתוכננות"
+          }
+        }
+      }
+    },
+    "Planned doses are calculated from each medication’s current plan, starting when it was added to diaPilot and ending when it was finished. Days and times use this iPhone’s current time zone." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המנות המתוכננות מחושבות לפי התוכנית הנוכחית של כל תרופה, מרגע הוספתה ל-diaPilot ועד לסיומה. ימים ושעות מחושבים לפי אזור הזמן הנוכחי של האייפון."
+          }
+        }
+      }
+    },
+    "Planned doses logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מנות מתוכננות שתועדו"
+          }
+        }
+      }
+    },
+    "Planned left" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוכננות שנותרו"
+          }
+        }
+      }
+    },
+    "Planned time" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מועד מתוכנן"
+          }
+        }
+      }
+    },
+    "Preferred unit: %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידה מועדפת: %@"
+          }
+        }
+      }
+    },
+    "Previous medications (%lld)" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות קודמות (%lld)"
+          }
+        }
+      }
+    },
+    "Previous period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התקופה הקודמת"
+          }
+        }
+      }
+    },
+    "Previous period: %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התקופה הקודמת: %@"
+          }
+        }
+      }
+    },
+    "Previous period: %@ %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התקופה הקודמת: %@ %@"
+          }
+        }
+      }
+    },
+    "Priority reminder not scheduled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת בעדיפות לא תוזמנה"
+          }
+        }
+      }
+    },
+    "Privacy" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטיות"
+          }
+        }
+      }
+    },
+    "Quick log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד מהיר"
           }
         }
       }
@@ -131,12 +1421,222 @@
         }
       }
     },
+    "Recorded, not on a plan" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תועד, לא לפי תוכנית"
+          }
+        }
+      }
+    },
+    "Records" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישומים"
+          }
+        }
+      }
+    },
+    "Records that you chose not to log this planned dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתעד שבחרתם לא לתעד את המנה המתוכננת הזו"
+          }
+        }
+      }
+    },
+    "Records your usual amount after you confirm." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתעד את הכמות הרגילה שלכם לאחר אישור."
+          }
+        }
+      }
+    },
+    "Refresh Status" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רענון מצב"
+          }
+        }
+      }
+    },
+    "Remaining: %@ %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נותר: %@ %@"
+          }
+        }
+      }
+    },
+    "Reminder alerts are hidden" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות התזכורת מוסתרות"
+          }
+        }
+      }
+    },
+    "Reminder snoozed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התזכורת נדחתה"
+          }
+        }
+      }
+    },
+    "Reminders" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות"
+          }
+        }
+      }
+    },
+    "Reminders can’t be delivered" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן למסור תזכורות"
+          }
+        }
+      }
+    },
+    "Reminders need attention. Open Medication Reminders for details." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התזכורות דורשות תשומת לב. פתחו את תזכורות התרופות לפרטים."
+          }
+        }
+      }
+    },
+    "Reminders off" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התזכורות כבויות"
+          }
+        }
+      }
+    },
+    "Reminders scheduled in batches" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התזכורות מתוזמנות בשלבים"
+          }
+        }
+      }
+    },
+    "Same as previous period" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמו בתקופה הקודמת"
+          }
+        }
+      }
+    },
+    "Save %@ %@ at %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירת %@ %@ בשעה %@"
+          }
+        }
+      }
+    },
     "Schedule" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "לוח זמנים"
+          }
+        }
+      }
+    },
+    "Scheduled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוזמן"
+          }
+        }
+      }
+    },
+    "Scheduled through" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוזמן עד"
+          }
+        }
+      }
+    },
+    "Schedules a notification for about 5 seconds from now. Lock your iPhone or leave diaPilot open to see it." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתזמן התראה לעוד כ-5 שניות. נעלו את האייפון או השאירו את diaPilot פתוחה כדי לראות אותה."
+          }
+        }
+      }
+    },
+    "Schedules and time zones" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזמונים ואזורי זמן"
+          }
+        }
+      }
+    },
+    "Scheduling errors" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שגיאות תזמון"
+          }
+        }
+      }
+    },
+    "Send Test Notification" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שליחת התראת בדיקה"
           }
         }
       }
@@ -151,12 +1651,242 @@
         }
       }
     },
+    "Skip" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דילוג"
+          }
+        }
+      }
+    },
+    "Skip This Dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דילוג על מנה זו"
+          }
+        }
+      }
+    },
+    "Skipped" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דולג"
+          }
+        }
+      }
+    },
+    "Skipped and not logged" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דולג ולא תועד"
+          }
+        }
+      }
+    },
+    "Skipped means you chose Skip. Not logged means no matching record exists; it does not mean the medication wasn’t taken. As-needed medications have no planned doses." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„דולג” פירושו שבחרתם בדילוג. „לא תועד” פירושו שאין רישום תואם; אין זה אומר שהתרופה לא נלקחה. לתרופות לפי הצורך אין מנות מתוכננות."
+          }
+        }
+      }
+    },
+    "Snooze" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נודניק"
+          }
+        }
+      }
+    },
+    "Snooze 10 Minutes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נודניק ל-10 דקות"
+          }
+        }
+      }
+    },
+    "Snooze 15 Minutes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נודניק ל-15 דקות"
+          }
+        }
+      }
+    },
+    "Snooze delays one reminder by a fixed number of minutes. The planned time itself doesn’t change." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נודניק דוחה תזכורת אחת במספר קבוע של דקות. המועד המתוכנן עצמו אינו משתנה."
+          }
+        }
+      }
+    },
+    "Snoozed medication reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת תרופה שנדחתה"
+          }
+        }
+      }
+    },
+    "Snoozed until %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדחה עד %@"
+          }
+        }
+      }
+    },
+    "Some of today’s planned medications haven’t been logged. Open diaPilot to record or skip them." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חלק מהתרופות המתוכננות להיום לא תועדו. פתחו את diaPilot כדי לתעד או לדלג עליהן."
+          }
+        }
+      }
+    },
+    "Some reminders weren’t scheduled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חלק מהתזכורות לא תוזמנו"
+          }
+        }
+      }
+    },
+    "Sounds" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צלילים"
+          }
+        }
+      }
+    },
+    "Status" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב"
+          }
+        }
+      }
+    },
     "Stored on this device" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "נשמר במכשיר זה"
+          }
+        }
+      }
+    },
+    "Sum of recorded amounts per day, for one medication and unit." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סכום הכמויות שתועדו בכל יום, עבור תרופה ויחידה אחת."
+          }
+        }
+      }
+    },
+    "Test notification scheduled. If it doesn’t appear, check Focus and notification settings." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראת הבדיקה תוזמנה. אם היא לא מופיעה, בדקו את מצב הריכוז ואת הגדרות ההתראות."
+          }
+        }
+      }
+    },
+    "The amount starts at your usual amount. Record what you actually used — diaPilot does not recommend doses." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכמות מתחילה בכמות הרגילה שלכם. תעדו את מה שהשתמשתם בפועל — diaPilot אינה ממליצה על מינונים."
+          }
+        }
+      }
+    },
+    "The record could not be deleted." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן היה למחוק את הרישום."
+          }
+        }
+      }
+    },
+    "The same number of days immediately before the selected period." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אותו מספר ימים מיד לפני התקופה שנבחרה."
+          }
+        }
+      }
+    },
+    "The sum of recorded amounts for each local day, shown separately for every medication and unit. Different medications or units are never added together." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סכום הכמויות שתועדו בכל יום מקומי, מוצג בנפרד לכל תרופה ויחידה. תרופות או יחידות שונות לעולם אינן מחוברות יחד."
+          }
+        }
+      }
+    },
+    "These figures describe what was recorded. They are not medical advice and don’t suggest dose changes." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הנתונים מתארים את מה שתועד. הם אינם ייעוץ רפואי ואינם מציעים שינויי מינון."
+          }
+        }
+      }
+    },
+    "This can’t be undone. Any tracked remaining quantity is restored." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לבטל פעולה זו. כמות שנותרה במעקב תוחזר."
           }
         }
       }
@@ -171,12 +1901,192 @@
         }
       }
     },
+    "Time of day" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שעה ביום"
+          }
+        }
+      }
+    },
+    "Timing" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזמון"
+          }
+        }
+      }
+    },
+    "To" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עד"
+          }
+        }
+      }
+    },
+    "Today’s plan is complete" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התוכנית להיום הושלמה"
+          }
+        }
+      }
+    },
+    "Today’s timeline" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ציר הזמן של היום"
+          }
+        }
+      }
+    },
+    "Total recorded" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סה״כ מתועד"
+          }
+        }
+      }
+    },
+    "Touch and hold the chart to see a day’s total." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "געו בתרשים והחזיקו כדי לראות את הסיכום של יום."
+          }
+        }
+      }
+    },
+    "Try another medication, a longer period, or a different search." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נסו תרופה אחרת, תקופה ארוכה יותר או חיפוש אחר."
+          }
+        }
+      }
+    },
+    "Turn on reminder notifications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעלת התראות תזכורת"
+          }
+        }
+      }
+    },
+    "Turn reminders on or off for each Planned medication from its Edit screen." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעילו או כבו תזכורות לכל תרופה מתוכננת ממסך העריכה שלה."
+          }
+        }
+      }
+    },
+    "Turned off" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כבוי"
+          }
+        }
+      }
+    },
+    "Undo Skip" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול דילוג"
+          }
+        }
+      }
+    },
+    "Units" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידות"
+          }
+        }
+      }
+    },
+    "Use Current Time" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שימוש בשעה הנוכחית"
+          }
+        }
+      }
+    },
     "Usual amount" : {
       "localizations" : {
         "he" : {
           "stringUnit" : {
             "state" : "translated",
             "value" : "כמות רגילה"
+          }
+        }
+      }
+    },
+    "Waiting for space" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ממתינות למקום"
+          }
+        }
+      }
+    },
+    "When each record was logged, by local time of day." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתי כל רישום תועד, לפי השעה המקומית ביום."
+          }
+        }
+      }
+    },
+    "You have reminders set, but diaPilot hasn’t been allowed to send notifications yet." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדרתם תזכורות, אבל diaPilot עדיין לא קיבלה הרשאה לשלוח התראות."
+          }
+        }
+      }
+    },
+    "Your %@ planned medication hasn’t been logged yet." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה המתוכננת לשעה %@ עדיין לא תועדה."
           }
         }
       }
@@ -3714,6 +5624,16 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "עברית"
+          }
+        }
+      }
+    },
+    "“Scheduled” means iOS accepted the request. diaPilot can’t confirm that a notification was delivered or seen. Reminders are planned a week ahead and refreshed each time you open the app." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "„מתוזמן” פירושו ש-iOS קיבלה את הבקשה. diaPilot אינה יכולה לאשר שהתראה נמסרה או נראתה. התזכורות מתוכננות שבוע מראש ומתרעננות בכל פעם שפותחים את האפליקציה."
           }
         }
       }
