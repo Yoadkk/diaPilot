@@ -1,0 +1,70 @@
+import Foundation
+import SwiftData
+
+@MainActor
+final class AppContainer {
+    let modelContainer: ModelContainer
+    let medicationRepository: any MedicationRepository
+    let medicationStore: MedicationStore
+    let accountRepository: any AccountRepository
+    let accountStore: AccountStore
+    let deepLinkRouter: DiaPilotDeepLinkRouter
+
+    init(
+        inMemory: Bool = false,
+        accountRepository injectedAccountRepository: (any AccountRepository)? = nil,
+        widgetSnapshotWriter injectedWidgetSnapshotWriter: (any MedicationWidgetSnapshotWriting)? = nil,
+        reminderService injectedReminderService: (any MedicationReminderServicing)? = nil,
+        alarmService injectedAlarmService: (any MedicationAlarmServicing)? = nil
+    ) throws {
+        let schema = Schema([
+            MedicationRecord.self,
+            PenRecord.self,
+            DoseLogRecord.self
+        ])
+        let configuration = ModelConfiguration(
+            schema: schema,
+            isStoredInMemoryOnly: inMemory
+        )
+        let container = try ModelContainer(for: schema, configurations: [configuration])
+        if ProcessInfo.processInfo.arguments.contains("-reset-ui-test-store") {
+            try container.mainContext.delete(model: DoseLogRecord.self)
+            try container.mainContext.delete(model: PenRecord.self)
+            try container.mainContext.delete(model: MedicationRecord.self)
+            try container.mainContext.save()
+        }
+        modelContainer = container
+        let repository = SwiftDataMedicationRepository(modelContainer: container)
+        medicationRepository = repository
+        let widgetSnapshotWriter = injectedWidgetSnapshotWriter
+            ?? (inMemory
+                ? NoopMedicationWidgetSnapshotWriter()
+                : SharedMedicationWidgetSnapshotWriter())
+        medicationStore = MedicationStore(
+            repository: repository,
+            catalog: try MedicationCatalog.bundled(),
+            widgetSnapshotWriter: widgetSnapshotWriter,
+            reminderService: injectedReminderService
+                ?? (inMemory ? NoopMedicationReminderService() : LocalMedicationReminderService()),
+            alarmService: injectedAlarmService
+                ?? (inMemory ? NoopMedicationAlarmService() : LocalMedicationAlarmService())
+        )
+        deepLinkRouter = DiaPilotDeepLinkRouter()
+
+        let resolvedAccountRepository: any AccountRepository
+        if let injectedAccountRepository {
+            resolvedAccountRepository = injectedAccountRepository
+        } else {
+            if let configuration = SupabaseConfiguration.load() {
+                resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
+            } else {
+                resolvedAccountRepository = UnavailableAccountRepository()
+            }
+        }
+        accountRepository = resolvedAccountRepository
+        accountStore = AccountStore(
+            repository: resolvedAccountRepository,
+            userDataSession: medicationStore
+        )
+    }
+}

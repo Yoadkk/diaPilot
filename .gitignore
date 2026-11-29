@@ -1,0 +1,43 @@
+.DS_Store
+DerivedData/
+.build/
+.swiftpm/
+Package.resolved
+!DiaPilot.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved
+xcuserdata/
+*.xcuserstate
+*.xccheckout
+*.moved-aside
+*.xcscmblueprint
+*.hmap
+*.ipa
+*.dSYM
+*.dSYM.zip
+*.xcresult
+
+# Local credentials and machine-specific configuration. Keep templates tracked.
+.env
+.env.*
+!.env.example
+*.p12
+*.mobileprovision
+*.pem
+*.key
+Supabase.xcconfig
+Release.xcconfig
+supabase/.temp/
+
+# Reproducible research, scratch space, and bulk generated QA evidence.
+analysis_work/
+tmp/
+work_diabetes_images/
+workspace_artifacts/
+sources/
+outputs/**
+
+# Keep concise phase reports and the curated Phase 5 visual QA deliverables.
+!outputs/diapilot_phase4_20260830/
+outputs/diapilot_phase4_20260830/**
+!outputs/diapilot_phase4_20260830/phase4_integration_report.md
+!outputs/diapilot_phase5_20260830/
+!outputs/diapilot_phase5_20260830/**

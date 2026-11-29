@@ -1,0 +1,3533 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "· %lld log%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "· %1$lld log%2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "· %lld רישומים%@"
+          }
+        }
+      }
+    },
+    "“%@”" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "״%@״"
+          }
+        }
+      }
+    },
+    "%@ %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ %2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ %@"
+          }
+        }
+      }
+    },
+    "%@ at %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@ at %2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ בשעה %@"
+          }
+        }
+      }
+    },
+    "%@ expires tomorrow" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוקף %@ יפוג מחר"
+          }
+        }
+      }
+    },
+    "%@ of the tracked in-use window" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ מחלון השימוש במעקב"
+          }
+        }
+      }
+    },
+    "%@, %@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$@, %2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@, %@"
+          }
+        }
+      }
+    },
+    "%lld days" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld ימים"
+          }
+        }
+      }
+    },
+    "%lld days left" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נותרו %lld ימים"
+          }
+        }
+      }
+    },
+    "%lld log%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld log%2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld רישומים%@"
+          }
+        }
+      }
+    },
+    "%lld medication plans still in progress." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld תוכניות תרופה עדיין בתהליך."
+          }
+        }
+      }
+    },
+    "%lld of %lld planned logs" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "%1$lld of %2$lld planned logs"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld מתוך %lld רישומים מתוכננים"
+          }
+        }
+      }
+    },
+    "%lld previous" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld קודמים"
+          }
+        }
+      }
+    },
+    "%lld px" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%lld פיקסלים"
+          }
+        }
+      }
+    },
+    "1 day left" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נותר יום אחד"
+          }
+        }
+      }
+    },
+    "1 medication plan still in progress." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוכנית תרופה אחת עדיין בתהליך."
+          }
+        }
+      }
+    },
+    "A current medication is expected to reach its in-use expiration tomorrow." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופה נוכחית צפויה להגיע לתום תקופת השימוש לאחר הפתיחה מחר."
+          }
+        }
+      }
+    },
+    "A planned medication is due." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגיע הזמן לתרופה מתוכננת."
+          }
+        }
+      }
+    },
+    "Account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חשבון"
+          }
+        }
+      }
+    },
+    "Account access hasn’t been configured in this build. Add the public Supabase configuration to sign in." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגישה לחשבון לא הוגדרה בגרסה הזו. הוסיפו את תצורת Supabase הציבורית כדי להתחבר."
+          }
+        }
+      }
+    },
+    "Account deleted" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החשבון נמחק"
+          }
+        }
+      }
+    },
+    "Account identity is separate from medication records on this device." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זהות החשבון נפרדת מרישומי התרופות במכשיר הזה."
+          }
+        }
+      }
+    },
+    "Account information" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי החשבון"
+          }
+        }
+      }
+    },
+    "Account may already exist" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ייתכן שהחשבון כבר קיים"
+          }
+        }
+      }
+    },
+    "Account request failed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בקשת החשבון נכשלה"
+          }
+        }
+      }
+    },
+    "Account service unavailable" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירות החשבון אינו זמין"
+          }
+        }
+      }
+    },
+    "Action failed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפעולה נכשלה"
+          }
+        }
+      }
+    },
+    "Active" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעיל"
+          }
+        }
+      }
+    },
+    "Active · Expired" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעיל · פג תוקף"
+          }
+        }
+      }
+    },
+    "Add" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספה"
+          }
+        }
+      }
+    },
+    "Add a medication or medication log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת תרופה או רישום תרופה"
+          }
+        }
+      }
+    },
+    "Add Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת תרופה"
+          }
+        }
+      }
+    },
+    "Add printed expiration" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת תאריך תפוגה מודפס"
+          }
+        }
+      }
+    },
+    "Add Priority Reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת תזכורת בעדיפות גבוהה"
+          }
+        }
+      }
+    },
+    "Add your current medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוסיפו את התרופה הנוכחית שלכם"
+          }
+        }
+      }
+    },
+    "Adding medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה מתווספת"
+          }
+        }
+      }
+    },
+    "All" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכול"
+          }
+        }
+      }
+    },
+    "All of today’s planned logs are recorded." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל הרישומים המתוכננים להיום תועדו."
+          }
+        }
+      }
+    },
+    "All set!" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכול מוכן!"
+          }
+        }
+      }
+    },
+    "Allow notifications in Settings to receive diaPilot medication reminders." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשרו התראות בהגדרות כדי לקבל תזכורות לתרופות מ־diaPilot."
+          }
+        }
+      }
+    },
+    "Amount" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמות"
+          }
+        }
+      }
+    },
+    "App" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יישום"
+          }
+        }
+      }
+    },
+    "Appearance" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מראה"
+          }
+        }
+      }
+    },
+    "Archived" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בארכיון"
+          }
+        }
+      }
+    },
+    "As Needed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לפי הצורך"
+          }
+        }
+      }
+    },
+    "As Needed medications are logged manually and never create missed-dose notifications." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות לפי הצורך נרשמות ידנית ואינן יוצרות התראות על מנה שלא נלקחה."
+          }
+        }
+      }
+    },
+    "Back" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חזרה"
+          }
+        }
+      }
+    },
+    "Brand, ingredient, or presentation" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מותג, חומר פעיל או צורת מתן"
+          }
+        }
+      }
+    },
+    "By creating an account, you are only creating an identity. Medication cloud sync is not enabled in this phase." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת חשבון יוצרת זהות בלבד. סנכרון תרופות לענן אינו פעיל בשלב זה."
+          }
+        }
+      }
+    },
+    "Cancel" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ביטול"
+          }
+        }
+      }
+    },
+    "Catalog details help identify the product. Your own logging plan is configured next." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי הקטלוג עוזרים לזהות את המוצר. בשלב הבא תגדירו את תוכנית הרישום שלכם."
+          }
+        }
+      }
+    },
+    "Changes weren’t saved" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השינויים לא נשמרו"
+          }
+        }
+      }
+    },
+    "Changing the sound reschedules pending medication notifications. Apple controls the sound used by system-alarm presentations on supported iOS versions." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שינוי הצליל מתזמן מחדש התראות תרופה ממתינות. Apple שולטת בצליל של התראות מערכת בגרסאות iOS נתמכות."
+          }
+        }
+      }
+    },
+    "Check your display name" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את שם התצוגה"
+          }
+        }
+      }
+    },
+    "Check your email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את כתובת הדוא״ל"
+          }
+        }
+      }
+    },
+    "Check your internet connection. Your local medication data is safe and still available." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את החיבור לאינטרנט. נתוני התרופות המקומיים בטוחים ועדיין זמינים."
+          }
+        }
+      }
+    },
+    "Checking your account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החשבון נבדק"
+          }
+        }
+      }
+    },
+    "Choose a new password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת סיסמה חדשה"
+          }
+        }
+      }
+    },
+    "Choose a stronger password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו סיסמה חזקה יותר"
+          }
+        }
+      }
+    },
+    "Choose a valid daily or weekly priority reminder." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו תזכורת יומית או שבועית תקינה בעדיפות גבוהה."
+          }
+        }
+      }
+    },
+    "Choose a valid schedule for this medication." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו תוכנית תקינה לתרופה הזו."
+          }
+        }
+      }
+    },
+    "Choose it from the catalog, then logging takes only a few taps." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו אותה מהקטלוג, ואז הרישום ייקח רק כמה הקשות."
+          }
+        }
+      }
+    },
+    "Choose Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחירת תרופה"
+          }
+        }
+      }
+    },
+    "Confirm new password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אימות הסיסמה החדשה"
+          }
+        }
+      }
+    },
+    "Confirm password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אימות הסיסמה"
+          }
+        }
+      }
+    },
+    "Contact Support" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת קשר עם התמיכה"
+          }
+        }
+      }
+    },
+    "Continue with Apple to confirm your identity and revoke diaPilot’s Sign in with Apple access before deletion." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להמשיך עם Apple כדי לאמת את הזהות ולבטל את גישת Sign in with Apple של diaPilot לפני המחיקה."
+          }
+        }
+      }
+    },
+    "Continue with Google" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המשך באמצעות Google"
+          }
+        }
+      }
+    },
+    "Create Account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת חשבון"
+          }
+        }
+      }
+    },
+    "Create Account with Email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת חשבון באמצעות דוא״ל"
+          }
+        }
+      }
+    },
+    "Create your account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יצירת החשבון שלכם"
+          }
+        }
+      }
+    },
+    "Current Device or Package" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העט או האריזה הנוכחיים"
+          }
+        }
+      }
+    },
+    "Daily" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יומי"
+          }
+        }
+      }
+    },
+    "Daily · %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יומי · %@"
+          }
+        }
+      }
+    },
+    "Daily at %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יומי בשעה %@"
+          }
+        }
+      }
+    },
+    "Dark" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כהה"
+          }
+        }
+      }
+    },
+    "Dark appearance" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מראה כהה"
+          }
+        }
+      }
+    },
+    "Date" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תאריך"
+          }
+        }
+      }
+    },
+    "Day" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יום"
+          }
+        }
+      }
+    },
+    "days left" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ימים נותרו"
+          }
+        }
+      }
+    },
+    "Default" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ברירת מחדל"
+          }
+        }
+      }
+    },
+    "Delete" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקה"
+          }
+        }
+      }
+    },
+    "Delete Account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת החשבון"
+          }
+        }
+      }
+    },
+    "Delete Archived Pen" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחיקת עט מהארכיון"
+          }
+        }
+      }
+    },
+    "Delete this pen?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את העט הזה?"
+          }
+        }
+      }
+    },
+    "Deleting account…" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החשבון נמחק…"
+          }
+        }
+      }
+    },
+    "Deleting archived pen" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העט נמחק מהארכיון"
+          }
+        }
+      }
+    },
+    "Device Visual QA" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקה חזותית של מכשירים"
+          }
+        }
+      }
+    },
+    "Devices and Packages" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עטים ואריזות"
+          }
+        }
+      }
+    },
+    "diaPilot cannot bypass iOS notification permissions, Focus settings, mute behavior, or other system restrictions." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot אינה יכולה לעקוף הרשאות התראה, מצבי ריכוז, השתקה או הגבלות מערכת אחרות של iOS."
+          }
+        }
+      }
+    },
+    "diaPilot Gentle" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot עדין"
+          }
+        }
+      }
+    },
+    "diaPilot Pulse" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot פעימה"
+          }
+        }
+      }
+    },
+    "diaPilot records what you report and does not provide dosing advice." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "diaPilot מתעדת את מה שאתם מדווחים ואינה מספקת המלצות מינון."
+          }
+        }
+      }
+    },
+    "Did you forget %@?" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "האם שכחתם את %@?"
+          }
+        }
+      }
+    },
+    "Dismiss" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סגירה"
+          }
+        }
+      }
+    },
+    "Display name" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם תצוגה"
+          }
+        }
+      }
+    },
+    "Display name (optional)" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם תצוגה (לא חובה)"
+          }
+        }
+      }
+    },
+    "Display name must be between 1 and 60 characters." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם התצוגה חייב להכיל בין תו אחד ל־60 תווים."
+          }
+        }
+      }
+    },
+    "Done" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיום"
+          }
+        }
+      }
+    },
+    "Dose log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישום מנה"
+          }
+        }
+      }
+    },
+    "dose steps" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שלבי מנה"
+          }
+        }
+      }
+    },
+    "Edit" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עריכה"
+          }
+        }
+      }
+    },
+    "Edit Configuration" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עריכת הגדרות התרופה"
+          }
+        }
+      }
+    },
+    "Edit Log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עריכת רישום"
+          }
+        }
+      }
+    },
+    "Edit Profile" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עריכת פרופיל"
+          }
+        }
+      }
+    },
+    "Email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דוא״ל"
+          }
+        }
+      }
+    },
+    "Email verified" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כתובת הדוא״ל אומתה"
+          }
+        }
+      }
+    },
+    "English" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "English"
+          }
+        }
+      }
+    },
+    "Enter a valid email address." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו כתובת דוא״ל תקינה."
+          }
+        }
+      }
+    },
+    "Enter an amount greater than zero." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו כמות גדולה מאפס."
+          }
+        }
+      }
+    },
+    "Enter the password for your account." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו את סיסמת החשבון."
+          }
+        }
+      }
+    },
+    "Enter the same password in both fields." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו את אותה הסיסמה בשני השדות."
+          }
+        }
+      }
+    },
+    "Enter your email. For privacy, the confirmation is the same whether or not an account exists." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו את כתובת הדוא״ל. לשמירה על הפרטיות, האישור זהה בין אם החשבון קיים ובין אם לא."
+          }
+        }
+      }
+    },
+    "Enter your password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזינו את הסיסמה"
+          }
+        }
+      }
+    },
+    "Expiration unknown" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תאריך התפוגה לא ידוע"
+          }
+        }
+      }
+    },
+    "Expiration: %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תפוגה: %@"
+          }
+        }
+      }
+    },
+    "Expired" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פג תוקף"
+          }
+        }
+      }
+    },
+    "Expires %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תוקף יפוג ב־%@"
+          }
+        }
+      }
+    },
+    "Expires today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התוקף פג היום"
+          }
+        }
+      }
+    },
+    "Finish Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיום תרופה"
+          }
+        }
+      }
+    },
+    "Finish this medication?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לסיים את התרופה הזו?"
+          }
+        }
+      }
+    },
+    "Finished" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסתיים"
+          }
+        }
+      }
+    },
+    "Finished · %lld log%@" : {
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "new",
+            "value" : "Finished · %1$lld log%2$@"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסתיים · %lld רישומים%@"
+          }
+        }
+      }
+    },
+    "Finished %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסתיים ב־%@"
+          }
+        }
+      }
+    },
+    "Finished and replacement devices will remain here with their logs." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עטים שהסתיימו והוחלפו יישארו כאן עם הרישומים שלהם."
+          }
+        }
+      }
+    },
+    "Finishing medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה מסתיימת"
+          }
+        }
+      }
+    },
+    "Forgot Password?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שכחתם סיסמה?"
+          }
+        }
+      }
+    },
+    "Frequency" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תדירות"
+          }
+        }
+      }
+    },
+    "G" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ג׳"
+          }
+        }
+      }
+    },
+    "History" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריה"
+          }
+        }
+      }
+    },
+    "Home" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בית"
+          }
+        }
+      }
+    },
+    "In-use lifetime in days (optional)" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משך שימוש בימים (לא חובה)"
+          }
+        }
+      }
+    },
+    "In-use lifetime must be zero days or more." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משך השימוש חייב להיות אפס ימים או יותר."
+          }
+        }
+      }
+    },
+    "Inhaled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בשאיפה"
+          }
+        }
+      }
+    },
+    "inhaled units" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידות בשאיפה"
+          }
+        }
+      }
+    },
+    "Injection" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הזרקה"
+          }
+        }
+      }
+    },
+    "Instance unavailable" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפריט אינו זמין"
+          }
+        }
+      }
+    },
+    "It will move to Previous Medications. Its logs will be preserved." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היא תעבור לתרופות קודמות. הרישומים שלה יישמרו."
+          }
+        }
+      }
+    },
+    "Language" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שפה"
+          }
+        }
+      }
+    },
+    "Lifecycle: %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחזור חיים: %@"
+          }
+        }
+      }
+    },
+    "Light" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בהיר"
+          }
+        }
+      }
+    },
+    "Loading medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופות נטענות"
+          }
+        }
+      }
+    },
+    "Log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יומן"
+          }
+        }
+      }
+    },
+    "Log Detail" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי רישום"
+          }
+        }
+      }
+    },
+    "Log Details" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרטי רישום"
+          }
+        }
+      }
+    },
+    "Log dose" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישום מנה"
+          }
+        }
+      }
+    },
+    "Log filter" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סינון היומן"
+          }
+        }
+      }
+    },
+    "Log unavailable" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרישום אינו זמין"
+          }
+        }
+      }
+    },
+    "Log Use" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישום שימוש"
+          }
+        }
+      }
+    },
+    "Log wasn’t saved" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרישום לא נשמר"
+          }
+        }
+      }
+    },
+    "Logging is ready" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אפשר להתחיל לרשום"
+          }
+        }
+      }
+    },
+    "Mark Current Item Finished" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סימון הפריט הנוכחי כהסתיים"
+          }
+        }
+      }
+    },
+    "Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופה"
+          }
+        }
+      }
+    },
+    "Medication and log history stays on this device when you sign out." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריית התרופות והרישומים נשארת במכשיר הזה לאחר היציאה מהחשבון."
+          }
+        }
+      }
+    },
+    "Medication attention needed" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נדרשת תשומת לב לתרופה"
+          }
+        }
+      }
+    },
+    "Medication check-in" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדיקת מעקב אחר תרופה"
+          }
+        }
+      }
+    },
+    "Medication could not be saved." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לשמור את התרופה."
+          }
+        }
+      }
+    },
+    "Medication ending soon" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופה עומדת להסתיים"
+          }
+        }
+      }
+    },
+    "Medication History" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריית תרופה"
+          }
+        }
+      }
+    },
+    "Medication lifetime used" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משך השימוש בתרופה"
+          }
+        }
+      }
+    },
+    "Medication reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת לתרופה"
+          }
+        }
+      }
+    },
+    "Medication Reminders" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות לתרופות"
+          }
+        }
+      }
+    },
+    "Medication tracking that stays clear, calm, and close at hand." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מעקב תרופות ברור, רגוע ותמיד בהישג יד."
+          }
+        }
+      }
+    },
+    "Medication unavailable" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה אינה זמינה"
+          }
+        }
+      }
+    },
+    "Medication wasn’t added" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה לא נוספה"
+          }
+        }
+      }
+    },
+    "Medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות"
+          }
+        }
+      }
+    },
+    "Medications you finish will remain here with their logs." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות שתסיימו יישארו כאן עם הרישומים שלהן."
+          }
+        }
+      }
+    },
+    "Mode" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב"
+          }
+        }
+      }
+    },
+    "My Medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופות שלי"
+          }
+        }
+      }
+    },
+    "Name" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם"
+          }
+        }
+      }
+    },
+    "New Device or Package" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עט או אריזה חדשים"
+          }
+        }
+      }
+    },
+    "New password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיסמה חדשה"
+          }
+        }
+      }
+    },
+    "No dose has been logged for today’s scheduled medication." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא נרשמה מנה עבור התרופה המתוכננת להיום."
+          }
+        }
+      }
+    },
+    "No expiration date entered" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא הוזן תאריך תפוגה"
+          }
+        }
+      }
+    },
+    "No logged activity" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין פעילות רשומה"
+          }
+        }
+      }
+    },
+    "No logs yet" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין עדיין רישומים"
+          }
+        }
+      }
+    },
+    "No medication history" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין היסטוריית תרופות"
+          }
+        }
+      }
+    },
+    "No notes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין הערות"
+          }
+        }
+      }
+    },
+    "No planned log today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין רישום מתוכנן להיום"
+          }
+        }
+      }
+    },
+    "No previous medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אין תרופות קודמות"
+          }
+        }
+      }
+    },
+    "No tracking schedule configured. Log only what you report." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא הוגדרה תוכנית מעקב. רשמו רק את מה שאתם מדווחים."
+          }
+        }
+      }
+    },
+    "Not configured" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא הוגדר"
+          }
+        }
+      }
+    },
+    "Not Now" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא עכשיו"
+          }
+        }
+      }
+    },
+    "Notes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערות"
+          }
+        }
+      }
+    },
+    "Notes (optional)" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערות (לא חובה)"
+          }
+        }
+      }
+    },
+    "Notifications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות"
+          }
+        }
+      }
+    },
+    "Notifications are turned off" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההתראות כבויות"
+          }
+        }
+      }
+    },
+    "Notifications are turned off. Enable notifications for diaPilot in Settings to receive priority medication reminders." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ההתראות כבויות. הפעילו התראות עבור diaPilot בהגדרות כדי לקבל תזכורות תרופה בעדיפות גבוהה."
+          }
+        }
+      }
+    },
+    "OK" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אישור"
+          }
+        }
+      }
+    },
+    "Open Settings" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתיחת הגדרות"
+          }
+        }
+      }
+    },
+    "Open the verification link in your email before signing in." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פתחו את קישור האימות בדוא״ל לפני הכניסה."
+          }
+        }
+      }
+    },
+    "Opened %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נפתח ב־%@"
+          }
+        }
+      }
+    },
+    "Opened or started" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נפתח או התחיל"
+          }
+        }
+      }
+    },
+    "Optional notes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הערות לא חובה"
+          }
+        }
+      }
+    },
+    "or use email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "או באמצעות דוא״ל"
+          }
+        }
+      }
+    },
+    "Oral" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "דרך הפה"
+          }
+        }
+      }
+    },
+    "Other" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אחר"
+          }
+        }
+      }
+    },
+    "Password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סיסמה"
+          }
+        }
+      }
+    },
+    "Passwords don’t match" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסיסמאות אינן תואמות"
+          }
+        }
+      }
+    },
+    "Pen" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עט"
+          }
+        }
+      }
+    },
+    "Permanently delete your account?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "למחוק את החשבון לצמיתות?"
+          }
+        }
+      }
+    },
+    "Planned" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתוכנן"
+          }
+        }
+      }
+    },
+    "Planned logs complete" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כל הרישומים המתוכננים הושלמו"
+          }
+        }
+      }
+    },
+    "Please review the amount and try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את הכמות ונסו שוב."
+          }
+        }
+      }
+    },
+    "Please review the configuration." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את ההגדרות ונסו שוב."
+          }
+        }
+      }
+    },
+    "Please review the details and try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את הפרטים ונסו שוב."
+          }
+        }
+      }
+    },
+    "Please review the new item details." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בדקו את פרטי הפריט החדש."
+          }
+        }
+      }
+    },
+    "Please try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נסו שוב."
+          }
+        }
+      }
+    },
+    "Please wait a moment" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המתינו רגע"
+          }
+        }
+      }
+    },
+    "Please wait…" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נא להמתין…"
+          }
+        }
+      }
+    },
+    "Presentation" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צורת מתן"
+          }
+        }
+      }
+    },
+    "Previous" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קודמים"
+          }
+        }
+      }
+    },
+    "Previous Devices and Packages" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עטים ואריזות קודמים"
+          }
+        }
+      }
+    },
+    "Previous medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות קודמות"
+          }
+        }
+      }
+    },
+    "Previous Medications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תרופות קודמות"
+          }
+        }
+      }
+    },
+    "Printed expiration" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תאריך תפוגה מודפס"
+          }
+        }
+      }
+    },
+    "Priority medication reminders are turned off. Enable Alarms for diaPilot in Settings." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות תרופה בעדיפות גבוהה כבויות. הפעילו התראות שעון עבור diaPilot בהגדרות."
+          }
+        }
+      }
+    },
+    "Priority reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת בעדיפות גבוהה"
+          }
+        }
+      }
+    },
+    "Priority reminder enabled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורת בעדיפות גבוהה פעילה"
+          }
+        }
+      }
+    },
+    "Priority reminders are turned off" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות בעדיפות גבוהה כבויות"
+          }
+        }
+      }
+    },
+    "Priority reminders use a time-sensitive notification on this iOS version and still require notification permission." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בגרסת iOS הזו תזכורות בעדיפות גבוהה משתמשות בהתראה רגישה לזמן ועדיין דורשות הרשאת התראות."
+          }
+        }
+      }
+    },
+    "Priority reminders use Apple’s supported system-alarm presentation. They do not add an alarm to the Clock app." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות בעדיפות גבוהה משתמשות בתצוגת ההתראה הנתמכת של Apple. הן אינן מוסיפות שעון מעורר ליישום השעון."
+          }
+        }
+      }
+    },
+    "Priority reminders use the strongest Apple-supported presentation available." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תזכורות בעדיפות גבוהה משתמשות בתצוגה החזקה ביותר שנתמכת על ידי Apple."
+          }
+        }
+      }
+    },
+    "Privacy Policy" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מדיניות פרטיות"
+          }
+        }
+      }
+    },
+    "Product" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוצר"
+          }
+        }
+      }
+    },
+    "Product and presentation are fixed for historical accuracy. To use a different presentation, add it as a new medication." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המוצר וצורת המתן קבועים כדי לשמור על דיוק היסטורי. לשימוש בצורה אחרת, הוסיפו אותה כתרופה חדשה."
+          }
+        }
+      }
+    },
+    "Profile" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פרופיל"
+          }
+        }
+      }
+    },
+    "Pump" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משאבה"
+          }
+        }
+      }
+    },
+    "Quick Add" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספה מהירה"
+          }
+        }
+      }
+    },
+    "Quick Log Default" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ברירת מחדל לרישום מהיר"
+          }
+        }
+      }
+    },
+    "Ready to start another" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מוכן להתחלה חדשה"
+          }
+        }
+      }
+    },
+    "Recent Activity" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעילות אחרונה"
+          }
+        }
+      }
+    },
+    "Record the amount you actually used. diaPilot does not recommend an amount." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רשמו את הכמות שבה השתמשתם בפועל. diaPilot אינה ממליצה על כמות."
+          }
+        }
+      }
+    },
+    "Recorded use will appear here." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שימוש שנרשם יופיע כאן."
+          }
+        }
+      }
+    },
+    "Records an amount for %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רישום כמות עבור %@"
+          }
+        }
+      }
+    },
+    "Recover access" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שחזור גישה"
+          }
+        }
+      }
+    },
+    "Remaining" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נותר"
+          }
+        }
+      }
+    },
+    "Reminder Sound" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צליל תזכורת"
+          }
+        }
+      }
+    },
+    "Remove Priority Reminder" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסרת תזכורת בעדיפות גבוהה"
+          }
+        }
+      }
+    },
+    "Repeats" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "חזרה"
+          }
+        }
+      }
+    },
+    "Replacement wasn’t started" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחליף לא הופעל"
+          }
+        }
+      }
+    },
+    "Representative sizes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גדלים לדוגמה"
+          }
+        }
+      }
+    },
+    "Request timed out" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הבקשה ארכה זמן רב מדי"
+          }
+        }
+      }
+    },
+    "Requests notification permission when enabled" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יבקש הרשאת התראות בעת ההפעלה"
+          }
+        }
+      }
+    },
+    "Reset Password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "איפוס סיסמה"
+          }
+        }
+      }
+    },
+    "Retry" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניסיון חוזר"
+          }
+        }
+      }
+    },
+    "Routine notification" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראת שגרה"
+          }
+        }
+      }
+    },
+    "Routine notifications follow each Planned medication’s daily or weekly schedule." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התראות שגרה נשלחות לפי התוכנית היומית או השבועית של כל תרופה מתוכננת."
+          }
+        }
+      }
+    },
+    "Save" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שמירה"
+          }
+        }
+      }
+    },
+    "Saving changes" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השינויים נשמרים"
+          }
+        }
+      }
+    },
+    "Saving log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הרישום נשמר"
+          }
+        }
+      }
+    },
+    "Saving profile" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפרופיל נשמר"
+          }
+        }
+      }
+    },
+    "Send Feedback" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שליחת משוב"
+          }
+        }
+      }
+    },
+    "Send Reset Link" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שליחת קישור לאיפוס"
+          }
+        }
+      }
+    },
+    "Session expired" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פג תוקף ההפעלה"
+          }
+        }
+      }
+    },
+    "Set Up Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדרת תרופה"
+          }
+        }
+      }
+    },
+    "Settings" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדרות"
+          }
+        }
+      }
+    },
+    "Sign In" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כניסה"
+          }
+        }
+      }
+    },
+    "Sign in again to continue using diaPilot. Your local medication data was not changed." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היכנסו שוב כדי להמשיך להשתמש ב־diaPilot. נתוני התרופות המקומיים לא השתנו."
+          }
+        }
+      }
+    },
+    "Sign in to access medication data." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היכנסו כדי לגשת לנתוני התרופות."
+          }
+        }
+      }
+    },
+    "Sign In with Email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כניסה באמצעות דוא״ל"
+          }
+        }
+      }
+    },
+    "Sign in without changing medication history stored on this device." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היכנסו בלי לשנות את היסטוריית התרופות ששמורה במכשיר הזה."
+          }
+        }
+      }
+    },
+    "Sign Out" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יציאה מהחשבון"
+          }
+        }
+      }
+    },
+    "Sign out of diaPilot?" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לצאת מ־diaPilot?"
+          }
+        }
+      }
+    },
+    "Sign-in method unavailable" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שיטת הכניסה אינה זמינה"
+          }
+        }
+      }
+    },
+    "Signed in" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מחובר לחשבון"
+          }
+        }
+      }
+    },
+    "Signing in" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתבצעת כניסה"
+          }
+        }
+      }
+    },
+    "Sound" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "צליל"
+          }
+        }
+      }
+    },
+    "Start" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחלה"
+          }
+        }
+      }
+    },
+    "Start Another" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחלת פריט חדש"
+          }
+        }
+      }
+    },
+    "Started" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחיל"
+          }
+        }
+      }
+    },
+    "Started %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחיל ב־%@"
+          }
+        }
+      }
+    },
+    "Starting quantity (optional)" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמות התחלתית (לא חובה)"
+          }
+        }
+      }
+    },
+    "Starting quantity must be greater than zero." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכמות ההתחלתית חייבת להיות גדולה מאפס."
+          }
+        }
+      }
+    },
+    "Starting replacement" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התחליף מופעל"
+          }
+        }
+      }
+    },
+    "Stay on track. Live your life." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשארים במעקב. ממשיכים בחיים."
+          }
+        }
+      }
+    },
+    "Stop" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עצירה"
+          }
+        }
+      }
+    },
+    "Support & Legal" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תמיכה ומידע משפטי"
+          }
+        }
+      }
+    },
+    "System" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לפי המערכת"
+          }
+        }
+      }
+    },
+    "tablets" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "טבליות"
+          }
+        }
+      }
+    },
+    "Terms of Use" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תנאי שימוש"
+          }
+        }
+      }
+    },
+    "That amount is greater than the remaining quantity." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכמות הזו גדולה מהכמות שנותרה."
+          }
+        }
+      }
+    },
+    "The account service couldn’t complete the request. Please try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירות החשבון לא הצליח להשלים את הבקשה. נסו שוב."
+          }
+        }
+      }
+    },
+    "The account service didn’t respond in time. Please try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שירות החשבון לא הגיב בזמן. נסו שוב."
+          }
+        }
+      }
+    },
+    "The archived pen could not be deleted. Your history was not changed." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן למחוק את העט שבארכיון. ההיסטוריה לא השתנתה."
+          }
+        }
+      }
+    },
+    "The archived pen will be permanently removed. Its dose logs will remain in medication history without a pen link." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "העט שבארכיון יימחק לצמיתות. רישומי המנות שלו יישארו בהיסטוריית התרופה ללא קישור לעט."
+          }
+        }
+      }
+    },
+    "The configuration could not be saved." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לשמור את הגדרות התרופה."
+          }
+        }
+      }
+    },
+    "The current physical item and its logs will be preserved until you start another." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפריט הנוכחי והרישומים שלו יישמרו עד שתתחילו פריט חדש."
+          }
+        }
+      }
+    },
+    "The email link returns to diaPilot so you can choose a new password." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקישור בדוא״ל יחזיר אתכם ל־diaPilot כדי לבחור סיסמה חדשה."
+          }
+        }
+      }
+    },
+    "The email or password is incorrect. Try again or reset your password." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כתובת הדוא״ל או הסיסמה שגויות. נסו שוב או אפסו את הסיסמה."
+          }
+        }
+      }
+    },
+    "The log could not be saved." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לשמור את הרישום."
+          }
+        }
+      }
+    },
+    "The log could not be updated." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לעדכן את הרישום."
+          }
+        }
+      }
+    },
+    "The medication could not be finished." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לסיים את התרופה."
+          }
+        }
+      }
+    },
+    "The replacement could not be started." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן להתחיל את התחליף."
+          }
+        }
+      }
+    },
+    "The reset link has been verified. Enter a new password for your account." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "קישור האיפוס אומת. הזינו סיסמה חדשה לחשבון."
+          }
+        }
+      }
+    },
+    "The start date cannot be in the future." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תאריך ההתחלה לא יכול להיות בעתיד."
+          }
+        }
+      }
+    },
+    "This destination must be configured before release." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להגדיר יעד זה לפני ההפצה."
+          }
+        }
+      }
+    },
+    "This is a plan you define for tracking. It is not inferred from catalog dosing information." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זו תוכנית מעקב שאתם מגדירים. היא אינה נגזרת מפרטי המינון בקטלוג."
+          }
+        }
+      }
+    },
+    "This is only a logging shortcut you enter. diaPilot does not recommend a dose." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "זהו רק קיצור דרך לרישום שאתם מזינים. diaPilot אינה ממליצה על מנה."
+          }
+        }
+      }
+    },
+    "This medication could not be loaded." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לטעון את התרופה הזו."
+          }
+        }
+      }
+    },
+    "This medication is no longer active." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה הזו כבר אינה פעילה."
+          }
+        }
+      }
+    },
+    "This permanently deletes your diaPilot account and its associated cloud profile. Medication and log data for this account will also be removed from this device. This cannot be undone." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעולה זו תמחק לצמיתות את חשבון diaPilot ואת הפרופיל המשויך אליו בענן. נתוני התרופות והרישומים של חשבון זה יימחקו גם מהמכשיר. לא ניתן לבטל פעולה זו."
+          }
+        }
+      }
+    },
+    "This provider is not fully configured. Choose another sign-in method or ask the app administrator to finish provider setup." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ספק הכניסה לא הוגדר במלואו. בחרו שיטת כניסה אחרת או בקשו ממנהל היישום להשלים את ההגדרה."
+          }
+        }
+      }
+    },
+    "Time" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שעה"
+          }
+        }
+      }
+    },
+    "Time for %@" : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגיע הזמן ל־%@"
+          }
+        }
+      }
+    },
+    "Today" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היום"
+          }
+        }
+      }
+    },
+    "Today’s plan" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התוכנית להיום"
+          }
+        }
+      }
+    },
+    "Too many requests were made. Wait briefly, then try again." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשלחו יותר מדי בקשות. המתינו מעט ונסו שוב."
+          }
+        }
+      }
+    },
+    "Tracking Mode" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב מעקב"
+          }
+        }
+      }
+    },
+    "Tracking Mode & Notifications" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מצב מעקב והתראות"
+          }
+        }
+      }
+    },
+    "Try Again" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ניסיון חוזר"
+          }
+        }
+      }
+    },
+    "Try signing in with this email or use Forgot Password to recover access." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נסו להיכנס עם כתובת הדוא״ל הזו או השתמשו באיפוס סיסמה כדי לשחזר גישה."
+          }
+        }
+      }
+    },
+    "Unable to delete pen" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן למחוק את העט"
+          }
+        }
+      }
+    },
+    "Unable to prepare your account" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן להכין את החשבון"
+          }
+        }
+      }
+    },
+    "Unable to sign in" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן להיכנס"
+          }
+        }
+      }
+    },
+    "Unit" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידה"
+          }
+        }
+      }
+    },
+    "units" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יחידות"
+          }
+        }
+      }
+    },
+    "Unknown" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ידוע"
+          }
+        }
+      }
+    },
+    "Update Password" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עדכון סיסמה"
+          }
+        }
+      }
+    },
+    "Updating…" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתעדכן…"
+          }
+        }
+      }
+    },
+    "Use at least 8 characters, including a letter and a number." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השתמשו ב־8 תווים לפחות, כולל אות ומספר."
+          }
+        }
+      }
+    },
+    "Use Log from an active medication to record what you used." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "בחרו רישום בתרופה פעילה כדי לתעד במה השתמשתם."
+          }
+        }
+      }
+    },
+    "Use the package or pharmacy label. When two expiration dates apply, diaPilot uses the earlier one and can alert you one day before." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "השתמשו בתאריך שעל האריזה או בתווית בית המרקחת. כשיש שני תאריכים, diaPilot משתמשת במוקדם ויכולה להתריע יום לפני."
+          }
+        }
+      }
+    },
+    "Uses the strongest Apple-supported reminder presentation available" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "משתמש בתצוגת התזכורת החזקה ביותר שנתמכת על ידי Apple"
+          }
+        }
+      }
+    },
+    "Using as" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שימוש בתור"
+          }
+        }
+      }
+    },
+    "Usual amount, schedule, and exact presentation are reused. Dates and tracked quantity belong only to this new physical item." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הכמות הרגילה, התוכנית וצורת המתן נשמרות. התאריכים והכמות במעקב שייכים רק לפריט הפיזי החדש."
+          }
+        }
+      }
+    },
+    "Usual Log Amount" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמות רגילה לרישום"
+          }
+        }
+      }
+    },
+    "Verify your email" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אמתו את כתובת הדוא״ל"
+          }
+        }
+      }
+    },
+    "Version" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "גרסה"
+          }
+        }
+      }
+    },
+    "View Medication" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הצגת התרופה"
+          }
+        }
+      }
+    },
+    "Weekly" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שבועי"
+          }
+        }
+      }
+    },
+    "Welcome back" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ברוכים השבים"
+          }
+        }
+      }
+    },
+    "What you used" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "במה השתמשתם"
+          }
+        }
+      }
+    },
+    "When" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתי"
+          }
+        }
+      }
+    },
+    "Yesterday" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "אתמול"
+          }
+        }
+      }
+    },
+    "You appear to be offline" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נראה שאין חיבור לאינטרנט"
+          }
+        }
+      }
+    },
+    "Your account was deleted, but some data could not be removed from this device. Delete and reinstall diaPilot before another person uses this device." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "החשבון שלך נמחק, אך לא ניתן היה להסיר חלק מהנתונים מהמכשיר. יש למחוק ולהתקין מחדש את diaPilot לפני שאדם אחר משתמש במכשיר."
+          }
+        }
+      }
+    },
+    "Your current %@ is expected to reach its in-use expiration tomorrow." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ה־%@ הנוכחי צפוי להגיע לתום תקופת השימוש מחר."
+          }
+        }
+      }
+    },
+    "Your display name is not used for medication ownership or account authorization." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שם התצוגה אינו משמש לבעלות על תרופות או להרשאות חשבון."
+          }
+        }
+      }
+    },
+    "Your email becomes the account identity. Display name can be changed later." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כתובת הדוא״ל משמשת כזהות החשבון. אפשר לשנות את שם התצוגה בהמשך."
+          }
+        }
+      }
+    },
+    "Your medication and log history will remain on this device." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "היסטוריית התרופות והרישומים תישאר במכשיר הזה."
+          }
+        }
+      }
+    },
+    "Your medication data could not be loaded." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לטעון את נתוני התרופות."
+          }
+        }
+      }
+    },
+    "Your medication data remains hidden. Retry the secure account setup or sign out." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נתוני התרופות נשארים מוסתרים. נסו שוב להכין את החשבון באופן מאובטח או צאו מהחשבון."
+          }
+        }
+      }
+    },
+    "Your medication was saved, but its priority reminder could not be scheduled. Check diaPilot’s Alarms permission in Settings." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה נשמרה, אך לא ניתן לתזמן את התזכורת בעדיפות גבוהה. בדקו את הרשאת ההתראות עבור diaPilot בהגדרות."
+          }
+        }
+      }
+    },
+    "Your medication was saved, but its priority reminder could not be scheduled. Check diaPilot’s notification permission in Settings." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "התרופה נשמרה, אך לא ניתן לתזמן את התזכורת בעדיפות גבוהה. בדקו את הרשאת ההתראות עבור diaPilot בהגדרות."
+          }
+        }
+      }
+    },
+    "Your priority medication reminder is due." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגיע הזמן לתזכורת התרופה בעדיפות גבוהה."
+          }
+        }
+      }
+    },
+    "Your scheduled %@ dose is due." : {
+      "extractionState" : "stale",
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגיע הזמן למנה המתוכננת של %@."
+          }
+        }
+      }
+    },
+    "עברית" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "עברית"
+          }
+        }
+      }
+    }
+  },
+  "version" : "1.0"
+}

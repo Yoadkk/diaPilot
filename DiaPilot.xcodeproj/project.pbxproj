@@ -1,0 +1,1326 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		0490C344702188BA1988E5FE /* MedicationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98EEA8442C04F941A3E02EA5 /* MedicationStore.swift */; };
+		058B8BE64104A359AF91DAF4 /* MedicationInstanceOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = 58FD0F47AE8D56CCCD8B3DA6 /* MedicationInstanceOverview.swift */; };
+		08753B44835E7F770BACF9CB /* DeviceAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD898EC4867C1F80C9771B8D /* DeviceAssets.xcassets */; };
+		0CBD86F66B3A9F835E28D96A /* AuthenticationFlowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 12031F85002AD763C454D95F /* AuthenticationFlowView.swift */; };
+		0D893FC105506207B4CE0E9A /* Medication.swift in Sources */ = {isa = PBXBuildFile; fileRef = 67174B4F2083935817A1EE19 /* Medication.swift */; };
+		0E91F17EE8AE65F1A3CB9575 /* LocalSyncStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 709625AB691D9C653CE41449 /* LocalSyncStatus.swift */; };
+		0E9DE55420A5F618ED18AF42 /* MedicationDeviceImageRenderingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 030976D30F5460439FA312BE /* MedicationDeviceImageRenderingTests.swift */; };
+		1173D1DAF75F75870B0B9A06 /* SwiftDataMedicationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 289E3B387831EB63F67E2425 /* SwiftDataMedicationRepository.swift */; };
+		1189C32B3C2A9249E27D6088 /* Supabase in Frameworks */ = {isa = PBXBuildFile; productRef = 8172267D1BDDB8219FE1A5D1 /* Supabase */; };
+		11F12940399FDACCE275381A /* EditProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8340791AD242015CFAD3D2F0 /* EditProfileView.swift */; };
+		13C2AB29C56D62CB43D2077E /* Synchronizing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 97725301389139902FF44E8C /* Synchronizing.swift */; };
+		15306B8575E1DC54EF2EF752 /* MedicationDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44575286004208F725688094 /* MedicationDetailView.swift */; };
+		15D55FEEC4EE954073873932 /* MedicationCatalogTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = B355D68AB377D4144258A64D /* MedicationCatalogTests.swift */; };
+		175F9CBD9B1FFBE0CB0EBE15 /* MedicationWidgetPreviews.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6766544D7964F48BF30334C6 /* MedicationWidgetPreviews.swift */; };
+		1ABC4742298606561E7C35FF /* RootTabView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B51D19393806D9D13034DB5A /* RootTabView.swift */; };
+		1DF64285455B60B8C6C6D1A1 /* MedicationCatalog.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDDAF9C972FC74B3C6ADEA13 /* MedicationCatalog.swift */; };
+		206450AC527F9B9E1A881C12 /* MedicationLifecyclePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8BF7A009445C7F6C1A08478F /* MedicationLifecyclePolicy.swift */; };
+		22D8178E5C42B527C5744E07 /* HomePen.swift in Sources */ = {isa = PBXBuildFile; fileRef = FFFD66D851F012AD5D191054 /* HomePen.swift */; };
+		2D31561D2FEB6B29014E021F /* SupabaseConfigurationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = C17A07483F8F9D7CBC2FC6C4 /* SupabaseConfigurationTests.swift */; };
+		2D5A04BE49938A097B9C1707 /* ReleasePreferencesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D5B04097E4E4F1A856FED036 /* ReleasePreferencesTests.swift */; };
+		2E799AF0066F45DA9A196094 /* EditMedicationConfigurationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 919DF7429A6B4ED12B61CA01 /* EditMedicationConfigurationView.swift */; };
+		31B459D0DF7F5840FC4725E9 /* DeviceAssetManifest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0278184024D59A03D51A8959 /* DeviceAssetManifest.swift */; };
+		37110786EAE91627A105066E /* DiaPilotCoreFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F796F67FAA538EAA35577514 /* DiaPilotCoreFlowUITests.swift */; };
+		3725827EA49A2070E238399D /* MedicationDeviceImage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E438F6D0BA2F196570C6646 /* MedicationDeviceImage.swift */; };
+		40BE7A494C1577235B1837DA /* DiaPilotStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8353A1DB66C56A43BF554E70 /* DiaPilotStyle.swift */; };
+		42C457E0D6752FD9367C8C2B /* MedicationLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 13755B3858407E49288506EA /* MedicationLogView.swift */; };
+		4606B689F8C78C2D63DD77B9 /* AddMedicationFlow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A2A651C77418C8C11C34093 /* AddMedicationFlow.swift */; };
+		4909CA8460515A8BD7F1353F /* medication_catalog.json in Resources */ = {isa = PBXBuildFile; fileRef = 4D2EDB322E2C477BAC71C65A /* medication_catalog.json */; };
+		4D14F2D907BFFBFEAE357650 /* LocalModelMapper.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE94C641B1BB77735893495B /* LocalModelMapper.swift */; };
+		4DD32FD95D5838E0DFF0F7FD /* PasswordRecoveryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 111F85A970DF68A467C4B5F3 /* PasswordRecoveryView.swift */; };
+		4E41A5A4729F6F0D931CCEFB /* AccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CCBB5C03930C5CD97B1E4AD /* AccountRepository.swift */; };
+		4F2B9C3A4110EA81C6F57AF4 /* DeviceAssets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = AD898EC4867C1F80C9771B8D /* DeviceAssets.xcassets */; };
+		51BD754DC0FCCAE23CD02C29 /* device_asset_manifest.json in Resources */ = {isa = PBXBuildFile; fileRef = 49ED6D0EABF99C8EBAE2F7B3 /* device_asset_manifest.json */; };
+		52015C21D1EDD0F33C937057 /* MedicationRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F3081812B6EF5D45A8D4110 /* MedicationRepository.swift */; };
+		5459E1380D7C847057C6B657 /* MedicationVisualResolverTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 62484058E0E7AE4DC23DC811 /* MedicationVisualResolverTests.swift */; };
+		54B3C31D7FD1823D8653917E /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = D06E99F1A6006DD928470E39 /* Localizable.xcstrings */; };
+		57BDF1FE5E3F64CD42563742 /* DoseLog.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E8FE0A303A5BCA6FE2D7E14 /* DoseLog.swift */; };
+		589D0B7F8E5E266D6BB7B698 /* DeviceVisualValidationView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 355A64B36BDED53E5AC76054 /* DeviceVisualValidationView.swift */; };
+		5DDC11B8F570753BD8471229 /* DiaPilotGentle.caf in Resources */ = {isa = PBXBuildFile; fileRef = F515A2B4D0591FFC5D378D31 /* DiaPilotGentle.caf */; };
+		60C2B110AF9DEEBCFD435E14 /* DiaPilotDeepLinkRouter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7719CF0FDCC73598B3734979 /* DiaPilotDeepLinkRouter.swift */; };
+		643087D75F85601BF48314D9 /* ExpirationPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = D82CEE58953CF15D3A6E73FF /* ExpirationPolicyTests.swift */; };
+		67A6CCEB27009D78F5E3FD4D /* SupabaseConfiguration.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2254ED72396304F2965AF443 /* SupabaseConfiguration.swift */; };
+		67B85DA5550FB69102D09B88 /* DiaPilotApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7EC2C34F4ED0F772CC65D442 /* DiaPilotApp.swift */; };
+		6E5B7B4A6CDEF555F6F7DEA6 /* MedicationHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 336E5D69C5A1687BAE911F4D /* MedicationHistoryView.swift */; };
+		776E4345822FC003EDFC8E4E /* StartReplacementView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B687A980EE447CCF4A77C8C /* StartReplacementView.swift */; };
+		78A7819251285130DC94445D /* ChooseMedicationToLogView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10C7F2E66C3BEEB1D68508D0 /* ChooseMedicationToLogView.swift */; };
+		79DD0FDFEAD7E30EB6D5370A /* Account.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92488DFB98A7E2A268885368 /* Account.swift */; };
+		79F59F94386C00BD1BE523B7 /* DiaPilotWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E2C952BFC59387CF46330937 /* DiaPilotWidgetBundle.swift */; };
+		7BB95A0CABF42B1377B766C2 /* Pen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 54DBFBD2F73225F1D786511A /* Pen.swift */; };
+		7F5157C8FA873FBED99F3C25 /* MedicationStatusWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD76AEFCC9BE42B02997A91E /* MedicationStatusWidget.swift */; };
+		8104A617B2A811990CE2DB3B /* MedicationOverview.swift in Sources */ = {isa = PBXBuildFile; fileRef = C87887022C75CA392D939359 /* MedicationOverview.swift */; };
+		81C7B4B01EB5D83624E8E111 /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B9AE3960D6D47B2C1471438C /* ProfileView.swift */; };
+		88B2F07F31DAEDE2A4AA4739 /* AppContainer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D7F9504BC8D5D42273DFAD6B /* AppContainer.swift */; };
+		892DDCEEE19A61D92AC99CB4 /* MedicationWidgetSnapshotBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7656AE6E13EC6A921EB6CED /* MedicationWidgetSnapshotBuilder.swift */; };
+		89BABBD68FB4D77E6B47030C /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 68B7114F8CB306E42DA24B54 /* HomeView.swift */; };
+		8B4F3E7D0306ED77D4E2A6DB /* DiaPilotPulse.caf in Resources */ = {isa = PBXBuildFile; fileRef = 8C99698440AFE314FC582136 /* DiaPilotPulse.caf */; };
+		8F1A962FA43A7A8575A87EE9 /* AccountValidation.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B1AC93B39059A69F1ECFF52 /* AccountValidation.swift */; };
+		8FFBC98A27B35E87FC32E86D /* BrandingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA6497F4DCC777E4FDE1F420 /* BrandingTests.swift */; };
+		903B86686C477458C1405B32 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8284EFE71EEF194563D29C /* AppPreferences.swift */; };
+		9046350D2C676E8F53555467 /* MedicationWidgetSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10015E06C95D309ABA90CF4 /* MedicationWidgetSnapshotStore.swift */; };
+		96CE3B53B1BDC8F7108ABEB7 /* DiaPilotDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC303AF28727F578982F0925 /* DiaPilotDeepLink.swift */; };
+		9BAF30B850963C3E7A1BEBE6 /* DoseLogRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 609197D2E462CF6163F35C40 /* DoseLogRecord.swift */; };
+		9F0AF534D688404D9DD33039 /* MedicationTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 760087EE6E2F40CDC8294E73 /* MedicationTimelineProvider.swift */; };
+		9F3F6C30973B63C49A5F8ADB /* MedicationWidgetEntryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 182727BF46C9D33860B27E20 /* MedicationWidgetEntryView.swift */; };
+		A34E277BC50E2FEC1BFFBDAF /* InfoPlist.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = 88BC07727E975259232CA299 /* InfoPlist.xcstrings */; };
+		A64549A60E8F35CD295888C1 /* AccountStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5E87C77A52D7D355666646A /* AccountStore.swift */; };
+		A8EDA764C7C9E350F03971F4 /* DiaPilotDeepLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC303AF28727F578982F0925 /* DiaPilotDeepLink.swift */; };
+		AC9A9FD34CEC8677559229DF /* ScheduleCompletionPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = C436F5754C613B4421141A89 /* ScheduleCompletionPolicy.swift */; };
+		ACE44967FC8D9577D77B4686 /* MedicationWidgetSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = D10015E06C95D309ABA90CF4 /* MedicationWidgetSnapshotStore.swift */; };
+		AEE2C0941F2A8AA0C49152DF /* MedicationWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21E9EAE931F12B1CDEE050 /* MedicationWidgetSnapshot.swift */; };
+		B1A951199E5A787B7E840343 /* MedicationWidgetSnapshotWriter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79088050A7086F4D52E157A0 /* MedicationWidgetSnapshotWriter.swift */; };
+		B27276351D1595EEA05E12CC /* AccountValidationTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = DD4E631E5340B65B79B550BD /* AccountValidationTests.swift */; };
+		B36EC4DE57B92880732468D9 /* AppPreferences.swift in Sources */ = {isa = PBXBuildFile; fileRef = DC8284EFE71EEF194563D29C /* AppPreferences.swift */; };
+		B44AFFDB0ED94C75600299B4 /* MedicationNotificationPlannerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8E0B71BA077B18CD15C1934 /* MedicationNotificationPlannerTests.swift */; };
+		B8429A6FEED3FBEE02F5166C /* PenLifecyclePolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93C43C16459F45014AE25FE0 /* PenLifecyclePolicyTests.swift */; };
+		B8A3C1B9A001629AC1AE7968 /* MedicationWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5A21E9EAE931F12B1CDEE050 /* MedicationWidgetSnapshot.swift */; };
+		B9AB17EB563AB9BB113DCD97 /* AccountStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E3A91582C3C3E0DE088A6B4F /* AccountStoreTests.swift */; };
+		BADD8E2E17FCEE137A4F0654 /* LogUseView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5CD7DA3D5E4E49B0383167BC /* LogUseView.swift */; };
+		BBA8DA8FBE3927C1458F7C4A /* MedicationCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 623CE165CDFC5104FD6CA139 /* MedicationCard.swift */; };
+		C182D59B6A7D6DDEA1200B5D /* SwiftDataMedicationRepositoryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 79AFC1893D681ECB2D740177 /* SwiftDataMedicationRepositoryTests.swift */; };
+		C597C0403C04ADE974B6CF7E /* MedicationReminderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92E86655B399C9A131132350 /* MedicationReminderService.swift */; };
+		CB18406076B1E7C927B3FBB0 /* DiaPilotWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = 0CE7F8E60675E72A2D84C256 /* DiaPilotWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		CBEC3B1473963A8BA531F293 /* CloudMedicationStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1DA862454BF490A8C875D0 /* CloudMedicationStore.swift */; };
+		D12F864595BEE3BE3A07E2CA /* MedicationCatalogProduct.swift in Sources */ = {isa = PBXBuildFile; fileRef = 155E01D056DCA4B72C627E60 /* MedicationCatalogProduct.swift */; };
+		D7F7D651E7F5A81F92C06382 /* PenLifecyclePolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = B851A0091B1772AFA71667E6 /* PenLifecyclePolicy.swift */; };
+		DEF6D95C957F1041181D81CB /* AddMedicationFormModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4FE8AF046AC81FAE98FBB3BF /* AddMedicationFormModel.swift */; };
+		DF02547F12878E9298398CEF /* MedicationVisual.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4339F4D76BFC7CC7364F2E22 /* MedicationVisual.swift */; };
+		DF5D566EBDF29CDB072CD8E7 /* ScheduleCompletionPolicyTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0CB11BB468915D4ED6DD2A37 /* ScheduleCompletionPolicyTests.swift */; };
+		E195C2CB7621B14EF9940470 /* UnavailableAccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0E70DD56FEFE407295B2504 /* UnavailableAccountRepository.swift */; };
+		E5E810DDFA76E511EB44E6B8 /* PenRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = CF6C1D16471E297121ED1305 /* PenRecord.swift */; };
+		E99B5FF67455CEE460B9B601 /* MedicationVisualResolver.swift in Sources */ = {isa = PBXBuildFile; fileRef = AE02D2D62277EB0B50BE934F /* MedicationVisualResolver.swift */; };
+		EA2BAE4BBE3093501493C606 /* MedicationWidgetSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FB93A6937265E3794EE139F /* MedicationWidgetSnapshotTests.swift */; };
+		EBB76D6E037FCA3F4D360C9F /* Localizable.xcstrings in Resources */ = {isa = PBXBuildFile; fileRef = AB20D84ED706CF46106195EF /* Localizable.xcstrings */; };
+		EFD411B6A8FAF2C913DF5AA8 /* MedicationRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = 90946F0BB3A26ABDC2AD4B41 /* MedicationRecord.swift */; };
+		F07A73C97D384F4AB7122404 /* ExpirationPolicy.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7CD11E3F21DA89AB9E284D79 /* ExpirationPolicy.swift */; };
+		F16513D2F01FC9E1046DC5C1 /* AppBrand.swift in Sources */ = {isa = PBXBuildFile; fileRef = A51950F28E6556D00A7BAB75 /* AppBrand.swift */; };
+		F3A16EB9A305B454224CDBC2 /* MedicationArtworkView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 496682AD919F1EDB5DF09E2F /* MedicationArtworkView.swift */; };
+		F40E94DB925E768D263E808B /* DiaPilotAccountFlowUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = FA68DA21B27966158C9C8F50 /* DiaPilotAccountFlowUITests.swift */; };
+		F5B2F5D401B3C2CECFCB0F36 /* SupabaseAccountRepository.swift in Sources */ = {isa = PBXBuildFile; fileRef = 57DFAB97091728CAC9012F04 /* SupabaseAccountRepository.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4540DAF421B80F8476B1A320 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D5F905B22F839AF74BE52411 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E9BA53CB55B80F81272E625A;
+			remoteInfo = DiaPilot;
+		};
+		4C60004528B6B7A17FD94DB7 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D5F905B22F839AF74BE52411 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 6A87015B4DB4BC8EDD452396;
+			remoteInfo = DiaPilotWidgets;
+		};
+		58668CD4AE837C4389D1114F /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = D5F905B22F839AF74BE52411 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = E9BA53CB55B80F81272E625A;
+			remoteInfo = DiaPilot;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		0FE4DF92218EFBEA534D8763 /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				CB18406076B1E7C927B3FBB0 /* DiaPilotWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		0278184024D59A03D51A8959 /* DeviceAssetManifest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceAssetManifest.swift; sourceTree = "<group>"; };
+		030976D30F5460439FA312BE /* MedicationDeviceImageRenderingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationDeviceImageRenderingTests.swift; sourceTree = "<group>"; };
+		0519E6EF63EF8918DF6C51C0 /* DiaPilotUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DiaPilotUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		0CB11BB468915D4ED6DD2A37 /* ScheduleCompletionPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCompletionPolicyTests.swift; sourceTree = "<group>"; };
+		0CE7F8E60675E72A2D84C256 /* DiaPilotWidgets.appex */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = "wrapper.app-extension"; path = DiaPilotWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		10C7F2E66C3BEEB1D68508D0 /* ChooseMedicationToLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ChooseMedicationToLogView.swift; sourceTree = "<group>"; };
+		111F85A970DF68A467C4B5F3 /* PasswordRecoveryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PasswordRecoveryView.swift; sourceTree = "<group>"; };
+		12031F85002AD763C454D95F /* AuthenticationFlowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AuthenticationFlowView.swift; sourceTree = "<group>"; };
+		13755B3858407E49288506EA /* MedicationLogView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationLogView.swift; sourceTree = "<group>"; };
+		155E01D056DCA4B72C627E60 /* MedicationCatalogProduct.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationCatalogProduct.swift; sourceTree = "<group>"; };
+		182727BF46C9D33860B27E20 /* MedicationWidgetEntryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetEntryView.swift; sourceTree = "<group>"; };
+		2254ED72396304F2965AF443 /* SupabaseConfiguration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfiguration.swift; sourceTree = "<group>"; };
+		289E3B387831EB63F67E2425 /* SwiftDataMedicationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataMedicationRepository.swift; sourceTree = "<group>"; };
+		336E5D69C5A1687BAE911F4D /* MedicationHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationHistoryView.swift; sourceTree = "<group>"; };
+		355A64B36BDED53E5AC76054 /* DeviceVisualValidationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DeviceVisualValidationView.swift; sourceTree = "<group>"; };
+		3E438F6D0BA2F196570C6646 /* MedicationDeviceImage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationDeviceImage.swift; sourceTree = "<group>"; };
+		4339F4D76BFC7CC7364F2E22 /* MedicationVisual.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationVisual.swift; sourceTree = "<group>"; };
+		44575286004208F725688094 /* MedicationDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationDetailView.swift; sourceTree = "<group>"; };
+		496682AD919F1EDB5DF09E2F /* MedicationArtworkView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationArtworkView.swift; sourceTree = "<group>"; };
+		49ED6D0EABF99C8EBAE2F7B3 /* device_asset_manifest.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = device_asset_manifest.json; sourceTree = "<group>"; };
+		4A1DA862454BF490A8C875D0 /* CloudMedicationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudMedicationStore.swift; sourceTree = "<group>"; };
+		4D2EDB322E2C477BAC71C65A /* medication_catalog.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = medication_catalog.json; sourceTree = "<group>"; };
+		4F3081812B6EF5D45A8D4110 /* MedicationRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationRepository.swift; sourceTree = "<group>"; };
+		4FE8AF046AC81FAE98FBB3BF /* AddMedicationFormModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMedicationFormModel.swift; sourceTree = "<group>"; };
+		54DBFBD2F73225F1D786511A /* Pen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Pen.swift; sourceTree = "<group>"; };
+		57DFAB97091728CAC9012F04 /* SupabaseAccountRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseAccountRepository.swift; sourceTree = "<group>"; };
+		58FD0F47AE8D56CCCD8B3DA6 /* MedicationInstanceOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationInstanceOverview.swift; sourceTree = "<group>"; };
+		5A21E9EAE931F12B1CDEE050 /* MedicationWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetSnapshot.swift; sourceTree = "<group>"; };
+		5CCBB5C03930C5CD97B1E4AD /* AccountRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountRepository.swift; sourceTree = "<group>"; };
+		5CD7DA3D5E4E49B0383167BC /* LogUseView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LogUseView.swift; sourceTree = "<group>"; };
+		609197D2E462CF6163F35C40 /* DoseLogRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseLogRecord.swift; sourceTree = "<group>"; };
+		623CE165CDFC5104FD6CA139 /* MedicationCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationCard.swift; sourceTree = "<group>"; };
+		62484058E0E7AE4DC23DC811 /* MedicationVisualResolverTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationVisualResolverTests.swift; sourceTree = "<group>"; };
+		67174B4F2083935817A1EE19 /* Medication.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Medication.swift; sourceTree = "<group>"; };
+		6766544D7964F48BF30334C6 /* MedicationWidgetPreviews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetPreviews.swift; sourceTree = "<group>"; };
+		68B7114F8CB306E42DA24B54 /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		6A2A651C77418C8C11C34093 /* AddMedicationFlow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AddMedicationFlow.swift; sourceTree = "<group>"; };
+		709625AB691D9C653CE41449 /* LocalSyncStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalSyncStatus.swift; sourceTree = "<group>"; };
+		751E018036B2D0E351829EC6 /* DiaPilot.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = DiaPilot.entitlements; sourceTree = "<group>"; };
+		760087EE6E2F40CDC8294E73 /* MedicationTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationTimelineProvider.swift; sourceTree = "<group>"; };
+		76E2530C6117F40BFE29286A /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		7719CF0FDCC73598B3734979 /* DiaPilotDeepLinkRouter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotDeepLinkRouter.swift; sourceTree = "<group>"; };
+		79088050A7086F4D52E157A0 /* MedicationWidgetSnapshotWriter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetSnapshotWriter.swift; sourceTree = "<group>"; };
+		79AFC1893D681ECB2D740177 /* SwiftDataMedicationRepositoryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SwiftDataMedicationRepositoryTests.swift; sourceTree = "<group>"; };
+		7CD11E3F21DA89AB9E284D79 /* ExpirationPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpirationPolicy.swift; sourceTree = "<group>"; };
+		7EC2C34F4ED0F772CC65D442 /* DiaPilotApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotApp.swift; sourceTree = "<group>"; };
+		7FB93A6937265E3794EE139F /* MedicationWidgetSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetSnapshotTests.swift; sourceTree = "<group>"; };
+		8340791AD242015CFAD3D2F0 /* EditProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditProfileView.swift; sourceTree = "<group>"; };
+		8353A1DB66C56A43BF554E70 /* DiaPilotStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotStyle.swift; sourceTree = "<group>"; };
+		88BC07727E975259232CA299 /* InfoPlist.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = InfoPlist.xcstrings; sourceTree = "<group>"; };
+		8B1AC93B39059A69F1ECFF52 /* AccountValidation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountValidation.swift; sourceTree = "<group>"; };
+		8B687A980EE447CCF4A77C8C /* StartReplacementView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StartReplacementView.swift; sourceTree = "<group>"; };
+		8BF7A009445C7F6C1A08478F /* MedicationLifecyclePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationLifecyclePolicy.swift; sourceTree = "<group>"; };
+		8C99698440AFE314FC582136 /* DiaPilotPulse.caf */ = {isa = PBXFileReference; path = DiaPilotPulse.caf; sourceTree = "<group>"; };
+		90946F0BB3A26ABDC2AD4B41 /* MedicationRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationRecord.swift; sourceTree = "<group>"; };
+		919DF7429A6B4ED12B61CA01 /* EditMedicationConfigurationView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditMedicationConfigurationView.swift; sourceTree = "<group>"; };
+		92488DFB98A7E2A268885368 /* Account.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Account.swift; sourceTree = "<group>"; };
+		92E86655B399C9A131132350 /* MedicationReminderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationReminderService.swift; sourceTree = "<group>"; };
+		93C43C16459F45014AE25FE0 /* PenLifecyclePolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenLifecyclePolicyTests.swift; sourceTree = "<group>"; };
+		97725301389139902FF44E8C /* Synchronizing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Synchronizing.swift; sourceTree = "<group>"; };
+		98EEA8442C04F941A3E02EA5 /* MedicationStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationStore.swift; sourceTree = "<group>"; };
+		9E8FE0A303A5BCA6FE2D7E14 /* DoseLog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DoseLog.swift; sourceTree = "<group>"; };
+		A0E70DD56FEFE407295B2504 /* UnavailableAccountRepository.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UnavailableAccountRepository.swift; sourceTree = "<group>"; };
+		A51950F28E6556D00A7BAB75 /* AppBrand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppBrand.swift; sourceTree = "<group>"; };
+		A8E0B71BA077B18CD15C1934 /* MedicationNotificationPlannerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationNotificationPlannerTests.swift; sourceTree = "<group>"; };
+		AB20D84ED706CF46106195EF /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		AD898EC4867C1F80C9771B8D /* DeviceAssets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = DeviceAssets.xcassets; sourceTree = "<group>"; };
+		AE02D2D62277EB0B50BE934F /* MedicationVisualResolver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationVisualResolver.swift; sourceTree = "<group>"; };
+		AE94C641B1BB77735893495B /* LocalModelMapper.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalModelMapper.swift; sourceTree = "<group>"; };
+		B355D68AB377D4144258A64D /* MedicationCatalogTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationCatalogTests.swift; sourceTree = "<group>"; };
+		B51D19393806D9D13034DB5A /* RootTabView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RootTabView.swift; sourceTree = "<group>"; };
+		B851A0091B1772AFA71667E6 /* PenLifecyclePolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenLifecyclePolicy.swift; sourceTree = "<group>"; };
+		B9AE3960D6D47B2C1471438C /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
+		BC906F645DD527CBD0DA74E2 /* DiaPilotTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = DiaPilotTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		C17A07483F8F9D7CBC2FC6C4 /* SupabaseConfigurationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SupabaseConfigurationTests.swift; sourceTree = "<group>"; };
+		C436F5754C613B4421141A89 /* ScheduleCompletionPolicy.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ScheduleCompletionPolicy.swift; sourceTree = "<group>"; };
+		C6DBD9D03D25D4A227C246B3 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Base.xcconfig; sourceTree = "<group>"; };
+		C87887022C75CA392D939359 /* MedicationOverview.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationOverview.swift; sourceTree = "<group>"; };
+		CA6497F4DCC777E4FDE1F420 /* BrandingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = BrandingTests.swift; sourceTree = "<group>"; };
+		CF6C1D16471E297121ED1305 /* PenRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PenRecord.swift; sourceTree = "<group>"; };
+		D06E99F1A6006DD928470E39 /* Localizable.xcstrings */ = {isa = PBXFileReference; lastKnownFileType = text.json.xcstrings; path = Localizable.xcstrings; sourceTree = "<group>"; };
+		D10015E06C95D309ABA90CF4 /* MedicationWidgetSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetSnapshotStore.swift; sourceTree = "<group>"; };
+		D5B04097E4E4F1A856FED036 /* ReleasePreferencesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ReleasePreferencesTests.swift; sourceTree = "<group>"; };
+		D7F9504BC8D5D42273DFAD6B /* AppContainer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppContainer.swift; sourceTree = "<group>"; };
+		D82CEE58953CF15D3A6E73FF /* ExpirationPolicyTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpirationPolicyTests.swift; sourceTree = "<group>"; };
+		DC8284EFE71EEF194563D29C /* AppPreferences.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppPreferences.swift; sourceTree = "<group>"; };
+		DD4E631E5340B65B79B550BD /* AccountValidationTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountValidationTests.swift; sourceTree = "<group>"; };
+		E20A4EC91BA21B93EF621994 /* DiaPilot.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = DiaPilot.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		E2C952BFC59387CF46330937 /* DiaPilotWidgetBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotWidgetBundle.swift; sourceTree = "<group>"; };
+		E3A91582C3C3E0DE088A6B4F /* AccountStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStoreTests.swift; sourceTree = "<group>"; };
+		F515A2B4D0591FFC5D378D31 /* DiaPilotGentle.caf */ = {isa = PBXFileReference; path = DiaPilotGentle.caf; sourceTree = "<group>"; };
+		F5E87C77A52D7D355666646A /* AccountStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AccountStore.swift; sourceTree = "<group>"; };
+		F7656AE6E13EC6A921EB6CED /* MedicationWidgetSnapshotBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationWidgetSnapshotBuilder.swift; sourceTree = "<group>"; };
+		F796F67FAA538EAA35577514 /* DiaPilotCoreFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotCoreFlowUITests.swift; sourceTree = "<group>"; };
+		FA68DA21B27966158C9C8F50 /* DiaPilotAccountFlowUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotAccountFlowUITests.swift; sourceTree = "<group>"; };
+		FC303AF28727F578982F0925 /* DiaPilotDeepLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DiaPilotDeepLink.swift; sourceTree = "<group>"; };
+		FD76AEFCC9BE42B02997A91E /* MedicationStatusWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationStatusWidget.swift; sourceTree = "<group>"; };
+		FDDAF9C972FC74B3C6ADEA13 /* MedicationCatalog.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MedicationCatalog.swift; sourceTree = "<group>"; };
+		FFFD66D851F012AD5D191054 /* HomePen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomePen.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		9734D3C08E9C9970DACDB439 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1189C32B3C2A9249E27D6088 /* Supabase in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		0374A7D3C0B4F49C225B3068 /* Configurations */ = {
+			isa = PBXGroup;
+			children = (
+				C6DBD9D03D25D4A227C246B3 /* Base.xcconfig */,
+			);
+			path = Configurations;
+			sourceTree = "<group>";
+		};
+		05565CE766577003D88E54E8 /* Shared */ = {
+			isa = PBXGroup;
+			children = (
+				8353A1DB66C56A43BF554E70 /* DiaPilotStyle.swift */,
+				623CE165CDFC5104FD6CA139 /* MedicationCard.swift */,
+				3E438F6D0BA2F196570C6646 /* MedicationDeviceImage.swift */,
+			);
+			path = Shared;
+			sourceTree = "<group>";
+		};
+		06E16CDA5D54036AF4509CBC /* Log */ = {
+			isa = PBXGroup;
+			children = (
+				13755B3858407E49288506EA /* MedicationLogView.swift */,
+			);
+			path = Log;
+			sourceTree = "<group>";
+		};
+		0E0A2DD4C8E113E8FEF529B0 /* Domain */ = {
+			isa = PBXGroup;
+			children = (
+				B46D40F9FE62684F331658EA /* Account */,
+				8153E46CF80AFA1177AA11B9 /* Models */,
+				16DBD01A5544A0062B4D849C /* Policies */,
+				F723E9191A4E67D882BBBBFC /* Repositories */,
+				5D405685AA94E0503268BCE2 /* Visuals */,
+			);
+			path = Domain;
+			sourceTree = "<group>";
+		};
+		138034D0034E45417DAE83DA /* DiaPilotUITests */ = {
+			isa = PBXGroup;
+			children = (
+				FA68DA21B27966158C9C8F50 /* DiaPilotAccountFlowUITests.swift */,
+				F796F67FAA538EAA35577514 /* DiaPilotCoreFlowUITests.swift */,
+			);
+			path = DiaPilotUITests;
+			sourceTree = "<group>";
+		};
+		16DBD01A5544A0062B4D849C /* Policies */ = {
+			isa = PBXGroup;
+			children = (
+				7CD11E3F21DA89AB9E284D79 /* ExpirationPolicy.swift */,
+				8BF7A009445C7F6C1A08478F /* MedicationLifecyclePolicy.swift */,
+				B851A0091B1772AFA71667E6 /* PenLifecyclePolicy.swift */,
+				C436F5754C613B4421141A89 /* ScheduleCompletionPolicy.swift */,
+			);
+			path = Policies;
+			sourceTree = "<group>";
+		};
+		1A4715A651AABD3A89B0C6A8 /* Catalog */ = {
+			isa = PBXGroup;
+			children = (
+				FDDAF9C972FC74B3C6ADEA13 /* MedicationCatalog.swift */,
+			);
+			path = Catalog;
+			sourceTree = "<group>";
+		};
+		2D887FED109ECDCD1607B4D1 /* AddMedication */ = {
+			isa = PBXGroup;
+			children = (
+				6A2A651C77418C8C11C34093 /* AddMedicationFlow.swift */,
+				4FE8AF046AC81FAE98FBB3BF /* AddMedicationFormModel.swift */,
+			);
+			path = AddMedication;
+			sourceTree = "<group>";
+		};
+		307117B214F83CDDC43C58F1 /* DiaPilotWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				E2C952BFC59387CF46330937 /* DiaPilotWidgetBundle.swift */,
+				D06E99F1A6006DD928470E39 /* Localizable.xcstrings */,
+				FD76AEFCC9BE42B02997A91E /* MedicationStatusWidget.swift */,
+				6766544D7964F48BF30334C6 /* MedicationWidgetPreviews.swift */,
+				9A5334D7059C74039B4A34B1 /* Provider */,
+				8479EC3AC7D255545318A37C /* Views */,
+			);
+			path = DiaPilotWidgets;
+			sourceTree = "<group>";
+		};
+		312B26C7D5D35121585D6627 /* MedicationDetail */ = {
+			isa = PBXGroup;
+			children = (
+				919DF7429A6B4ED12B61CA01 /* EditMedicationConfigurationView.swift */,
+				44575286004208F725688094 /* MedicationDetailView.swift */,
+				8B687A980EE447CCF4A77C8C /* StartReplacementView.swift */,
+			);
+			path = MedicationDetail;
+			sourceTree = "<group>";
+		};
+		5005F12990530896D2063D07 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				E20A4EC91BA21B93EF621994 /* DiaPilot.app */,
+				BC906F645DD527CBD0DA74E2 /* DiaPilotTests.xctest */,
+				0519E6EF63EF8918DF6C51C0 /* DiaPilotUITests.xctest */,
+				0CE7F8E60675E72A2D84C256 /* DiaPilotWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		5863AD6D722059E1DFEF4348 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				D7F9504BC8D5D42273DFAD6B /* AppContainer.swift */,
+				7EC2C34F4ED0F772CC65D442 /* DiaPilotApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
+		5D405685AA94E0503268BCE2 /* Visuals */ = {
+			isa = PBXGroup;
+			children = (
+				4339F4D76BFC7CC7364F2E22 /* MedicationVisual.swift */,
+			);
+			path = Visuals;
+			sourceTree = "<group>";
+		};
+		66682999FD431961A37A9A79 /* Root */ = {
+			isa = PBXGroup;
+			children = (
+				B51D19393806D9D13034DB5A /* RootTabView.swift */,
+			);
+			path = Root;
+			sourceTree = "<group>";
+		};
+		67D9D6DEC4F3F254CBF2A0F5 /* Cloud */ = {
+			isa = PBXGroup;
+			children = (
+				4A1DA862454BF490A8C875D0 /* CloudMedicationStore.swift */,
+				57DFAB97091728CAC9012F04 /* SupabaseAccountRepository.swift */,
+				2254ED72396304F2965AF443 /* SupabaseConfiguration.swift */,
+				A0E70DD56FEFE407295B2504 /* UnavailableAccountRepository.swift */,
+			);
+			path = Cloud;
+			sourceTree = "<group>";
+		};
+		80ED0CFEE861E2567C9F7577 /* Home */ = {
+			isa = PBXGroup;
+			children = (
+				68B7114F8CB306E42DA24B54 /* HomeView.swift */,
+			);
+			path = Home;
+			sourceTree = "<group>";
+		};
+		8153E46CF80AFA1177AA11B9 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				9E8FE0A303A5BCA6FE2D7E14 /* DoseLog.swift */,
+				FFFD66D851F012AD5D191054 /* HomePen.swift */,
+				67174B4F2083935817A1EE19 /* Medication.swift */,
+				155E01D056DCA4B72C627E60 /* MedicationCatalogProduct.swift */,
+				58FD0F47AE8D56CCCD8B3DA6 /* MedicationInstanceOverview.swift */,
+				C87887022C75CA392D939359 /* MedicationOverview.swift */,
+				54DBFBD2F73225F1D786511A /* Pen.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		8479EC3AC7D255545318A37C /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				496682AD919F1EDB5DF09E2F /* MedicationArtworkView.swift */,
+				182727BF46C9D33860B27E20 /* MedicationWidgetEntryView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		9010AE7E53DEDCE1FCE02CED /* Infrastructure */ = {
+			isa = PBXGroup;
+			children = (
+				1A4715A651AABD3A89B0C6A8 /* Catalog */,
+				67D9D6DEC4F3F254CBF2A0F5 /* Cloud */,
+				EEF780FFF52B921E5B6DE090 /* Local */,
+				9EB9EF743CBD8CCF20EA7B8F /* Sync */,
+				AC202D88D11EC345E28F8E6B /* Visuals */,
+			);
+			path = Infrastructure;
+			sourceTree = "<group>";
+		};
+		9A5334D7059C74039B4A34B1 /* Provider */ = {
+			isa = PBXGroup;
+			children = (
+				760087EE6E2F40CDC8294E73 /* MedicationTimelineProvider.swift */,
+			);
+			path = Provider;
+			sourceTree = "<group>";
+		};
+		9AA59DC614A075FC10A3638A /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				609197D2E462CF6163F35C40 /* DoseLogRecord.swift */,
+				709625AB691D9C653CE41449 /* LocalSyncStatus.swift */,
+				90946F0BB3A26ABDC2AD4B41 /* MedicationRecord.swift */,
+				CF6C1D16471E297121ED1305 /* PenRecord.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		9EB9EF743CBD8CCF20EA7B8F /* Sync */ = {
+			isa = PBXGroup;
+			children = (
+				97725301389139902FF44E8C /* Synchronizing.swift */,
+			);
+			path = Sync;
+			sourceTree = "<group>";
+		};
+		A17B4202841E3223457E7E34 /* WidgetSupport */ = {
+			isa = PBXGroup;
+			children = (
+				DC8284EFE71EEF194563D29C /* AppPreferences.swift */,
+				FC303AF28727F578982F0925 /* DiaPilotDeepLink.swift */,
+				7719CF0FDCC73598B3734979 /* DiaPilotDeepLinkRouter.swift */,
+				5A21E9EAE931F12B1CDEE050 /* MedicationWidgetSnapshot.swift */,
+				F7656AE6E13EC6A921EB6CED /* MedicationWidgetSnapshotBuilder.swift */,
+				D10015E06C95D309ABA90CF4 /* MedicationWidgetSnapshotStore.swift */,
+				79088050A7086F4D52E157A0 /* MedicationWidgetSnapshotWriter.swift */,
+			);
+			path = WidgetSupport;
+			sourceTree = "<group>";
+		};
+		A71E86B4EDDB881AA2100EBE /* Mapping */ = {
+			isa = PBXGroup;
+			children = (
+				AE94C641B1BB77735893495B /* LocalModelMapper.swift */,
+			);
+			path = Mapping;
+			sourceTree = "<group>";
+		};
+		AC202D88D11EC345E28F8E6B /* Visuals */ = {
+			isa = PBXGroup;
+			children = (
+				0278184024D59A03D51A8959 /* DeviceAssetManifest.swift */,
+				AE02D2D62277EB0B50BE934F /* MedicationVisualResolver.swift */,
+			);
+			path = Visuals;
+			sourceTree = "<group>";
+		};
+		B20AD986BDC91192F3F9BECF /* DiaPilotTests */ = {
+			isa = PBXGroup;
+			children = (
+				E3A91582C3C3E0DE088A6B4F /* AccountStoreTests.swift */,
+				DD4E631E5340B65B79B550BD /* AccountValidationTests.swift */,
+				CA6497F4DCC777E4FDE1F420 /* BrandingTests.swift */,
+				D82CEE58953CF15D3A6E73FF /* ExpirationPolicyTests.swift */,
+				B355D68AB377D4144258A64D /* MedicationCatalogTests.swift */,
+				030976D30F5460439FA312BE /* MedicationDeviceImageRenderingTests.swift */,
+				A8E0B71BA077B18CD15C1934 /* MedicationNotificationPlannerTests.swift */,
+				62484058E0E7AE4DC23DC811 /* MedicationVisualResolverTests.swift */,
+				7FB93A6937265E3794EE139F /* MedicationWidgetSnapshotTests.swift */,
+				93C43C16459F45014AE25FE0 /* PenLifecyclePolicyTests.swift */,
+				D5B04097E4E4F1A856FED036 /* ReleasePreferencesTests.swift */,
+				0CB11BB468915D4ED6DD2A37 /* ScheduleCompletionPolicyTests.swift */,
+				C17A07483F8F9D7CBC2FC6C4 /* SupabaseConfigurationTests.swift */,
+				79AFC1893D681ECB2D740177 /* SwiftDataMedicationRepositoryTests.swift */,
+			);
+			path = DiaPilotTests;
+			sourceTree = "<group>";
+		};
+		B277DD6E6E7154A709E43E99 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				2D887FED109ECDCD1607B4D1 /* AddMedication */,
+				F68608F24FD2950FE4FDDEAE /* Debug */,
+				FDF39DAFF56C92A24A439488 /* History */,
+				80ED0CFEE861E2567C9F7577 /* Home */,
+				06E16CDA5D54036AF4509CBC /* Log */,
+				E63ED0B09F05C6D91717B79F /* Logging */,
+				312B26C7D5D35121585D6627 /* MedicationDetail */,
+				BF74347988C56CD3F69867D6 /* Profile */,
+				66682999FD431961A37A9A79 /* Root */,
+				05565CE766577003D88E54E8 /* Shared */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		B46D40F9FE62684F331658EA /* Account */ = {
+			isa = PBXGroup;
+			children = (
+				92488DFB98A7E2A268885368 /* Account.swift */,
+			);
+			path = Account;
+			sourceTree = "<group>";
+		};
+		B92FCEB77A4F5D9509B8AD7A /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				49ED6D0EABF99C8EBAE2F7B3 /* device_asset_manifest.json */,
+				AD898EC4867C1F80C9771B8D /* DeviceAssets.xcassets */,
+				76E2530C6117F40BFE29286A /* Info.plist */,
+				88BC07727E975259232CA299 /* InfoPlist.xcstrings */,
+				AB20D84ED706CF46106195EF /* Localizable.xcstrings */,
+				4D2EDB322E2C477BAC71C65A /* medication_catalog.json */,
+				CCCA7357B38F130DD87ED85B /* Sounds */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		BF74347988C56CD3F69867D6 /* Profile */ = {
+			isa = PBXGroup;
+			children = (
+				12031F85002AD763C454D95F /* AuthenticationFlowView.swift */,
+				8340791AD242015CFAD3D2F0 /* EditProfileView.swift */,
+				111F85A970DF68A467C4B5F3 /* PasswordRecoveryView.swift */,
+				B9AE3960D6D47B2C1471438C /* ProfileView.swift */,
+			);
+			path = Profile;
+			sourceTree = "<group>";
+		};
+		CC2D9E3A0FF9CE131B1651C8 /* DiaPilot */ = {
+			isa = PBXGroup;
+			children = (
+				751E018036B2D0E351829EC6 /* DiaPilot.entitlements */,
+				5863AD6D722059E1DFEF4348 /* App */,
+				E97B456EB9497BB955D4F853 /* Application */,
+				0E0A2DD4C8E113E8FEF529B0 /* Domain */,
+				B277DD6E6E7154A709E43E99 /* Features */,
+				9010AE7E53DEDCE1FCE02CED /* Infrastructure */,
+				B92FCEB77A4F5D9509B8AD7A /* Resources */,
+				A17B4202841E3223457E7E34 /* WidgetSupport */,
+			);
+			path = DiaPilot;
+			sourceTree = "<group>";
+		};
+		CCCA7357B38F130DD87ED85B /* Sounds */ = {
+			isa = PBXGroup;
+			children = (
+				F515A2B4D0591FFC5D378D31 /* DiaPilotGentle.caf */,
+				8C99698440AFE314FC582136 /* DiaPilotPulse.caf */,
+			);
+			path = Sounds;
+			sourceTree = "<group>";
+		};
+		E63ED0B09F05C6D91717B79F /* Logging */ = {
+			isa = PBXGroup;
+			children = (
+				10C7F2E66C3BEEB1D68508D0 /* ChooseMedicationToLogView.swift */,
+				5CD7DA3D5E4E49B0383167BC /* LogUseView.swift */,
+			);
+			path = Logging;
+			sourceTree = "<group>";
+		};
+		E97B456EB9497BB955D4F853 /* Application */ = {
+			isa = PBXGroup;
+			children = (
+				F5E87C77A52D7D355666646A /* AccountStore.swift */,
+				8B1AC93B39059A69F1ECFF52 /* AccountValidation.swift */,
+				A51950F28E6556D00A7BAB75 /* AppBrand.swift */,
+				92E86655B399C9A131132350 /* MedicationReminderService.swift */,
+				98EEA8442C04F941A3E02EA5 /* MedicationStore.swift */,
+			);
+			path = Application;
+			sourceTree = "<group>";
+		};
+		EEF780FFF52B921E5B6DE090 /* Local */ = {
+			isa = PBXGroup;
+			children = (
+				A71E86B4EDDB881AA2100EBE /* Mapping */,
+				9AA59DC614A075FC10A3638A /* Models */,
+				FA2C8ABADCCFA42BBEDB1247 /* Repositories */,
+			);
+			path = Local;
+			sourceTree = "<group>";
+		};
+		F68608F24FD2950FE4FDDEAE /* Debug */ = {
+			isa = PBXGroup;
+			children = (
+				355A64B36BDED53E5AC76054 /* DeviceVisualValidationView.swift */,
+			);
+			path = Debug;
+			sourceTree = "<group>";
+		};
+		F723E9191A4E67D882BBBBFC /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				5CCBB5C03930C5CD97B1E4AD /* AccountRepository.swift */,
+				4F3081812B6EF5D45A8D4110 /* MedicationRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		FA2C8ABADCCFA42BBEDB1247 /* Repositories */ = {
+			isa = PBXGroup;
+			children = (
+				289E3B387831EB63F67E2425 /* SwiftDataMedicationRepository.swift */,
+			);
+			path = Repositories;
+			sourceTree = "<group>";
+		};
+		FDF39DAFF56C92A24A439488 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				336E5D69C5A1687BAE911F4D /* MedicationHistoryView.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		FE591600E0AD697E90707D55 = {
+			isa = PBXGroup;
+			children = (
+				0374A7D3C0B4F49C225B3068 /* Configurations */,
+				CC2D9E3A0FF9CE131B1651C8 /* DiaPilot */,
+				B20AD986BDC91192F3F9BECF /* DiaPilotTests */,
+				138034D0034E45417DAE83DA /* DiaPilotUITests */,
+				307117B214F83CDDC43C58F1 /* DiaPilotWidgets */,
+				5005F12990530896D2063D07 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		0C1778E727B440A94E39138D /* DiaPilotTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 75C736597975EBFDA8E65450 /* Build configuration list for PBXNativeTarget "DiaPilotTests" */;
+			buildPhases = (
+				9ACABAE56361885EB8676986 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				5A7F013124C895FF1CF03953 /* PBXTargetDependency */,
+			);
+			name = DiaPilotTests;
+			packageProductDependencies = (
+			);
+			productName = DiaPilotTests;
+			productReference = BC906F645DD527CBD0DA74E2 /* DiaPilotTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		22F9253475E6606C44E384A2 /* DiaPilotUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 3BA066F59785E3460F3E25B3 /* Build configuration list for PBXNativeTarget "DiaPilotUITests" */;
+			buildPhases = (
+				C410B29AB8A81CCC74C0B20B /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				B854BF4112714D23B182480F /* PBXTargetDependency */,
+			);
+			name = DiaPilotUITests;
+			packageProductDependencies = (
+			);
+			productName = DiaPilotUITests;
+			productReference = 0519E6EF63EF8918DF6C51C0 /* DiaPilotUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		6A87015B4DB4BC8EDD452396 /* DiaPilotWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 10E8285E4F7A611B15BDECCB /* Build configuration list for PBXNativeTarget "DiaPilotWidgets" */;
+			buildPhases = (
+				7E0A4E11809EBA5D4EB6EF39 /* Sources */,
+				42D6FF7E512563238797B9A6 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = DiaPilotWidgets;
+			packageProductDependencies = (
+			);
+			productName = DiaPilotWidgets;
+			productReference = 0CE7F8E60675E72A2D84C256 /* DiaPilotWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		E9BA53CB55B80F81272E625A /* DiaPilot */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 82B46AA4B8685B0E5B643C3F /* Build configuration list for PBXNativeTarget "DiaPilot" */;
+			buildPhases = (
+				732D0EC6CA289E505DC34670 /* Sources */,
+				C051B292A862582602376287 /* Resources */,
+				9734D3C08E9C9970DACDB439 /* Frameworks */,
+				0FE4DF92218EFBEA534D8763 /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				C316F864F90139EB6AD188C5 /* PBXTargetDependency */,
+			);
+			name = DiaPilot;
+			packageProductDependencies = (
+				8172267D1BDDB8219FE1A5D1 /* Supabase */,
+			);
+			productName = DiaPilot;
+			productReference = E20A4EC91BA21B93EF621994 /* DiaPilot.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		D5F905B22F839AF74BE52411 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastUpgradeCheck = 2600;
+				TargetAttributes = {
+					0C1778E727B440A94E39138D = {
+						DevelopmentTeam = SL9XCT78LD;
+					};
+					22F9253475E6606C44E384A2 = {
+						DevelopmentTeam = SL9XCT78LD;
+						TestTargetID = E9BA53CB55B80F81272E625A;
+					};
+					6A87015B4DB4BC8EDD452396 = {
+						DevelopmentTeam = SL9XCT78LD;
+						ProvisioningStyle = Automatic;
+					};
+					E9BA53CB55B80F81272E625A = {
+						DevelopmentTeam = SL9XCT78LD;
+						ProvisioningStyle = Automatic;
+					};
+				};
+			};
+			buildConfigurationList = 82EF79790969B5D418751967 /* Build configuration list for PBXProject "DiaPilot" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+				he,
+			);
+			mainGroup = FE591600E0AD697E90707D55;
+			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				ED629838CE8A3C5CB224B5CF /* XCRemoteSwiftPackageReference "supabase-swift" */,
+			);
+			preferredProjectObjectVersion = 77;
+			productRefGroup = 5005F12990530896D2063D07 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				E9BA53CB55B80F81272E625A /* DiaPilot */,
+				0C1778E727B440A94E39138D /* DiaPilotTests */,
+				22F9253475E6606C44E384A2 /* DiaPilotUITests */,
+				6A87015B4DB4BC8EDD452396 /* DiaPilotWidgets */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		42D6FF7E512563238797B9A6 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				08753B44835E7F770BACF9CB /* DeviceAssets.xcassets in Resources */,
+				54B3C31D7FD1823D8653917E /* Localizable.xcstrings in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C051B292A862582602376287 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				4F2B9C3A4110EA81C6F57AF4 /* DeviceAssets.xcassets in Resources */,
+				5DDC11B8F570753BD8471229 /* DiaPilotGentle.caf in Resources */,
+				8B4F3E7D0306ED77D4E2A6DB /* DiaPilotPulse.caf in Resources */,
+				A34E277BC50E2FEC1BFFBDAF /* InfoPlist.xcstrings in Resources */,
+				EBB76D6E037FCA3F4D360C9F /* Localizable.xcstrings in Resources */,
+				51BD754DC0FCCAE23CD02C29 /* device_asset_manifest.json in Resources */,
+				4909CA8460515A8BD7F1353F /* medication_catalog.json in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		732D0EC6CA289E505DC34670 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				79DD0FDFEAD7E30EB6D5370A /* Account.swift in Sources */,
+				4E41A5A4729F6F0D931CCEFB /* AccountRepository.swift in Sources */,
+				A64549A60E8F35CD295888C1 /* AccountStore.swift in Sources */,
+				8F1A962FA43A7A8575A87EE9 /* AccountValidation.swift in Sources */,
+				4606B689F8C78C2D63DD77B9 /* AddMedicationFlow.swift in Sources */,
+				DEF6D95C957F1041181D81CB /* AddMedicationFormModel.swift in Sources */,
+				F16513D2F01FC9E1046DC5C1 /* AppBrand.swift in Sources */,
+				88B2F07F31DAEDE2A4AA4739 /* AppContainer.swift in Sources */,
+				B36EC4DE57B92880732468D9 /* AppPreferences.swift in Sources */,
+				0CBD86F66B3A9F835E28D96A /* AuthenticationFlowView.swift in Sources */,
+				78A7819251285130DC94445D /* ChooseMedicationToLogView.swift in Sources */,
+				CBEC3B1473963A8BA531F293 /* CloudMedicationStore.swift in Sources */,
+				31B459D0DF7F5840FC4725E9 /* DeviceAssetManifest.swift in Sources */,
+				589D0B7F8E5E266D6BB7B698 /* DeviceVisualValidationView.swift in Sources */,
+				67B85DA5550FB69102D09B88 /* DiaPilotApp.swift in Sources */,
+				A8EDA764C7C9E350F03971F4 /* DiaPilotDeepLink.swift in Sources */,
+				60C2B110AF9DEEBCFD435E14 /* DiaPilotDeepLinkRouter.swift in Sources */,
+				40BE7A494C1577235B1837DA /* DiaPilotStyle.swift in Sources */,
+				57BDF1FE5E3F64CD42563742 /* DoseLog.swift in Sources */,
+				9BAF30B850963C3E7A1BEBE6 /* DoseLogRecord.swift in Sources */,
+				2E799AF0066F45DA9A196094 /* EditMedicationConfigurationView.swift in Sources */,
+				11F12940399FDACCE275381A /* EditProfileView.swift in Sources */,
+				F07A73C97D384F4AB7122404 /* ExpirationPolicy.swift in Sources */,
+				22D8178E5C42B527C5744E07 /* HomePen.swift in Sources */,
+				89BABBD68FB4D77E6B47030C /* HomeView.swift in Sources */,
+				4D14F2D907BFFBFEAE357650 /* LocalModelMapper.swift in Sources */,
+				0E91F17EE8AE65F1A3CB9575 /* LocalSyncStatus.swift in Sources */,
+				BADD8E2E17FCEE137A4F0654 /* LogUseView.swift in Sources */,
+				0D893FC105506207B4CE0E9A /* Medication.swift in Sources */,
+				BBA8DA8FBE3927C1458F7C4A /* MedicationCard.swift in Sources */,
+				1DF64285455B60B8C6C6D1A1 /* MedicationCatalog.swift in Sources */,
+				D12F864595BEE3BE3A07E2CA /* MedicationCatalogProduct.swift in Sources */,
+				15306B8575E1DC54EF2EF752 /* MedicationDetailView.swift in Sources */,
+				3725827EA49A2070E238399D /* MedicationDeviceImage.swift in Sources */,
+				6E5B7B4A6CDEF555F6F7DEA6 /* MedicationHistoryView.swift in Sources */,
+				058B8BE64104A359AF91DAF4 /* MedicationInstanceOverview.swift in Sources */,
+				206450AC527F9B9E1A881C12 /* MedicationLifecyclePolicy.swift in Sources */,
+				42C457E0D6752FD9367C8C2B /* MedicationLogView.swift in Sources */,
+				8104A617B2A811990CE2DB3B /* MedicationOverview.swift in Sources */,
+				EFD411B6A8FAF2C913DF5AA8 /* MedicationRecord.swift in Sources */,
+				C597C0403C04ADE974B6CF7E /* MedicationReminderService.swift in Sources */,
+				52015C21D1EDD0F33C937057 /* MedicationRepository.swift in Sources */,
+				0490C344702188BA1988E5FE /* MedicationStore.swift in Sources */,
+				DF02547F12878E9298398CEF /* MedicationVisual.swift in Sources */,
+				E99B5FF67455CEE460B9B601 /* MedicationVisualResolver.swift in Sources */,
+				B8A3C1B9A001629AC1AE7968 /* MedicationWidgetSnapshot.swift in Sources */,
+				892DDCEEE19A61D92AC99CB4 /* MedicationWidgetSnapshotBuilder.swift in Sources */,
+				9046350D2C676E8F53555467 /* MedicationWidgetSnapshotStore.swift in Sources */,
+				B1A951199E5A787B7E840343 /* MedicationWidgetSnapshotWriter.swift in Sources */,
+				4DD32FD95D5838E0DFF0F7FD /* PasswordRecoveryView.swift in Sources */,
+				7BB95A0CABF42B1377B766C2 /* Pen.swift in Sources */,
+				D7F7D651E7F5A81F92C06382 /* PenLifecyclePolicy.swift in Sources */,
+				E5E810DDFA76E511EB44E6B8 /* PenRecord.swift in Sources */,
+				81C7B4B01EB5D83624E8E111 /* ProfileView.swift in Sources */,
+				1ABC4742298606561E7C35FF /* RootTabView.swift in Sources */,
+				AC9A9FD34CEC8677559229DF /* ScheduleCompletionPolicy.swift in Sources */,
+				776E4345822FC003EDFC8E4E /* StartReplacementView.swift in Sources */,
+				F5B2F5D401B3C2CECFCB0F36 /* SupabaseAccountRepository.swift in Sources */,
+				67A6CCEB27009D78F5E3FD4D /* SupabaseConfiguration.swift in Sources */,
+				1173D1DAF75F75870B0B9A06 /* SwiftDataMedicationRepository.swift in Sources */,
+				13C2AB29C56D62CB43D2077E /* Synchronizing.swift in Sources */,
+				E195C2CB7621B14EF9940470 /* UnavailableAccountRepository.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E0A4E11809EBA5D4EB6EF39 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				903B86686C477458C1405B32 /* AppPreferences.swift in Sources */,
+				96CE3B53B1BDC8F7108ABEB7 /* DiaPilotDeepLink.swift in Sources */,
+				79F59F94386C00BD1BE523B7 /* DiaPilotWidgetBundle.swift in Sources */,
+				F3A16EB9A305B454224CDBC2 /* MedicationArtworkView.swift in Sources */,
+				7F5157C8FA873FBED99F3C25 /* MedicationStatusWidget.swift in Sources */,
+				9F0AF534D688404D9DD33039 /* MedicationTimelineProvider.swift in Sources */,
+				9F3F6C30973B63C49A5F8ADB /* MedicationWidgetEntryView.swift in Sources */,
+				175F9CBD9B1FFBE0CB0EBE15 /* MedicationWidgetPreviews.swift in Sources */,
+				AEE2C0941F2A8AA0C49152DF /* MedicationWidgetSnapshot.swift in Sources */,
+				ACE44967FC8D9577D77B4686 /* MedicationWidgetSnapshotStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9ACABAE56361885EB8676986 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B9AB17EB563AB9BB113DCD97 /* AccountStoreTests.swift in Sources */,
+				B27276351D1595EEA05E12CC /* AccountValidationTests.swift in Sources */,
+				8FFBC98A27B35E87FC32E86D /* BrandingTests.swift in Sources */,
+				643087D75F85601BF48314D9 /* ExpirationPolicyTests.swift in Sources */,
+				15D55FEEC4EE954073873932 /* MedicationCatalogTests.swift in Sources */,
+				0E9DE55420A5F618ED18AF42 /* MedicationDeviceImageRenderingTests.swift in Sources */,
+				B44AFFDB0ED94C75600299B4 /* MedicationNotificationPlannerTests.swift in Sources */,
+				5459E1380D7C847057C6B657 /* MedicationVisualResolverTests.swift in Sources */,
+				EA2BAE4BBE3093501493C606 /* MedicationWidgetSnapshotTests.swift in Sources */,
+				B8429A6FEED3FBEE02F5166C /* PenLifecyclePolicyTests.swift in Sources */,
+				2D5A04BE49938A097B9C1707 /* ReleasePreferencesTests.swift in Sources */,
+				DF5D566EBDF29CDB072CD8E7 /* ScheduleCompletionPolicyTests.swift in Sources */,
+				2D31561D2FEB6B29014E021F /* SupabaseConfigurationTests.swift in Sources */,
+				C182D59B6A7D6DDEA1200B5D /* SwiftDataMedicationRepositoryTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C410B29AB8A81CCC74C0B20B /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F40E94DB925E768D263E808B /* DiaPilotAccountFlowUITests.swift in Sources */,
+				37110786EAE91627A105066E /* DiaPilotCoreFlowUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		5A7F013124C895FF1CF03953 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E9BA53CB55B80F81272E625A /* DiaPilot */;
+			targetProxy = 4540DAF421B80F8476B1A320 /* PBXContainerItemProxy */;
+		};
+		B854BF4112714D23B182480F /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = E9BA53CB55B80F81272E625A /* DiaPilot */;
+			targetProxy = 58668CD4AE837C4389D1114F /* PBXContainerItemProxy */;
+		};
+		C316F864F90139EB6AD188C5 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 6A87015B4DB4BC8EDD452396 /* DiaPilotWidgets */;
+			targetProxy = 4C60004528B6B7A17FD94DB7 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		30D825C887C5D6BDE70C03D4 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DiaPilot;
+			};
+			name = Debug;
+		};
+		37CDF617FB9E348B98B72CCC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.uitests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = DiaPilot;
+			};
+			name = Release;
+		};
+		578D31CCE7B74057FBA78555 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DiaPilot.app/DiaPilot";
+			};
+			name = Debug;
+		};
+		5FC9A7CE7318C10AC714F56F /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = SL9XCT78LD;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		781F53DA0F39E2B1F1DABE28 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.tests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/DiaPilot.app/DiaPilot";
+			};
+			name = Release;
+		};
+		824CA14E11E11FA5848E8943 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6DBD9D03D25D4A227C246B3 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DiaPilot Icon";
+				CODE_SIGN_ENTITLEMENTS = DiaPilot/DiaPilot.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DiaPilot/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.app;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		84F2166C05733B8B8E95E503 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = SL9XCT78LD;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 0.1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		C7F53DBAD02733EC4FB9C5CE /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DiaPilotWidgets/DiaPilotWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SL9XCT78LD;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DiaPilotWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.app.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		CED66B98F5EB3A545DDC9927 /* Release */ = {
+			isa = XCBuildConfiguration;
+			baseConfigurationReference = C6DBD9D03D25D4A227C246B3 /* Base.xcconfig */;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = "DiaPilot Icon";
+				CODE_SIGN_ENTITLEMENTS = DiaPilot/DiaPilot.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DiaPilot/Resources/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.app;
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		E58FA705CF8647B87E1EA8E2 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = DiaPilotWidgets/DiaPilotWidgets.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				DEVELOPMENT_TEAM = SL9XCT78LD;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = DiaPilotWidgets/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@executable_path/../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.diapilot.app.widgets;
+				SDKROOT = iphoneos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		10E8285E4F7A611B15BDECCB /* Build configuration list for PBXNativeTarget "DiaPilotWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E58FA705CF8647B87E1EA8E2 /* Debug */,
+				C7F53DBAD02733EC4FB9C5CE /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		3BA066F59785E3460F3E25B3 /* Build configuration list for PBXNativeTarget "DiaPilotUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				30D825C887C5D6BDE70C03D4 /* Debug */,
+				37CDF617FB9E348B98B72CCC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		75C736597975EBFDA8E65450 /* Build configuration list for PBXNativeTarget "DiaPilotTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				578D31CCE7B74057FBA78555 /* Debug */,
+				781F53DA0F39E2B1F1DABE28 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82B46AA4B8685B0E5B643C3F /* Build configuration list for PBXNativeTarget "DiaPilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				824CA14E11E11FA5848E8943 /* Debug */,
+				CED66B98F5EB3A545DDC9927 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		82EF79790969B5D418751967 /* Build configuration list for PBXProject "DiaPilot" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				84F2166C05733B8B8E95E503 /* Debug */,
+				5FC9A7CE7318C10AC714F56F /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		ED629838CE8A3C5CB224B5CF /* XCRemoteSwiftPackageReference "supabase-swift" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/supabase/supabase-swift.git";
+			requirement = {
+				kind = exactVersion;
+				version = 2.54.1;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		8172267D1BDDB8219FE1A5D1 /* Supabase */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = ED629838CE8A3C5CB224B5CF /* XCRemoteSwiftPackageReference "supabase-swift" */;
+			productName = Supabase;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = D5F905B22F839AF74BE52411 /* Project object */;
+}
