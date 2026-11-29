@@ -90,7 +90,7 @@ struct StartReplacementView: View {
         let lifetime: Int?
         if lifetimeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             lifetime = nil
-        } else if let days = Int(lifetimeText), days >= 0 {
+        } else if let days = Int(lifetimeText.trimmingCharacters(in: .whitespacesAndNewlines)), days >= 0 {
             lifetime = days
         } else {
             errorMessage = MedicationActionError.invalidLifetime.errorDescription

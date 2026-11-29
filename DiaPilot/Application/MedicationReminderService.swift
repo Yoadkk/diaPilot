@@ -255,6 +255,10 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
     private let center: UNUserNotificationCenter
     private let defaults: UserDefaults
     private let managedIdentifiersKey = "diaPilot.managedMedicationNotificationIdentifiers"
+    /// Reconcile and deactivate run strictly in call order. Without this, a reconcile that
+    /// was suspended on the notification center when the user signed out would resume and
+    /// schedule the signed-out owner's reminders again.
+    private var tail: Task<Void, Never>?
 
     init(
         center: UNUserNotificationCenter = .current(),
@@ -273,6 +277,16 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
     }
 
     func reconcile(ownerID: UUID, medications: [MedicationOverview], now: Date) async {
+        let previous = tail
+        let task = Task { @MainActor [weak self] in
+            await previous?.value
+            await self?.performReconcile(ownerID: ownerID, medications: medications, now: now)
+        }
+        tail = task
+        await task.value
+    }
+
+    private func performReconcile(ownerID: UUID, medications: [MedicationOverview], now: Date) async {
         removeManagedNotifications()
         let settings = await center.notificationSettings()
         guard settings.authorizationStatus == .authorized
@@ -317,6 +331,12 @@ final class LocalMedicationReminderService: MedicationReminderServicing {
 
     func deactivate() {
         removeManagedNotifications()
+        // Clean up again once any in-flight reconcile has finished.
+        let previous = tail
+        tail = Task { @MainActor [weak self] in
+            await previous?.value
+            self?.removeManagedNotifications()
+        }
     }
 
     private func removeManagedNotifications() {
@@ -460,6 +480,8 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
     private let systemAlarmFingerprintsKey = "diaPilot.managedSystemAlarmFingerprints"
     private let fallbackFingerprintsKey = "diaPilot.managedAlarmNotificationFingerprints"
     private let fallbackIdentifierPrefix = "diaPilot.medicationAlarms."
+    /// Serializes reconcile/deactivate for the same reason as the reminder service.
+    private var tail: Task<Void, Never>?
 
     init(
         center: UNUserNotificationCenter = .current(),
@@ -501,6 +523,19 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
         medications: [MedicationOverview]
     ) async -> MedicationAlarmReconcileResult {
         let requests = MedicationAlarmPlanner.requests(ownerID: ownerID, medications: medications)
+        let previous = tail
+        let task = Task { @MainActor [weak self] () -> MedicationAlarmReconcileResult in
+            await previous?.value
+            guard let self else { return .success(delivery: .current) }
+            return await self.performReconcile(requests)
+        }
+        tail = Task { _ = await task.value }
+        return await task.value
+    }
+
+    private func performReconcile(
+        _ requests: [MedicationAlarmRequest]
+    ) async -> MedicationAlarmReconcileResult {
         if #available(iOS 26.0, *) {
             removeFallbackNotifications()
             return await reconcileSystemAlarms(requests)
@@ -509,6 +544,16 @@ final class LocalMedicationAlarmService: MedicationAlarmServicing {
     }
 
     func deactivate() {
+        removeAllManagedAlarms()
+        // Clean up again once any in-flight reconcile has finished.
+        let previous = tail
+        tail = Task { @MainActor [weak self] in
+            await previous?.value
+            self?.removeAllManagedAlarms()
+        }
+    }
+
+    private func removeAllManagedAlarms() {
         if #available(iOS 26.0, *) {
             cancelAllSystemAlarms()
         }

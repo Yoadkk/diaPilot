@@ -41,6 +41,27 @@ final class AccountStore {
         eventTask?.cancel()
     }
 
+    /// Cloud sign-in methods are offered only when the account service is configured.
+    var supportsCloudAccounts: Bool { repository.supportsCloudAccounts }
+
+    /// A private profile that keeps all data on this device can be started.
+    var supportsDeviceOnlyAccount: Bool { repository.supportsDeviceOnlyAccount }
+
+    @discardableResult
+    func continueOnThisDevice() async -> Bool {
+        guard beginSubmission() else { return false }
+        defer { isSubmitting = false }
+
+        do {
+            try await establishAuthenticatedSession(try await repository.continueOnThisDevice())
+            notice = nil
+            return true
+        } catch {
+            present(error)
+            return false
+        }
+    }
+
     func start() async {
         guard !hasStarted else { return }
         hasStarted = true

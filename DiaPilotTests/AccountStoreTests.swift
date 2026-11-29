@@ -515,6 +515,97 @@ final class AccountStoreTests: XCTestCase {
         XCTAssertEqual(repository.lastAppleDeletionAuthorizationCode, "fresh-apple-code")
     }
 
+    func testDeviceOnlyProfileWorksWithoutCloudConfiguration() async {
+        let suiteName = "diaPilot.tests.deviceAccount.\(UUID().uuidString)"
+        defer { UserDefaults().removePersistentDomain(forName: suiteName) }
+        let repository = DeviceAccountRepository(suiteName: suiteName)
+        let userDataSession = FakeAuthenticatedUserDataSession()
+        let store = AccountStore(repository: repository, userDataSession: userDataSession)
+
+        XCTAssertFalse(store.supportsCloudAccounts)
+        XCTAssertTrue(store.supportsDeviceOnlyAccount)
+
+        await store.start()
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertNil(store.notice)
+
+        let didContinue = await store.continueOnThisDevice()
+        XCTAssertTrue(didContinue)
+        guard case let .signedIn(deviceProfile) = store.state else {
+            return XCTFail("Expected a signed-in device profile")
+        }
+        XCTAssertTrue(deviceProfile.isDeviceOnly)
+        XCTAssertEqual(userDataSession.activeUserID, deviceProfile.id)
+
+        let didRename = await store.updateDisplayName("Pilot")
+        XCTAssertTrue(didRename)
+        XCTAssertEqual(store.state, .signedIn(UserProfile(
+            id: deviceProfile.id,
+            email: "",
+            displayName: "Pilot",
+            isEmailVerified: false,
+            authenticationProvider: .device
+        )))
+
+        // The same device profile (and therefore the same local data) is restored on relaunch.
+        let relaunched = AccountStore(
+            repository: DeviceAccountRepository(suiteName: suiteName),
+            userDataSession: FakeAuthenticatedUserDataSession()
+        )
+        await relaunched.start()
+        guard case let .signedIn(restored) = relaunched.state else {
+            return XCTFail("Expected the device profile to be restored")
+        }
+        XCTAssertEqual(restored.id, deviceProfile.id)
+        XCTAssertEqual(restored.displayName, "Pilot")
+
+        // Signing out keeps the identity so history returns after continuing again.
+        let didSignOut = await store.signOut()
+        XCTAssertTrue(didSignOut)
+        XCTAssertEqual(store.state, .signedOut)
+        XCTAssertNil(store.notice)
+        _ = await store.continueOnThisDevice()
+        guard case let .signedIn(resumed) = store.state else {
+            return XCTFail("Expected to resume the device profile")
+        }
+        XCTAssertEqual(resumed.id, deviceProfile.id)
+    }
+
+    func testDeletingDeviceOnlyProfileRemovesLocalDataAndStartsFresh() async {
+        let suiteName = "diaPilot.tests.deviceAccount.\(UUID().uuidString)"
+        defer { UserDefaults().removePersistentDomain(forName: suiteName) }
+        let userDataSession = FakeAuthenticatedUserDataSession()
+        let store = AccountStore(
+            repository: DeviceAccountRepository(suiteName: suiteName),
+            userDataSession: userDataSession
+        )
+        await store.start()
+        _ = await store.continueOnThisDevice()
+        guard case let .signedIn(original) = store.state else {
+            return XCTFail("Expected a signed-in device profile")
+        }
+
+        let didDelete = await store.deleteAccount()
+
+        XCTAssertTrue(didDelete)
+        XCTAssertEqual(userDataSession.deletedUserIDs, [original.id])
+        XCTAssertEqual(store.state, .signedOut)
+        _ = await store.continueOnThisDevice()
+        guard case let .signedIn(fresh) = store.state else {
+            return XCTFail("Expected a new device profile")
+        }
+        XCTAssertNotEqual(fresh.id, original.id)
+    }
+
+    func testCloudRepositoriesDoNotOfferDeviceOnlyProfiles() async {
+        let store = AccountStore(repository: FakeAccountRepository())
+        XCTAssertTrue(store.supportsCloudAccounts)
+        XCTAssertFalse(store.supportsDeviceOnlyAccount)
+        let didContinue = await store.continueOnThisDevice()
+        XCTAssertFalse(didContinue)
+        XCTAssertNotEqual(store.state, .signedIn(profile))
+    }
+
     private func allowEventDelivery() async {
         for _ in 0..<20 { await Task.yield() }
     }

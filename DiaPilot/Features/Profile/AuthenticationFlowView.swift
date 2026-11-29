@@ -257,72 +257,78 @@ struct AuthenticationGateView: View {
                         }
                     }
 
-                    VStack(spacing: 12) {
-                        SignInWithAppleButton(.continue) { request in
-                            do {
-                                let nonce = try AppleAuthenticationNonce.make()
-                                appleNonce = nonce
-                                request.requestedScopes = [.email, .fullName]
-                                request.nonce = AppleAuthenticationNonce.sha256(nonce)
-                            } catch {
-                                appleNonce = nil
-                                accountStore.reportAuthenticationFailure()
+                    if accountStore.supportsCloudAccounts {
+                        VStack(spacing: 12) {
+                            SignInWithAppleButton(.continue) { request in
+                                do {
+                                    let nonce = try AppleAuthenticationNonce.make()
+                                    appleNonce = nonce
+                                    request.requestedScopes = [.email, .fullName]
+                                    request.nonce = AppleAuthenticationNonce.sha256(nonce)
+                                } catch {
+                                    appleNonce = nil
+                                    accountStore.reportAuthenticationFailure()
+                                }
+                            } onCompletion: { result in
+                                handleAppleCompletion(result)
                             }
-                        } onCompletion: { result in
-                            handleAppleCompletion(result)
-                        }
-                        .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
-                        .frame(maxWidth: .infinity, minHeight: 52)
-                        .clipShape(.rect(cornerRadius: 12))
-                        .disabled(accountStore.isSubmitting)
-                        .accessibilityIdentifier("auth-continue-apple")
+                            .signInWithAppleButtonStyle(colorScheme == .dark ? .white : .black)
+                            .frame(maxWidth: .infinity, minHeight: 52)
+                            .clipShape(.rect(cornerRadius: 12))
+                            .disabled(accountStore.isSubmitting)
+                            .accessibilityIdentifier("auth-continue-apple")
 
-                        Button {
-                            Task { await accountStore.signInWithGoogle() }
-                        } label: {
-                            HStack(spacing: 10) {
-                                Text("G")
-                                    .font(.headline.weight(.bold))
-                                    .accessibilityHidden(true)
-                                Text("Continue with Google")
-                                    .fontWeight(.semibold)
+                            Button {
+                                Task { await accountStore.signInWithGoogle() }
+                            } label: {
+                                HStack(spacing: 10) {
+                                    Text("G")
+                                        .font(.headline.weight(.bold))
+                                        .accessibilityHidden(true)
+                                    Text("Continue with Google")
+                                        .fontWeight(.semibold)
+                                }
+                                .frame(maxWidth: .infinity, minHeight: 50)
                             }
-                            .frame(maxWidth: .infinity, minHeight: 50)
-                        }
-                        .buttonStyle(.bordered)
-                        .tint(.primary)
-                        .disabled(accountStore.isSubmitting)
-                        .accessibilityIdentifier("auth-continue-google")
+                            .buttonStyle(.bordered)
+                            .tint(.primary)
+                            .disabled(accountStore.isSubmitting)
+                            .accessibilityIdentifier("auth-continue-google")
 
-                        if accountStore.isSubmitting {
-                            ProgressView("Signing in")
+                            if accountStore.isSubmitting {
+                                ProgressView("Signing in")
+                                    .font(.footnote)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+
+                        HStack(spacing: 12) {
+                            Rectangle().frame(height: 1).foregroundStyle(.quaternary)
+                            Text("or use email")
                                 .font(.footnote)
                                 .foregroundStyle(.secondary)
+                                .fixedSize()
+                            Rectangle().frame(height: 1).foregroundStyle(.quaternary)
+                        }
+
+                        VStack(spacing: 12) {
+                            Button("Sign In with Email") { presentedMode = .signIn }
+                                .buttonStyle(.borderedProminent)
+                                .tint(DiaPilotStyle.appPrimary)
+                                .controlSize(.large)
+                                .frame(maxWidth: .infinity)
+                                .accessibilityIdentifier("auth-email-sign-in")
+                            Button("Create Account with Email") { presentedMode = .signUp }
+                                .buttonStyle(.bordered)
+                                .tint(DiaPilotStyle.appPrimary)
+                                .controlSize(.large)
+                                .frame(maxWidth: .infinity)
+                                .accessibilityIdentifier("auth-email-sign-up")
                         }
                     }
 
-                    HStack(spacing: 12) {
-                        Rectangle().frame(height: 1).foregroundStyle(.quaternary)
-                        Text("or use email")
-                            .font(.footnote)
-                            .foregroundStyle(.secondary)
-                            .fixedSize()
-                        Rectangle().frame(height: 1).foregroundStyle(.quaternary)
-                    }
-
-                    VStack(spacing: 12) {
-                        Button("Sign In with Email") { presentedMode = .signIn }
-                            .buttonStyle(.borderedProminent)
-                            .tint(DiaPilotStyle.appPrimary)
-                            .controlSize(.large)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityIdentifier("auth-email-sign-in")
-                        Button("Create Account with Email") { presentedMode = .signUp }
-                            .buttonStyle(.bordered)
-                            .tint(DiaPilotStyle.appPrimary)
-                            .controlSize(.large)
-                            .frame(maxWidth: .infinity)
-                            .accessibilityIdentifier("auth-email-sign-up")
+                    if accountStore.supportsDeviceOnlyAccount {
+                        deviceOnlyContent
                     }
 
                     Label(
@@ -346,6 +352,30 @@ struct AuthenticationGateView: View {
         }
         .sheet(item: $presentedMode) { mode in
             AuthenticationFlowView(initialMode: mode, accountStore: accountStore)
+        }
+    }
+
+    private var deviceOnlyContent: some View {
+        VStack(spacing: 12) {
+            Button {
+                Task { await accountStore.continueOnThisDevice() }
+            } label: {
+                HStack(spacing: 8) {
+                    if accountStore.isSubmitting { ProgressView().controlSize(.small) }
+                    Text("Get Started").fontWeight(.semibold)
+                }
+                .frame(maxWidth: .infinity, minHeight: 32)
+            }
+            .buttonStyle(.borderedProminent)
+            .tint(DiaPilotStyle.appPrimary)
+            .controlSize(.large)
+            .disabled(accountStore.isSubmitting)
+            .accessibilityIdentifier("auth-continue-on-device")
+
+            Text("Your profile, medications, and logs are kept privately on this iPhone. No account or internet connection is needed.")
+                .font(.footnote)
+                .foregroundStyle(.secondary)
+                .multilineTextAlignment(.center)
         }
     }
 

@@ -309,7 +309,7 @@ private struct EditDoseLogView: View {
                     LabeledContent("Amount") {
                         Text("\(log.amount, format: .number.precision(.fractionLength(0...2))) \(log.unit.displayName)")
                     }
-                    DatePicker("When", selection: $timestamp)
+                    DatePicker("When", selection: $timestamp, in: ...Date.now)
                 }
                 Section("Notes") {
                     TextField("Notes (optional)", text: $notes, axis: .vertical)

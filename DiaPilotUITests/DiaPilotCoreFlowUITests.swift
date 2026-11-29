@@ -163,7 +163,13 @@ final class DiaPilotCoreFlowUITests: XCTestCase {
 
     @MainActor
     private func requireAuthenticatedSession(in app: XCUIApplication) throws {
-        if app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5) {
+        // Builds without a Supabase configuration offer a private on-device profile.
+        let continueOnDevice = app.buttons["auth-continue-on-device"]
+        if continueOnDevice.waitForExistence(timeout: 5) {
+            continueOnDevice.tap()
+            return
+        }
+        if app.buttons["auth-email-sign-in"].exists {
             throw XCTSkip(
                 "Protected product UI tests require a real Supabase session; no mock authentication bypass is available."
             )

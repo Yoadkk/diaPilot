@@ -250,10 +250,12 @@ private struct MedicationLifetimeCard: View {
         .accessibilityElement(children: .contain)
     }
 
-    private var startTitle: String { item.currentInstance == nil ? "Started" : "Opened on" }
+    private var startTitle: LocalizedStringKey { item.currentInstance == nil ? "Started" : "Opened on" }
     private var startValue: String {
         let date = item.currentInstance?.openedAt ?? item.medication.startedAt ?? item.medication.createdAt
-        return date.formatted(.dateTime.month(.abbreviated).day().year())
+        return date.formatted(
+            .dateTime.month(.abbreviated).day().year().locale(AppPreferences.localizationLocale)
+        )
     }
     private var expirationValue: String {
         item.effectiveExpirationDate?.formatted(
@@ -263,7 +265,7 @@ private struct MedicationLifetimeCard: View {
 }
 
 private struct LifetimeMetric: View {
-    let title: String
+    let title: LocalizedStringKey
     let value: String
     let icon: String
     var accent: Color = .primary
@@ -324,7 +326,12 @@ private struct MedicationSecondaryFacts: View {
                 Divider()
                 DetailFactRow(
                     label: "Priority reminder",
-                    value: alarm.isEnabled ? alarm.schedule.summary : "Off · \(alarm.schedule.summary)"
+                    value: alarm.isEnabled
+                        ? alarm.schedule.summary
+                        : String(
+                            localized: "Off · \(alarm.schedule.summary)",
+                            locale: AppPreferences.localizationLocale
+                        )
                 )
             }
             if let remaining = item.currentInstance?.remainingQuantity {
@@ -517,17 +524,17 @@ private struct InstanceLifecycleLabel: View {
 }
 
 private struct DetailFactRow: View {
-    let label: String
+    let label: LocalizedStringKey
     let value: String?
     let date: Date?
 
-    init(label: String, value: String) {
+    init(label: LocalizedStringKey, value: String) {
         self.label = label
         self.value = value
         date = nil
     }
 
-    init(label: String, date: Date) {
+    init(label: LocalizedStringKey, date: Date) {
         self.label = label
         value = nil
         self.date = date

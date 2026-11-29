@@ -4,6 +4,8 @@ enum AccountAuthenticationProvider: String, Equatable, Sendable {
     case email
     case apple
     case google
+    /// A private profile that exists only on this device and never contacts a server.
+    case device
     case other
 }
 
@@ -27,6 +29,8 @@ struct UserProfile: Equatable, Sendable {
         self.isEmailVerified = isEmailVerified
         self.authenticationProvider = authenticationProvider
     }
+
+    var isDeviceOnly: Bool { authenticationProvider == .device }
 
     var preferredName: String {
         displayName?.trimmingCharacters(in: .whitespacesAndNewlines).nilIfEmpty

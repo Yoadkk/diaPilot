@@ -17,4 +17,20 @@ protocol AccountRepository: Sendable {
     func updateDisplayName(_ displayName: String) async throws -> UserProfile
     func updatePassword(_ password: String) async throws
     func handleIncomingURL(_ url: URL)
+
+    /// Whether cloud sign-in methods (Apple, Google, email/password) can be offered.
+    var supportsCloudAccounts: Bool { get }
+    /// Whether the user can start a private, device-only profile without a cloud account.
+    var supportsDeviceOnlyAccount: Bool { get }
+    /// Starts (or resumes) the device-only profile on this device.
+    func continueOnThisDevice() async throws -> UserProfile
+}
+
+extension AccountRepository {
+    var supportsCloudAccounts: Bool { true }
+    var supportsDeviceOnlyAccount: Bool { false }
+
+    func continueOnThisDevice() async throws -> UserProfile {
+        throw AccountRepositoryError.providerUnavailable
+    }
 }

@@ -101,6 +101,7 @@ private struct ProtectedTabView: View {
     let store: MedicationStore
     let accountStore: AccountStore
     let deepLinkRouter: DiaPilotDeepLinkRouter
+    @Environment(\.scenePhase) private var scenePhase
     @State private var selectedTab = AppTab.home
     @State private var presentedDeepLink: DiaPilotDeepLink?
 
@@ -132,6 +133,17 @@ private struct ProtectedTabView: View {
         }
         .onChange(of: deepLinkRouter.pendingDeepLink, initial: true) {
             presentPendingDeepLink()
+        }
+        // Expiration, today's progress, and the missed-dose check-in window are all
+        // derived from the current date. Re-derive them (and reconcile reminders) when
+        // the app returns to the foreground or the calendar day rolls over.
+        .onChange(of: scenePhase) { _, newPhase in
+            if newPhase == .active {
+                Task { await store.load() }
+            }
+        }
+        .onReceive(NotificationCenter.default.publisher(for: .NSCalendarDayChanged).receive(on: DispatchQueue.main)) { _ in
+            Task { await store.load() }
         }
         .sheet(item: $presentedDeepLink) { deepLink in
             switch deepLink {

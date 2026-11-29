@@ -21,6 +21,10 @@ private final class EditMedicationConfigurationModel {
     var notes: String
     var isSaving = false
     var errorMessage: String?
+    /// Times beyond the first one in an existing multi-time schedule (for example a
+    /// twice-daily routine). The editor shows one time, so these are carried through
+    /// unchanged instead of being silently dropped on save.
+    private let additionalScheduleMinutes: [Int]
 
     init(item: MedicationOverview, calendar: Calendar = .current) {
         amountText = item.medication.defaultDose.formatted(.number.precision(.fractionLength(0...2)))
@@ -32,6 +36,7 @@ private final class EditMedicationConfigurationModel {
         frequency = item.medication.schedule?.frequency ?? .daily
         weekday = item.medication.schedule?.weekday ?? calendar.component(.weekday, from: .now)
         let minutes = item.medication.schedule?.minutesOfDay.first ?? 8 * 60
+        additionalScheduleMinutes = Array(item.medication.schedule?.minutesOfDay.dropFirst() ?? [])
         scheduleTime = calendar.date(from: DateComponents(hour: minutes / 60, minute: minutes % 60)) ?? .now
         alarmConfigured = item.medication.alarm != nil
         alarmEnabled = item.medication.alarm?.isEnabled ?? false
@@ -50,13 +55,20 @@ private final class EditMedicationConfigurationModel {
     }
 
     func input(calendar: Calendar = .current) throws -> MedicationConfigurationInput {
-        guard let amount = Double(amountText.replacingOccurrences(of: ",", with: ".")), amount > 0 else {
+        guard
+            let amount = Double(
+                amountText
+                    .trimmingCharacters(in: .whitespacesAndNewlines)
+                    .replacingOccurrences(of: ",", with: ".")
+            ),
+            amount > 0
+        else {
             throw MedicationActionError.invalidAmount
         }
         let lifetime: Int?
         if lifetimeText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             lifetime = nil
-        } else if let days = Int(lifetimeText), days >= 0 {
+        } else if let days = Int(lifetimeText.trimmingCharacters(in: .whitespacesAndNewlines)), days >= 0 {
             lifetime = days
         } else {
             throw MedicationActionError.invalidLifetime
@@ -67,7 +79,7 @@ private final class EditMedicationConfigurationModel {
             let minutes = (components.hour ?? 0) * 60 + (components.minute ?? 0)
             schedule = MedicationSchedule(
                 frequency: frequency,
-                minutesOfDay: [minutes],
+                minutesOfDay: [minutes] + additionalScheduleMinutes.filter { $0 != minutes },
                 weekday: frequency == .weekly ? weekday : nil
             )
         } else {

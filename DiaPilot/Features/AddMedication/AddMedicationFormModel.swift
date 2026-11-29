@@ -53,7 +53,7 @@ final class AddMedicationFormModel {
         let lifetime: Int?
         if afterOpeningDaysText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
             lifetime = nil
-        } else if let days = Int(afterOpeningDaysText), days >= 0 {
+        } else if let days = Int(afterOpeningDaysText.trimmingCharacters(in: .whitespacesAndNewlines)), days >= 0 {
             lifetime = days
         } else {
             throw MedicationActionError.invalidLifetime
@@ -114,6 +114,10 @@ final class AddMedicationFormModel {
     }
 
     private static func number(from value: String) -> Double? {
-        Double(value.replacingOccurrences(of: ",", with: "."))
+        Double(
+            value
+                .trimmingCharacters(in: .whitespacesAndNewlines)
+                .replacingOccurrences(of: ",", with: ".")
+        )
     }
 }

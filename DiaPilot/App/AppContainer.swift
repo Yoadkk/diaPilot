@@ -58,7 +58,9 @@ final class AppContainer {
             if let configuration = SupabaseConfiguration.load() {
                 resolvedAccountRepository = SupabaseAccountRepository(configuration: configuration)
             } else {
-                resolvedAccountRepository = UnavailableAccountRepository()
+                // No cloud account service in this build: keep the app fully usable with a
+                // private, device-only profile instead of leaving it stuck at the sign-in gate.
+                resolvedAccountRepository = DeviceAccountRepository()
             }
         }
         accountRepository = resolvedAccountRepository

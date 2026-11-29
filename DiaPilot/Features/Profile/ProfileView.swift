@@ -68,8 +68,17 @@ struct SettingsView: View {
             }
             Button("Cancel", role: .cancel) { }
         } message: {
-            Text("This permanently deletes your diaPilot account and its associated cloud profile. Medication and log data for this account will also be removed from this device. This cannot be undone.")
+            if isDeviceOnlyProfile {
+                Text("This permanently deletes your profile and all of its medication and log data from this device. This cannot be undone.")
+            } else {
+                Text("This permanently deletes your diaPilot account and its associated cloud profile. Medication and log data for this account will also be removed from this device. This cannot be undone.")
+            }
         }
+    }
+
+    private var isDeviceOnlyProfile: Bool {
+        if case let .signedIn(profile) = accountStore.state { return profile.isDeviceOnly }
+        return false
     }
 
     private func settingsList(profile: UserProfile) -> some View {
@@ -77,9 +86,13 @@ struct SettingsView: View {
             Section("Profile") {
                 ProfileSummary(profile: profile)
                 LabeledContent("Name", value: profile.preferredName)
-                LabeledContent("Email", value: profile.email)
+                if !profile.email.isEmpty {
+                    LabeledContent("Email", value: profile.email)
+                }
                 LabeledContent("Account information") {
-                    if profile.isEmailVerified {
+                    if profile.isDeviceOnly {
+                        Text("Stored on this device")
+                    } else if profile.isEmailVerified {
                         Text("Email verified")
                     } else {
                         Text("Signed in")
@@ -164,7 +177,13 @@ struct SettingsView: View {
             }
 
             Section {
-                Text("Account identity is separate from medication records on this device.")
+                Group {
+                    if profile.isDeviceOnly {
+                        Text("Medication records are stored only on this device. Signing out keeps them here for when you return.")
+                    } else {
+                        Text("Account identity is separate from medication records on this device.")
+                    }
+                }
                     .font(.footnote)
                     .foregroundStyle(.secondary)
             }
@@ -226,15 +245,21 @@ private struct ProfileSummary: View {
             VStack(alignment: .leading, spacing: 3) {
                 Text(profile.preferredName)
                     .font(.headline)
-                Text(profile.email)
-                    .font(.subheadline)
-                    .foregroundStyle(.secondary)
-                    .textSelection(.enabled)
+                if !profile.email.isEmpty {
+                    Text(profile.email)
+                        .font(.subheadline)
+                        .foregroundStyle(.secondary)
+                        .textSelection(.enabled)
+                }
             }
         }
         .padding(.vertical, 6)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(profile.preferredName), \(profile.email)")
+        .accessibilityLabel(
+            profile.email.isEmpty
+                ? Text(profile.preferredName)
+                : Text("\(profile.preferredName), \(profile.email)")
+        )
     }
 }
 

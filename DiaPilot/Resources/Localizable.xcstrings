@@ -1,6 +1,196 @@
 {
   "sourceLanguage" : "en",
   "strings" : {
+    "A log can’t be recorded for a time in the future." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לא ניתן לתעד רישום לזמן עתידי."
+          }
+        }
+      }
+    },
+    "Add a medication before recording a log." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "יש להוסיף תרופה לפני תיעוד רישום."
+          }
+        }
+      }
+    },
+    "Add Medication Log" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת רישום תרופה"
+          }
+        }
+      }
+    },
+    "Add Medication or Device" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הוספת תרופה או מכשיר"
+          }
+        }
+      }
+    },
+    "Days left" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ימים שנותרו"
+          }
+        }
+      }
+    },
+    "Expiration" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תפוגה"
+          }
+        }
+      }
+    },
+    "Expires on" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תאריך תפוגה"
+          }
+        }
+      }
+    },
+    "Get Started" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "מתחילים"
+          }
+        }
+      }
+    },
+    "Medication records are stored only on this device. Signing out keeps them here for when you return." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "רשומות התרופות נשמרות במכשיר זה בלבד. התנתקות משאירה אותן כאן לחזרתך."
+          }
+        }
+      }
+    },
+    "Method" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "שיטה"
+          }
+        }
+      }
+    },
+    "Off · %@" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כבוי · %@"
+          }
+        }
+      }
+    },
+    "Opened on" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נפתח בתאריך"
+          }
+        }
+      }
+    },
+    "Record a dose or medication use." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "תיעוד מנה או שימוש בתרופה."
+          }
+        }
+      }
+    },
+    "Schedule" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "לוח זמנים"
+          }
+        }
+      }
+    },
+    "Set up a medication, pen, or package." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הגדרת תרופה, עט או אריזה."
+          }
+        }
+      }
+    },
+    "Stored on this device" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "נשמר במכשיר זה"
+          }
+        }
+      }
+    },
+    "This permanently deletes your profile and all of its medication and log data from this device. This cannot be undone." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "פעולה זו מוחקת לצמיתות את הפרופיל שלך ואת כל נתוני התרופות והרישומים שלו מהמכשיר הזה. לא ניתן לבטל פעולה זו."
+          }
+        }
+      }
+    },
+    "Usual amount" : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "כמות רגילה"
+          }
+        }
+      }
+    },
+    "Your profile, medications, and logs are kept privately on this iPhone. No account or internet connection is needed." : {
+      "localizations" : {
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הפרופיל, התרופות והרישומים שלך נשמרים באופן פרטי באייפון הזה. אין צורך בחשבון או בחיבור לאינטרנט."
+          }
+        }
+      }
+    },
     "· %lld log%@" : {
       "localizations" : {
         "en" : {

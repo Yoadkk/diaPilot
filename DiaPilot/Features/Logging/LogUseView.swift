@@ -47,7 +47,7 @@ struct LogUseView: View {
                             Text(item.medication.doseUnit.displayName)
                                 .foregroundStyle(.secondary)
                         }
-                        DatePicker("When", selection: $timestamp)
+                        DatePicker("When", selection: $timestamp, in: ...Date.now)
                         TextField("Notes (optional)", text: $notes, axis: .vertical)
                             .lineLimit(2...4)
                     } header: {
@@ -97,7 +97,7 @@ struct LogUseView: View {
     }
 
     private func save() async {
-        guard let amount = Double(amountText.replacingOccurrences(of: ",", with: ".")) else {
+        guard let amount = Double(amountText.trimmingCharacters(in: .whitespacesAndNewlines).replacingOccurrences(of: ",", with: ".")) else {
             errorMessage = MedicationActionError.invalidAmount.errorDescription
             return
         }

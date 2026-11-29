@@ -44,6 +44,7 @@ enum MedicationActionError: LocalizedError, Equatable {
     case medicationNotActive
     case invalidSchedule
     case invalidAlarm
+    case futureLogTime
 
     var errorDescription: String? {
         switch self {
@@ -56,6 +57,7 @@ enum MedicationActionError: LocalizedError, Equatable {
         case .medicationNotActive: String(localized: "This medication is no longer active.", locale: AppPreferences.localizationLocale)
         case .invalidSchedule: String(localized: "Choose a valid schedule for this medication.", locale: AppPreferences.localizationLocale)
         case .invalidAlarm: String(localized: "Choose a valid daily or weekly priority reminder.", locale: AppPreferences.localizationLocale)
+        case .futureLogTime: String(localized: "A log can’t be recorded for a time in the future.", locale: AppPreferences.localizationLocale)
         }
     }
 }
@@ -243,7 +245,8 @@ final class MedicationStore: AuthenticatedUserDataSession {
         guard input.openedAt <= now else {
             throw MedicationActionError.futureStartDate
         }
-        guard input.usageType != .scheduled || input.schedule != nil,
+        guard input.schedule?.isValid != false,
+              input.usageType != .scheduled || input.schedule != nil,
               input.usageType != .asNeeded || input.schedule == nil,
               !input.reminderEnabled || input.schedule != nil else {
             throw MedicationActionError.invalidSchedule
@@ -322,10 +325,14 @@ final class MedicationStore: AuthenticatedUserDataSession {
         guard amount.isFinite, amount > 0 else {
             throw MedicationActionError.invalidAmount
         }
-        guard let overview = activeMedications.first(where: { $0.id == medicationID }) else {
-            throw RepositoryError.medicationNotActive
-        }
         let now = Date.now
+        // A one-minute tolerance absorbs the gap between opening the sheet and saving.
+        guard timestamp <= now.addingTimeInterval(60) else {
+            throw MedicationActionError.futureLogTime
+        }
+        guard let overview = activeMedications.first(where: { $0.id == medicationID }) else {
+            throw MedicationActionError.medicationNotActive
+        }
         let log = DoseLog(
             id: UUID(),
             ownerID: ownerID,
@@ -356,6 +363,9 @@ final class MedicationStore: AuthenticatedUserDataSession {
         now: Date = .now
     ) async throws {
         let ownerID = try authenticatedOwnerID()
+        guard timestamp <= now.addingTimeInterval(60) else {
+            throw MedicationActionError.futureLogTime
+        }
         guard var log = log(id: id), log.ownerID == ownerID else {
             throw RepositoryError.doseLogNotFound
         }

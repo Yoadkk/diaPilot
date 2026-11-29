@@ -147,8 +147,8 @@ private struct QuickAddSheet: View {
     }
 
     private func quickAddButton(
-        title: String,
-        subtitle: String,
+        title: LocalizedStringKey,
+        subtitle: LocalizedStringKey,
         systemImage: String,
         identifier: String,
         action: @escaping () -> Void

@@ -2,10 +2,11 @@ import XCTest
 
 final class DiaPilotAccountFlowUITests: XCTestCase {
     @MainActor
-    func testSignedOutLaunchIsGatedWithoutProtectedContentFlash() {
+    func testSignedOutLaunchIsGatedWithoutProtectedContentFlash() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
+        try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-continue-apple"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.tabBars.buttons["Home"].exists)
@@ -13,13 +14,14 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
-    func testInvalidEmailAuthenticationNeverUnlocksProtectedContent() {
+    func testInvalidEmailAuthenticationNeverUnlocksProtectedContent() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = [
             "-ui-test-prefill-authentication"
         ]
         app.launch()
+        try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
         XCTAssertFalse(app.tabBars.buttons["Home"].exists)
@@ -38,10 +40,11 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
-    func testSocialAuthenticationButtonsDoNotLocallyUnlockApplication() {
+    func testSocialAuthenticationButtonsDoNotLocallyUnlockApplication() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launch()
+        try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-continue-google"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["auth-continue-apple"].exists)
@@ -49,7 +52,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
-    func testDarkModeAccessibilityTextAndPasswordRecoveryControls() {
+    func testDarkModeAccessibilityTextAndPasswordRecoveryControls() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = [
@@ -60,6 +63,7 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
             "UICTContentSizeCategoryAccessibilityExtraExtraExtraLarge"
         ]
         app.launch()
+        try skipUnlessCloudAccountsAreConfigured(in: app)
 
         XCTAssertTrue(app.buttons["auth-email-sign-in"].waitForExistence(timeout: 5))
         XCTAssertTrue(app.buttons["auth-email-sign-up"].exists)
@@ -84,11 +88,12 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
     }
 
     @MainActor
-    func testHebrewAuthenticationUsesLocalizedRTLNavigation() {
+    func testHebrewAuthenticationUsesLocalizedRTLNavigation() throws {
         continueAfterFailure = false
         let app = XCUIApplication()
         app.launchArguments = ["-ui-test-hebrew"]
         app.launch()
+        try skipUnlessCloudAccountsAreConfigured(in: app)
 
         let emailSignIn = app.buttons["auth-email-sign-in"]
         XCTAssertTrue(emailSignIn.waitForExistence(timeout: 5))
@@ -103,6 +108,23 @@ final class DiaPilotAccountFlowUITests: XCTestCase {
         XCTAssertTrue(app.textFields["account-email-field"].exists)
         XCTAssertTrue(app.secureTextFields["account-password-field"].exists)
         attachScreenshot(named: "account-06-hebrew-sign-in-rtl", to: self)
+    }
+
+    /// The cloud sign-in screens exist only when the build carries a Supabase configuration.
+    /// Without one the gate offers a private on-device profile instead.
+    @MainActor
+    private func skipUnlessCloudAccountsAreConfigured(in app: XCUIApplication) throws {
+        let deviceOnly = app.buttons["auth-continue-on-device"]
+        let cloudSignIn = app.buttons["auth-email-sign-in"]
+        let tabBar = app.tabBars.firstMatch
+        let deadline = Date.now.addingTimeInterval(5)
+        while Date.now < deadline, !deviceOnly.exists, !cloudSignIn.exists, !tabBar.exists {
+            RunLoop.current.run(until: Date.now.addingTimeInterval(0.2))
+        }
+        // A device-only profile from an earlier test run restores straight into the tabs.
+        if deviceOnly.exists || (!cloudSignIn.exists && tabBar.exists) {
+            throw XCTSkip("This build has no Supabase configuration; cloud sign-in is not offered.")
+        }
     }
 
     @MainActor
